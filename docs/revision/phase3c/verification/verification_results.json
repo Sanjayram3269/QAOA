@@ -1,0 +1,389 @@
+{
+  "checks": [
+    {
+      "check": "schema: graph manifest",
+      "passed": true,
+      "detail": "valid"
+    },
+    {
+      "check": "schema: seed manifest",
+      "passed": true,
+      "detail": "valid"
+    },
+    {
+      "check": "population: 30 rows",
+      "passed": true,
+      "detail": "30"
+    },
+    {
+      "check": "population: 20 familiar + 10 shifted",
+      "passed": true,
+      "detail": "{'familiar': 20, 'shifted': 10}"
+    },
+    {
+      "check": "population: 2 familiar per cell",
+      "passed": true,
+      "detail": "10"
+    },
+    {
+      "check": "population: 1 shifted per cell",
+      "passed": true,
+      "detail": "10"
+    },
+    {
+      "check": "population: 6 graphs per size",
+      "passed": true,
+      "detail": "{10: 6, 12: 6, 15: 6, 18: 6, 20: 6}"
+    },
+    {
+      "check": "graph IDs: G0101-G0130 exact",
+      "passed": true,
+      "detail": "30"
+    },
+    {
+      "check": "graph IDs unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "graph hashes unique",
+      "passed": true,
+      "detail": "30"
+    },
+    {
+      "check": "graph seeds unique",
+      "passed": true,
+      "detail": "30"
+    },
+    {
+      "check": "graph hash matches edge list",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "edge lists well formed",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "all graphs connected",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "degree constraints hold",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no duplicate of the frozen 100 graphs",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "seed manifest: 90 rows",
+      "passed": true,
+      "detail": "90"
+    },
+    {
+      "check": "seed manifest: 30 unique graph IDs",
+      "passed": true,
+      "detail": "30"
+    },
+    {
+      "check": "seed manifest: 3 seeds per graph",
+      "passed": true,
+      "detail": "[3]"
+    },
+    {
+      "check": "seed manifest: no duplicate graph-seed pair",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seed manifest: no missing graph-seed pair",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seed manifest: all seeds from planned set",
+      "passed": true,
+      "detail": "[1000, 1001, 1002]"
+    },
+    {
+      "check": "seed manifest: replicate mapping 1000->0,1001->1,1002->2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seed manifest: replicate mapping order-independent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seed manifest: master seed 2027",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seed manifest: dataset_version present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seed manifest: graph_hash matches manifest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "seed manifest: status indicates planned",
+      "passed": true,
+      "detail": "['planned']"
+    },
+    {
+      "check": "seed plan: 3-seed rows = 3240",
+      "passed": true,
+      "detail": "3240"
+    },
+    {
+      "check": "seed plan: 3-seed execution upper bound = 88560",
+      "passed": true,
+      "detail": "88560"
+    },
+    {
+      "check": "seed plan: 3-seed shot upper bound = 34.01M",
+      "passed": true,
+      "detail": "34007040"
+    },
+    {
+      "check": "seed plan: 6-seed rows = 6480",
+      "passed": true,
+      "detail": "6480"
+    },
+    {
+      "check": "seed plan: 1 extra seed on old 100 = 98400 executions",
+      "passed": true,
+      "detail": "98400"
+    },
+    {
+      "check": "seed plan: empirical execution estimate is reproducible",
+      "passed": true,
+      "detail": "68569"
+    },
+    {
+      "check": "seed plan: historical spend = 152375 executions",
+      "passed": true,
+      "detail": "152375"
+    },
+    {
+      "check": "population: graph seeds are contiguous from 30000",
+      "passed": true,
+      "detail": "[30000, 30001, 30002]"
+    },
+    {
+      "check": "resource: N0 allocated = S0 / 3",
+      "passed": true,
+      "detail": "10240"
+    },
+    {
+      "check": "resource: N1 allocated = S0 / 3 + S1",
+      "passed": true,
+      "detail": "10624"
+    },
+    {
+      "check": "resource: N2 allocated = S0 / 3 + S2",
+      "passed": true,
+      "detail": "10624"
+    },
+    {
+      "check": "resource: amortized conservation N0 + N1 + N2 = total",
+      "passed": true,
+      "detail": "31488"
+    },
+    {
+      "check": "resource: marginal = S1 + S2",
+      "passed": true,
+      "detail": "768"
+    },
+    {
+      "check": "resource: marginal < total",
+      "passed": true,
+      "detail": "31488"
+    },
+    {
+      "check": "resource: ledger has required columns",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "resource: ledger writes one row per execution",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ML: 12 canonical configurations",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ML: document names fixed_choices",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ML: document names rule_choices",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ML: document names nearest_choices",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ML: document names make_model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ML: budgets are per-circuit, not total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ML: distinguishes retrospective and prospective",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "holdout: no prospective outcome directory",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "holdout: document covers opening record",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "holdout: document covers compromise",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "holdout: document covers one opening",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "holdout: document covers freeze",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: PHASE3C_JOINT_PROTOCOL.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: GRAPH_POPULATION_SPEC.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: SEED_COVERAGE_PLAN.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: RESOURCE_ACCOUNTING_CONTRACT.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: ML_EVALUATION_PROTOCOL.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: HOLDOUT_GOVERNANCE.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: DECISION_REGISTER.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: NEHA_RESPONSE.md exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: schemas/graph_manifest.schema.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: schemas/seed_manifest.schema.json exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: graphs/prospective_graph_manifest.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: graphs/prospective_graph_manifest.sha256 exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reference: seeds/seed_manifest.csv exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum: graph manifest matches .sha256",
+      "passed": true,
+      "detail": "95e29cddaff28f52b509f869244190aff300015609843851fa0625a3028aac79"
+    },
+    {
+      "check": "checksum: CHECKSUMS.sha256 entries match",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "passed": 71,
+  "failed": 0,
+  "total": 71,
+  "computations": {
+    "plan_rows": {
+      "2": 2160,
+      "3": 3240,
+      "6": 6480
+    },
+    "executions_upper_bound": {
+      "2": 59040,
+      "3": 88560,
+      "6": 177120
+    },
+    "shots_upper_bound": {
+      "2": 22671360,
+      "3": 34007040,
+      "6": 68014080
+    },
+    "extra_executions_old_population": {
+      "3": 98400,
+      "6": 393600
+    },
+    "empirical_executions": {
+      "3": 68569,
+      "6": 137138
+    },
+    "mean_n0_executions": 61.4896,
+    "mean_n0_shots": 23656.6
+  }
+}

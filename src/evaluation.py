@@ -197,6 +197,7 @@ def evaluate_noisy_graph(
     max_circuit_executions: int = 200,
     master_seed: int = DEFAULT_MASTER_SEED,
     ledger: ExecutionLedger | None = None,
+    parent_run_id: str | None = None,
 ) -> pd.DataFrame:
     """
     Evaluate the N0-optimized parameters under N1/N2 noise.
@@ -314,6 +315,7 @@ def evaluate_noisy_graph(
             config_id=config.config_id,
             replicate_index=replicate_index,
             ledger=ledger,
+            parent_run_id=parent_run_id,
         )
 
         rows.append(

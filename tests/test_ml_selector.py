@@ -89,7 +89,8 @@ def test_exact_sign_flip_is_two_sided_and_bounded() -> None:
     assert exact_sign_flip_pvalue([0.0, 0.0]) == pytest.approx(1.0)
 
 
-def test_enhanced_features_reconstruct_manifest_graph() -> None:
+def test_enhanced_features_use_manifest_edge_list() -> None:
+    edge_list = "0-8;1-3;1-6;1-9;2-3;2-7;3-7;4-5;5-6;6-9;7-9;8-9"
     metadata = pd.DataFrame(
         [
             {
@@ -98,6 +99,7 @@ def test_enhanced_features_reconstruct_manifest_graph() -> None:
                 "num_nodes": 10,
                 "num_edges": 12,
                 "graph_seed": 10000,
+                "edge_list": edge_list,
             }
         ]
     )
@@ -105,3 +107,37 @@ def test_enhanced_features_reconstruct_manifest_graph() -> None:
     assert features.loc[0, "average_degree"] == pytest.approx(2.4)
     assert features.loc[0, "component_count"] >= 1
     assert features.loc[0, "spectral_radius"] > 0
+
+
+def test_enhanced_features_reject_wrong_generator_params() -> None:
+    # A shifted graph whose edge list does not match p=0.35/d=4 must still
+    # produce features from its own edges, not from regenerated settings.
+    shifted_edges = "0-1;0-2;0-3;0-4;0-5;1-2;1-3;1-4;1-5;2-3;2-4;2-5;3-4;3-5;4-5"
+    metadata = pd.DataFrame(
+        [
+            {
+                "graph_id": "G0121",
+                "graph_family": "erdos_renyi",
+                "num_nodes": 6,
+                "num_edges": 15,
+                "graph_seed": 30020,
+                "edge_list": shifted_edges,
+            }
+        ]
+    )
+    features = build_enhanced_graph_features(metadata)
+    assert features.loc[0, "triangle_count"] == 20
+    with pytest.raises(ValueError):
+        build_enhanced_graph_features(
+            pd.DataFrame(
+                [
+                    {
+                        "graph_id": "G0121",
+                        "graph_family": "erdos_renyi",
+                        "num_nodes": 6,
+                        "num_edges": 15,
+                        "graph_seed": 30020,
+                    }
+                ]
+            )
+        )

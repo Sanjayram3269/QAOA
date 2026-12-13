@@ -5,10 +5,67 @@ from __future__ import annotations
 import networkx as nx
 import pandas as pd
 
+from .provenance import graph_hash
+
 from .ml_dataset import BUDGETS
 
 
 # These are the only feature columns allowed as ML inputs.
+def parse_edge_list(edge_list: str) -> list[tuple[int, int]]:
+    """Parse a manifest edge list into sorted (u, v) pairs."""
+
+    if not isinstance(edge_list, str) or not edge_list.strip():
+        raise ValueError("edge_list must be a non-empty string")
+
+    pairs: list[tuple[int, int]] = []
+
+    for token in edge_list.split(";"):
+        token = token.strip()
+
+        if not token:
+            continue
+
+        if "-" not in token:
+            raise ValueError(f"Invalid edge token: {token!r}")
+
+        left, right = token.split("-", 1)
+        u, v = int(left), int(right)
+
+        if u >= v:
+            raise ValueError(
+                f"Edge must satisfy u < v, got ({u}, {v})"
+            )
+
+        pairs.append((u, v))
+
+    if not pairs:
+        raise ValueError("edge_list contains no edges")
+
+    return sorted(set(pairs))
+
+
+def graph_from_edge_list(
+    edge_list: str,
+    num_nodes: int,
+) -> nx.Graph:
+    """Build a graph from a manifest edge list and verify its basics."""
+
+    if int(num_nodes) < 1:
+        raise ValueError("num_nodes must be positive")
+
+    graph = nx.Graph()
+    graph.add_nodes_from(range(int(num_nodes)))
+
+    for u, v in parse_edge_list(edge_list):
+        if not (0 <= u < v < int(num_nodes)):
+            raise ValueError(
+                f"Edge ({u}, {v}) is outside 0..{num_nodes - 1}"
+            )
+        graph.add_edge(u, v)
+
+    return nx.convert_node_labels_to_integers(graph, ordering="sorted")
+
+
 FEATURE_COLUMNS = [
     "graph_id",
     "graph_family",

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nqcomp2027/schemas/phase3c/seed_manifest.schema.json",
+  "title": "NQComp 2027 Phase 3C prospective seed assignments",
+  "description": "One row per (prospective graph, QAOA seed) assignment. Derived role seeds come from the committed SeedSequence hierarchy and are not listed per row.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "dataset_version",
+      "graph_id",
+      "graph_hash",
+      "qaoa_seed",
+      "replicate_index",
+      "plan_designation",
+      "status",
+      "master_seed",
+      "derivation_version",
+      "namespaces",
+      "used_on",
+      "notes"
+    ],
+    "properties": {
+      "dataset_version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "graph_id": {
+        "type": "string",
+        "pattern": "^G0(1[0-2][0-9]|130)$"
+      },
+      "graph_hash": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "qaoa_seed": {
+        "type": "integer",
+        "enum": [1000, 1001, 1002]
+      },
+      "replicate_index": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2,
+        "description": "Rank of the seed in sorted order: 1000 -> 0, 1001 -> 1, 1002 -> 2."
+      },
+      "plan_designation": {
+        "type": "string",
+        "const": "plan_B"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["planned", "not_executed", "planned_not_executed"]
+      },
+      "master_seed": {
+        "type": "integer",
+        "const": 2027
+      },
+      "derivation_version": {
+        "type": "string",
+        "const": "phase3b-seedsequence-v1"
+      },
+      "namespaces": {
+        "type": "string",
+        "const": "graph|parameter_initialization|optimizer|transpilation|optimizer_simulator|final_sampling|noisy_simulator|ml"
+      },
+      "graph_seed_block": {
+        "type": "string",
+        "pattern": "^[0-9]+-[0-9]+$"
+      },
+      "used_on": {
+        "type": "string",
+        "enum": [
+          "phase3c-prospective-30-v1"
+        ]
+      },
+      "notes": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "minItems": 90,
+  "maxItems": 90
+}

@@ -588,3 +588,125 @@ def validate_provenance(record: Mapping) -> None:
         raise DatasetValidationError(
             "master_seed must be an integer when present"
         )
+
+
+# ---------------------------------------------------------------------------
+# Attempt, retry and missing-cell policy helpers
+# ---------------------------------------------------------------------------
+
+
+def first_successful_attempt(
+    ledger: pd.DataFrame,
+    *,
+    graph_id: str,
+    config_id: str,
+    qaoa_seed: int,
+    noise_condition: str,
+) -> str | None:
+    """Return the run_id of the first successful attempt by attempt_order.
+
+    Implements the frozen retry policy: at most one retry, and the primary
+    analysis uses the first successful attempt. Returns None when no successful
+    attempt exists (missing cell).
+    """
+    if ledger is None or ledger.empty:
+        return None
+    mask = (
+        (ledger["graph_id"].astype(str) == str(graph_id))
+        & (ledger["config_id"].astype(str) == str(config_id))
+        & (ledger["qaoa_seed"].astype(int) == int(qaoa_seed))
+        & (ledger["noise_condition"].astype(str) == str(noise_condition))
+    )
+    candidates = ledger.loc[mask].copy()
+    if candidates.empty:
+        return None
+    # one row per attempt identity; attempt_order is constant within a run_id
+    attempts = candidates.groupby("run_id", dropna=False)["attempt_order"].first()
+    status_by_run = candidates.groupby("run_id", dropna=False)["run_status"].apply(
+        lambda values: "success" if (values == "success").any() else "failed"
+    )
+    successful = [
+        run_id
+        for run_id in attempts.index
+        if status_by_run.loc[run_id] == "success"
+    ]
+    if not successful:
+        return None
+    successful.sort(key=lambda run_id: int(attempts.loc[run_id]))
+    return str(successful[0])
+
+
+def cell_is_complete(
+    ledger: pd.DataFrame,
+    *,
+    graph_id: str,
+    config_id: str,
+    qaoa_seed: int,
+    noise_condition: str,
+) -> bool:
+    """A candidate cell is complete iff a successful attempt exists."""
+    return (
+        first_successful_attempt(
+            ledger,
+            graph_id=graph_id,
+            config_id=config_id,
+            qaoa_seed=qaoa_seed,
+            noise_condition=noise_condition,
+        )
+        is not None
+    )
+
+
+def graph_is_complete(
+    ledger: pd.DataFrame,
+    *,
+    graph_id: str,
+    configs: list[str],
+    seeds: list[int],
+    conditions: list[str],
+) -> bool:
+    """A graph is complete iff every required candidate cell is complete."""
+    for config_id in configs:
+        for seed in seeds:
+            for condition in conditions:
+                if not cell_is_complete(
+                    ledger,
+                    graph_id=graph_id,
+                    config_id=config_id,
+                    qaoa_seed=seed,
+                    noise_condition=condition,
+                ):
+                    return False
+    return True
+
+
+# ---------------------------------------------------------------------------
+# Complete-case graph policy helpers
+# ---------------------------------------------------------------------------
+
+
+def complete_case_graphs(
+    graph_ids: list[str],
+    completeness: dict[str, bool],
+) -> list[str]:
+    """Return the graphs that are complete for all required primary cells."""
+    return [gid for gid in graph_ids if completeness.get(gid, False)]
+
+
+def excluded_graphs(
+    graph_ids: list[str],
+    completeness: dict[str, bool],
+    reasons: dict[str, str] | None = None,
+) -> list[tuple[str, str]]:
+    """Return (graph_id, reason) for incomplete graphs."""
+    reasons = reasons or {}
+    result: list[tuple[str, str]] = []
+    for gid in graph_ids:
+        if not completeness.get(gid, False):
+            result.append((gid, reasons.get(gid, "missing required candidate cell")))
+    return result
+
+
+def confirmatory_if_enough(complete_count: int, threshold: int = 24) -> bool:
+    """Primary analysis is confirmatory only if at least threshold graphs complete."""
+    return complete_count >= threshold

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass
 
 from qiskit_aer.noise import NoiseModel, depolarizing_error, ReadoutError
@@ -86,3 +88,21 @@ def build_noise_model(condition_id: str) -> NoiseModel | None:
         model.add_all_qubit_readout_error(readout)
 
     return model
+
+
+def noise_model_hash(condition_id: str) -> str:
+    """Return a stable SHA-256 hash of one noise condition's parameters."""
+
+    if condition_id not in NOISE_CONDITIONS:
+        raise ValueError(f"Unknown noise condition: {condition_id}")
+
+    condition = NOISE_CONDITIONS[condition_id]
+    payload = {
+        "condition_id": condition.condition_id,
+        "single_qubit_error": condition.single_qubit_error,
+        "two_qubit_error": condition.two_qubit_error,
+        "readout_error": condition.readout_error,
+        "description": condition.description,
+    }
+    encoded = json.dumps(payload, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()

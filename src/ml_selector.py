@@ -120,52 +120,68 @@ def validate_split_integrity(data: pd.DataFrame) -> None:
 
 
 def build_enhanced_graph_features(graph_metadata: pd.DataFrame) -> pd.DataFrame:
-    """Reconstruct deterministic graphs and compute pre-execution features."""
+    """Compute pre-execution graph features from the actual edge list.
+
+    The declared family and the edge list come from the frozen manifest.
+    This function never rebuilds a graph from generator settings such as
+    ``probability = 0.35`` or ``degree = 4``.
+    """
     import networkx as nx
 
-    from .graph_generation import GraphSpec, generate_graph
+    from .features import graph_from_edge_list
+    from .provenance import graph_hash as compute_graph_hash
 
     required = {
         "graph_id",
         "graph_family",
         "num_nodes",
         "num_edges",
-        "graph_seed",
+        "edge_list",
     }
     missing = required - set(graph_metadata.columns)
     if missing:
-        raise ValueError(f"Missing graph metadata: {sorted(missing)}")
+        raise ValueError(
+            f"Missing graph metadata (edge list required): {sorted(missing)}"
+        )
 
     metadata_columns = [
         "graph_id",
         "graph_family",
         "num_nodes",
         "num_edges",
-        "graph_seed",
+        "edge_list",
     ]
+    if "graph_hash" in graph_metadata.columns:
+        metadata_columns.append("graph_hash")
     unique = graph_metadata[metadata_columns].drop_duplicates()
     if unique["graph_id"].duplicated().any():
         raise ValueError("Inconsistent graph metadata for a graph_id")
 
     rows: list[dict] = []
     for row in unique.sort_values("graph_id").itertuples(index=False):
-        spec = GraphSpec(
-            graph_id=str(row.graph_id),
-            family=str(row.graph_family),
-            num_nodes=int(row.num_nodes),
-            seed=int(row.graph_seed),
-            probability=0.35 if row.graph_family == "erdos_renyi" else None,
-            degree=4 if row.graph_family == "random_regular" else None,
+        graph = graph_from_edge_list(
+            str(row.edge_list), int(row.num_nodes)
         )
-        graph = generate_graph(spec)
         if graph.number_of_edges() != int(row.num_edges):
             raise ValueError(
-                f"Reconstructed edge count mismatch for {row.graph_id}: "
+                f"Edge count mismatch for {row.graph_id}: "
                 f"{graph.number_of_edges()} != {int(row.num_edges)}"
             )
+        if hasattr(row, "graph_hash"):
+            recomputed = compute_graph_hash(graph)
+            if str(row.graph_hash) != recomputed:
+                raise ValueError(
+                    f"Graph hash mismatch for {row.graph_id}: "
+                    f"{row.graph_hash} != {recomputed}"
+                )
 
-        degrees = np.asarray([degree for _, degree in graph.degree()], dtype=float)
-        components = [len(component) for component in nx.connected_components(graph)]
+        degrees = np.asarray(
+            [degree for _, degree in graph.degree()], dtype=float
+        )
+        components = [
+            len(component)
+            for component in nx.connected_components(graph)
+        ]
         adjacency = nx.to_numpy_array(graph, dtype=float)
         adjacency_eigenvalues = np.linalg.eigvalsh(adjacency)
         spectral_radius = float(adjacency_eigenvalues[-1])
@@ -559,6 +575,57 @@ def exact_sign_flip_pvalue(values: Iterable[float]) -> float:
         extreme += int(statistic >= observed - 1e-15)
         total += 1
     return float(extreme / total)
+
+
+def monte_carlo_sign_flip_pvalue(
+    values: Iterable[float],
+    *,
+    n_permutations: int = 1_000_000,
+    seed: int = 20271213,
+) -> float:
+    """Two-sided Monte Carlo paired sign-flip p-value.
+
+    This is the proposed tractable replacement for exhaustive 2^n
+    enumeration. The plus-one correction keeps the p-value away from
+    zero for a finite Monte Carlo run.
+    """
+    differences = np.asarray(list(values), dtype=float)
+    differences = differences[np.isfinite(differences)]
+    if len(differences) == 0:
+        return float("nan")
+    observed = abs(float(differences.mean()))
+    if n_permutations < 1:
+        raise ValueError("n_permutations must be positive")
+    rng = np.random.default_rng(seed)
+    # Work in chunks to keep memory bounded.
+    extreme = 0
+    chunk = 100_000
+    remaining = int(n_permutations)
+    while remaining > 0:
+        size = min(chunk, remaining)
+        signs = rng.choice(
+            np.array([-1.0, 1.0]),
+            size=(size, len(differences)),
+        )
+        stats = np.abs(signs @ differences / len(differences))
+        extreme += int((stats >= observed - 1e-15).sum())
+        remaining -= size
+    # Plus-one correction.
+    return float((extreme + 1) / (int(n_permutations) + 1))
+
+
+def holm_adjust(pvalues: Iterable[float]) -> list[float]:
+    """Holm step-down adjustment for a family of p-values."""
+    values = [float(p) for p in pvalues]
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    adjusted = [0.0] * len(values)
+    running = 0.0
+    for rank, index in enumerate(order):
+        factor = len(values) - rank
+        value = min(1.0, factor * values[index])
+        running = max(running, value)
+        adjusted[index] = running
+    return adjusted
 
 
 def graph_clustered_paired_stats(

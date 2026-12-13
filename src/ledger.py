@@ -13,6 +13,7 @@ one run carries the same run totals.
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 from typing import Mapping
@@ -20,11 +21,13 @@ from uuid import uuid4
 
 import pandas as pd
 
+from .noise import noise_model_hash as compute_noise_model_hash
 from .provenance import (
     DATASET_VERSION,
     circuit_hash as compute_circuit_hash,
     collect_provenance,
     describe_simulator,
+    experiment_config_hash,
     package_versions,
 )
 
@@ -33,10 +36,14 @@ LEDGER_COLUMNS = (
     "code_commit",
     "source_tree_hash",
     "run_id",
+    "parent_run_id",
+    "attempt_order",
     "graph_id",
     "graph_hash",
     "config_id",
+    "configuration_hash",
     "noise_condition",
+    "noise_model_hash",
     "qaoa_seed",
     "master_seed",
     "replicate_index",
@@ -46,6 +53,7 @@ LEDGER_COLUMNS = (
     "optimizer_evaluations",
     "circuit_executions",
     "shots_per_circuit",
+    "recorded_shot_budget",
     "total_executed_shots",
     "circuit_depth",
     "two_qubit_gates",
@@ -56,6 +64,8 @@ LEDGER_COLUMNS = (
     "device",
     "package_versions",
     "wall_seconds",
+    "run_start_timestamp",
+    "run_end_timestamp",
     "run_status",
     "failure_reason",
 )
@@ -127,7 +137,12 @@ class ExecutionLedger:
         replicate_index: int = 0,
         reserve_for_final: bool = True,
         shot_budget: int | None = None,
+        recorded_shot_budget: int | None = None,
         run_id: str | None = None,
+        parent_run_id: str | None = None,
+        attempt_order: int = 1,
+        noise_model_hash: str | None = None,
+        configuration_hash: str | None = None,
     ) -> None:
         """Start a new attempt and reset the per-run counters.
 
@@ -146,28 +161,50 @@ class ExecutionLedger:
             f"_S{int(qaoa_seed)}_R{int(replicate_index)}"
         )
 
+        if recorded_shot_budget is None:
+            recorded_shot_budget = shot_budget
+
+        if noise_model_hash is None:
+            noise_model_hash = compute_noise_model_hash(str(noise_condition))
+
+        if configuration_hash is None:
+            configuration_hash = experiment_config_hash()
+
         self._run = {
             "run_id": (
                 str(run_id)
                 if run_id is not None
                 else f"{attempt_key}_A{uuid4().hex[:12]}"
             ),
+            "parent_run_id": (
+                None if parent_run_id is None else str(parent_run_id)
+            ),
+            "attempt_order": int(attempt_order),
             "graph_id": str(graph_id),
             "graph_hash": str(graph_hash),
             "config_id": str(config_id),
+            "configuration_hash": str(configuration_hash),
             "noise_condition": str(noise_condition),
+            "noise_model_hash": str(noise_model_hash),
             "qaoa_seed": int(qaoa_seed),
             "master_seed": int(master_seed),
             "replicate_index": int(replicate_index),
+            "run_start_timestamp": datetime.now(timezone.utc).isoformat(),
+            "run_end_timestamp": None,
         }
         self._run_row_start = len(self._rows)
         self._executions = 0
         self._total_shots = 0
         self._optimizer_evaluations = 0
         self._budget = int(budget)
-        self._shot_budget = None if shot_budget is None else int(shot_budget)
+        self._shot_budget = None if recorded_shot_budget is None else int(recorded_shot_budget)
         self._reserve_for_final = bool(reserve_for_final)
         self._shots_per_circuit = int(shots_per_circuit)
+        self._recorded_shot_budget = (
+            None
+            if recorded_shot_budget is None
+            else int(recorded_shot_budget)
+        )
 
     def finish_run(self, *, optimizer_evaluations: int | None = None) -> None:
         """Fill the run totals on every row of the current run."""
@@ -177,10 +214,16 @@ class ExecutionLedger:
         if optimizer_evaluations is not None:
             self._optimizer_evaluations = int(optimizer_evaluations)
 
+        if self._run is not None:
+            self._run["run_end_timestamp"] = datetime.now(
+                timezone.utc
+            ).isoformat()
+
         for row in self._rows[self._run_row_start:]:
             row["circuit_executions"] = self._executions
             row["total_executed_shots"] = self._total_shots
             row["optimizer_evaluations"] = self._optimizer_evaluations
+            row["run_end_timestamp"] = self._run["run_end_timestamp"]
 
     # ------------------------------------------------------------------
     # Budget enforcement
@@ -258,6 +301,10 @@ class ExecutionLedger:
             counts = result.get_counts(circuit)
         except Exception as exc:
             wall_seconds = perf_counter() - start
+            if self._run is not None:
+                self._run["run_end_timestamp"] = datetime.now(
+                    timezone.utc
+                ).isoformat()
             self._append_row(
                 shots=shots,
                 seed=seed,
@@ -326,10 +373,18 @@ class ExecutionLedger:
                     "source_tree_hash", "unknown"
                 ),
                 "run_id": run["run_id"],
+                "parent_run_id": (
+                    ""
+                    if run.get("parent_run_id") is None
+                    else run["parent_run_id"]
+                ),
+                "attempt_order": int(run["attempt_order"]),
                 "graph_id": run["graph_id"],
                 "graph_hash": run["graph_hash"],
                 "config_id": run["config_id"],
+                "configuration_hash": run["configuration_hash"],
                 "noise_condition": run["noise_condition"],
+                "noise_model_hash": run["noise_model_hash"],
                 "qaoa_seed": run["qaoa_seed"],
                 "master_seed": run["master_seed"],
                 "replicate_index": run["replicate_index"],
@@ -341,6 +396,11 @@ class ExecutionLedger:
                 ),
                 "circuit_executions": "",
                 "shots_per_circuit": int(shots),
+                "recorded_shot_budget": (
+                    ""
+                    if self._shot_budget is None
+                    else int(self._shot_budget)
+                ),
                 "total_executed_shots": "",
                 "circuit_depth": int(circuit_depth),
                 "two_qubit_gates": int(two_qubit_gates),
@@ -351,6 +411,12 @@ class ExecutionLedger:
                 "device": descriptor["device"],
                 "package_versions": self._package_versions,
                 "wall_seconds": float(wall_seconds),
+                "run_start_timestamp": run["run_start_timestamp"],
+                "run_end_timestamp": (
+                    ""
+                    if run.get("run_end_timestamp") is None
+                    else run["run_end_timestamp"]
+                ),
                 "run_status": run_status,
                 "failure_reason": failure_reason,
             }
