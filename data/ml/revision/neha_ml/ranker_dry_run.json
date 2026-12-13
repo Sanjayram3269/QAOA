@@ -1,0 +1,24 @@
+{
+  "status": "one_fold_retrospective_feasibility_only_not_model_selection",
+  "input_sha256": "615c1e0a77d1df6e4b48637bb4852927166f21eae7a6dacd6ec15db1ff48639b",
+  "repeat": 0,
+  "fold": 0,
+  "train_graphs": 80,
+  "held_out_graphs": 20,
+  "fit_report": {
+    "training_graphs": 80,
+    "training_contexts": 240,
+    "unordered_pairs": 15821,
+    "excluded_exact_ties": 19,
+    "augmented_rows": 31642,
+    "feature_columns": 312,
+    "fit_seconds": 0.6672762599991984,
+    "converged": true
+  },
+  "total_fit_seconds_excluding_graph_feature_reconstruction": 0.8156148800007941,
+  "decision_cases": 120,
+  "mean_quality": 0.7181761394053725,
+  "mean_feasible_oracle_regret": 0.01630832524261614,
+  "prospective_holdout_used": false,
+  "raw_qaoa_files_read_or_modified": false
+}
