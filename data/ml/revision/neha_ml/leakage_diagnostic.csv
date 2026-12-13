@@ -1,0 +1,3 @@
+split,train_rows,test_rows,train_graphs,test_graphs,overlapping_graphs,row_rmse
+graph_wise,2520,1080,70,30,0,0.03817129610001679
+row_wise,2520,1080,100,100,100,0.026572899467472988
