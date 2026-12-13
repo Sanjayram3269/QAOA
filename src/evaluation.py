@@ -10,8 +10,10 @@ import networkx as nx
 import pandas as pd
 
 from .configurations import CONFIGURATIONS
+from .ledger import ExecutionLedger
 from .maxcut import approximation_ratio, exact_maxcut
 from .qaoa import evaluate_qaoa_parameters, run_qaoa
+from .reproducibility import DEFAULT_MASTER_SEED, seed_replicate_map
 
 SCHEMA_VERSION = "1.0"
 
@@ -94,6 +96,8 @@ def evaluate_graph(
     exact_max_nodes: int = 20,
     max_optimizer_evals: int = 80,
     max_circuit_executions: int = 200,
+    master_seed: int = DEFAULT_MASTER_SEED,
+    ledger: ExecutionLedger | None = None,
 ) -> pd.DataFrame:
     """
     Evaluate all canonical configurations.
@@ -112,9 +116,9 @@ def evaluate_graph(
     )
 
     if run_seeds is not None:
-        seeds = tuple(run_seeds)
+        replicate_map = seed_replicate_map(run_seeds)
     elif run_seed_start is not None:
-        seeds = (run_seed_start,)
+        replicate_map = seed_replicate_map((run_seed_start,))
     else:
         raise ValueError(
             "Either run_seed_start or run_seeds must be provided."
@@ -122,7 +126,7 @@ def evaluate_graph(
 
     rows: list[dict] = []
 
-    for run_seed in seeds:
+    for run_seed, replicate_index in replicate_map.items():
         for config in CONFIGURATIONS:
 
             result = run_qaoa(
@@ -133,6 +137,11 @@ def evaluate_graph(
                 noise_condition=noise_condition,
                 seed=run_seed,
                 max_circuit_executions=max_circuit_executions,
+                master_seed=master_seed,
+                graph_id=graph_id,
+                config_id=config.config_id,
+                replicate_index=replicate_index,
+                ledger=ledger,
             )
 
             rows.append(
@@ -185,6 +194,9 @@ def evaluate_noisy_graph(
     exact_max_nodes: int = 20,
     configs: Sequence | None = None,
     run_seeds: Iterable[int] | None = None,
+    max_circuit_executions: int = 200,
+    master_seed: int = DEFAULT_MASTER_SEED,
+    ledger: ExecutionLedger | None = None,
 ) -> pd.DataFrame:
     """
     Evaluate the N0-optimized parameters under N1/N2 noise.
@@ -237,11 +249,16 @@ def evaluate_noisy_graph(
             for config in configs
         }
 
-    allowed_seeds = (
-        set(int(seed) for seed in run_seeds)
-        if run_seeds is not None
-        else None
-    )
+    # The replicate index is the rank of the QAOA seed, not its position
+    # in the supplied tuple. Any tuple order gives the same association.
+    if run_seeds is not None:
+        replicate_map = seed_replicate_map(run_seeds)
+        allowed_seeds: set[int] | None = set(replicate_map)
+    else:
+        replicate_map = seed_replicate_map(
+            n0_results["run_seed"].astype(int).unique()
+        )
+        allowed_seeds = None
 
     optimum, _ = exact_maxcut(
         graph,
@@ -268,12 +285,20 @@ def evaluate_noisy_graph(
 
         run_seed = int(n0_row["run_seed"])
 
+        if run_seed not in replicate_map:
+            raise ValueError(
+                f"No replicate index for QAOA seed {run_seed} of graph "
+                f"{graph_id}. Supply the complete run_seeds tuple."
+            )
+
         if allowed_seeds is not None and run_seed not in allowed_seeds:
             continue
 
         parameters = _parse_parameters(
             n0_row["optimal_parameters"]
         )
+
+        replicate_index = replicate_map[run_seed]
 
         result = evaluate_qaoa_parameters(
             graph=graph,
@@ -283,6 +308,12 @@ def evaluate_noisy_graph(
             noise_condition=noise_condition,
             seed=run_seed,
             parameters=parameters,
+            max_circuit_executions=max_circuit_executions,
+            master_seed=master_seed,
+            graph_id=graph_id,
+            config_id=config.config_id,
+            replicate_index=replicate_index,
+            ledger=ledger,
         )
 
         rows.append(

@@ -10,6 +10,13 @@ Performance notes
 * N1/N2 evaluation reuses the parameters learned from N0 and performs exactly
   one simulator execution per configuration.
 * The simulator device is selected with QAOA_DEVICE=CPU or QAOA_DEVICE=GPU.
+
+Randomness
+----------
+Every random role uses its own derived seed from src.reproducibility.
+No role reuses another role's seed, and no seed is made by adding an
+offset. The historical raw dataset used the raw run seed as the
+simulator seed; this module does not reinterpret that dataset.
 """
 
 from __future__ import annotations
@@ -25,8 +32,19 @@ from qiskit.circuit import Parameter
 from qiskit_aer import AerSimulator
 from scipy.optimize import minimize
 
+from .ledger import (
+    ExecutionLedger,
+    ExecutionLimitError,
+    FINAL_SAMPLING_EVAL_INDEX,
+)
 from .maxcut import cut_value
 from .noise import build_noise_model
+from .provenance import circuit_hash, graph_hash
+from .reproducibility import (
+    DEFAULT_MASTER_SEED,
+    derive_run_seeds,
+    optimizer_simulator_seed,
+)
 
 import os
 
@@ -218,6 +236,11 @@ def _run_once(
     shots: int,
     noise_condition: str,
     seed: int,
+    *,
+    ledger: ExecutionLedger,
+    seeds,
+    graph_id: str,
+    config_id: str,
 ) -> tuple[float, int, int, int]:
     """Run one fixed-parameter QAOA circuit execution.
 
@@ -237,7 +260,7 @@ def _run_once(
     compiled = transpile(
         circuit,
         simulator,
-        seed_transpiler=seed,
+        seed_transpiler=seeds.transpilation,
     )
 
     two_qubit_gates = sum(
@@ -245,13 +268,20 @@ def _run_once(
     )
     circuit_depth = int(compiled.depth())
 
-    result = simulator.run(
-        compiled,
+    # The noise condition is part of the noise seed labels, so N1 and N2
+    # always receive different simulator seeds.
+    counts = ledger.execute(
+        simulator=simulator,
+        circuit=compiled,
         shots=shots,
-        seed_simulator=seed,
-    ).result()
+        seed=seeds.noisy_simulator,
+        role="fixed_parameter_eval",
+        eval_index=FINAL_SAMPLING_EVAL_INDEX,
+        circuit_depth=circuit_depth,
+        two_qubit_gates=two_qubit_gates,
+        transpiled_circuit_hash=circuit_hash(compiled),
+    )
 
-    counts = result.get_counts(compiled)
     expected, best_sampled = _counts_to_cut_statistics(graph, counts)
 
     return expected, best_sampled, circuit_depth, two_qubit_gates
@@ -265,6 +295,13 @@ def evaluate_qaoa_parameters(
     noise_condition: str,
     seed: int,
     parameters: tuple[float, ...],
+    *,
+    max_circuit_executions: int = 200,
+    master_seed: int = DEFAULT_MASTER_SEED,
+    graph_id: str | None = None,
+    config_id: str | None = None,
+    replicate_index: int = 0,
+    ledger: ExecutionLedger | None = None,
 ) -> QAOAResult:
     """Evaluate fixed QAOA parameters without running an optimizer."""
     if depth < 1:
@@ -272,6 +309,9 @@ def evaluate_qaoa_parameters(
 
     if shots <= 0:
         raise ValueError("shots must be positive")
+
+    if max_circuit_executions < 1:
+        raise ValueError("At least one circuit execution is required")
 
     parameters_array = np.asarray(parameters, dtype=float)
 
@@ -283,6 +323,39 @@ def evaluate_qaoa_parameters(
     gamma = parameters_array[:depth]
     beta = parameters_array[depth:]
 
+    signature = graph_hash(graph)
+    gid = str(graph_id) if graph_id is not None else signature[:12]
+    cid = (
+        str(config_id)
+        if config_id is not None
+        else f"D{depth}-{optimizer}-{shots}-fixed"
+    )
+
+    seeds = derive_run_seeds(
+        master_seed,
+        graph_id=gid,
+        config_id=cid,
+        noise_condition=noise_condition,
+        qaoa_seed=seed,
+        replicate_index=replicate_index,
+    )
+
+    if ledger is None:
+        ledger = ExecutionLedger()
+
+    ledger.begin_run(
+        graph_id=gid,
+        graph_hash=signature,
+        config_id=cid,
+        noise_condition=noise_condition,
+        qaoa_seed=seed,
+        master_seed=master_seed,
+        replicate_index=replicate_index,
+        budget=max_circuit_executions,
+        shots_per_circuit=shots,
+        reserve_for_final=False,
+    )
+
     start = perf_counter()
 
     expected, best_sampled, circuit_depth, two_qubit_gates = _run_once(
@@ -293,9 +366,15 @@ def evaluate_qaoa_parameters(
         shots=shots,
         noise_condition=noise_condition,
         seed=seed,
+        ledger=ledger,
+        seeds=seeds,
+        graph_id=gid,
+        config_id=cid,
     )
 
     runtime = perf_counter() - start
+
+    ledger.finish_run(optimizer_evaluations=0)
 
     return QAOAResult(
         expected_cut=expected,
@@ -305,8 +384,8 @@ def evaluate_qaoa_parameters(
         shots=shots,
         noise_condition=noise_condition,
         optimizer_evaluations=0,
-        circuit_executions=1,
-        total_executed_shots=shots,
+        circuit_executions=ledger.executions,
+        total_executed_shots=ledger.total_shots,
         two_qubit_gates=two_qubit_gates,
         circuit_depth=circuit_depth,
         simulator_runtime_seconds=runtime,
@@ -323,6 +402,12 @@ def run_qaoa(
     noise_condition: str = "N0",
     seed: int = 0,
     max_circuit_executions: int = 200,
+    *,
+    master_seed: int = DEFAULT_MASTER_SEED,
+    graph_id: str | None = None,
+    config_id: str | None = None,
+    replicate_index: int = 0,
+    ledger: ExecutionLedger | None = None,
 ) -> QAOAResult:
     """Optimize and evaluate one QAOA configuration."""
     if depth < 1:
@@ -337,7 +422,40 @@ def run_qaoa(
     if max_circuit_executions < 2:
         raise ValueError("At least two circuit executions are required")
 
-    rng = np.random.default_rng(seed)
+    signature = graph_hash(graph)
+    gid = str(graph_id) if graph_id is not None else signature[:12]
+    cid = (
+        str(config_id)
+        if config_id is not None
+        else f"D{depth}-{optimizer}-{shots}"
+    )
+
+    seeds = derive_run_seeds(
+        master_seed,
+        graph_id=gid,
+        config_id=cid,
+        noise_condition=noise_condition,
+        qaoa_seed=seed,
+        replicate_index=replicate_index,
+    )
+
+    if ledger is None:
+        ledger = ExecutionLedger()
+
+    ledger.begin_run(
+        graph_id=gid,
+        graph_hash=signature,
+        config_id=cid,
+        noise_condition=noise_condition,
+        qaoa_seed=seed,
+        master_seed=master_seed,
+        replicate_index=replicate_index,
+        budget=max_circuit_executions,
+        shots_per_circuit=shots,
+        reserve_for_final=True,
+    )
+
+    rng = np.random.default_rng(seeds.parameter_initialization)
     initial = np.concatenate(
         [
             rng.uniform(0.0, np.pi, depth),
@@ -354,7 +472,7 @@ def run_qaoa(
     compiled = transpile(
         parameterized_circuit,
         simulator,
-        seed_transpiler=seed,
+        seed_transpiler=seeds.transpilation,
     )
 
     two_qubit_gates = sum(
@@ -363,10 +481,11 @@ def run_qaoa(
     circuit_depth = int(compiled.depth())
 
     optimizer_evaluations = 0
-    optimizer_budget = max_circuit_executions - 1
+    best_value = float("inf")
+    best_parameters = np.array(initial, dtype=float)
 
     def objective(parameters: np.ndarray) -> float:
-        nonlocal optimizer_evaluations
+        nonlocal optimizer_evaluations, best_value
 
         gamma = parameters[:depth]
         beta = parameters[depth:]
@@ -387,40 +506,69 @@ def run_qaoa(
             inplace=False,
         )
 
-        evaluation_seed = seed + optimizer_evaluations
+        # One independent simulator stream per objective evaluation.
+        evaluation_seed = optimizer_simulator_seed(
+            master_seed,
+            graph_id=gid,
+            config_id=cid,
+            noise_condition=noise_condition,
+            qaoa_seed=seed,
+            eval_index=optimizer_evaluations,
+            replicate_index=replicate_index,
+        )
 
-        result = simulator.run(
-            bound_circuit,
+        counts = ledger.execute(
+            simulator=simulator,
+            circuit=bound_circuit,
             shots=shots,
-            seed_simulator=evaluation_seed,
-        ).result()
+            seed=evaluation_seed,
+            role="optimizer_eval",
+            eval_index=optimizer_evaluations,
+            circuit_depth=circuit_depth,
+            two_qubit_gates=two_qubit_gates,
+            transpiled_circuit_hash=circuit_hash(bound_circuit),
+        )
 
-        counts = result.get_counts(bound_circuit)
         expected, _ = _counts_to_cut_statistics(graph, counts)
 
+        value = -expected
+
+        if value < best_value:
+            best_value = value
+            best_parameters[:] = parameters
+
         optimizer_evaluations += 1
-        return -expected
+        return value
 
     start = perf_counter()
 
-    if optimizer == "COBYLA":
-        result = minimize(
-            objective,
-            initial,
-            method="COBYLA",
-            options={
-                "maxiter": optimizer_budget,
-                "rhobeg": 0.5,
-            },
-        )
-        parameters = np.asarray(result.x, dtype=float)
-    else:
-        parameters, _, _ = _spsa(
-            objective,
-            initial,
-            optimizer_budget,
-            seed,
-        )
+    try:
+        if optimizer == "COBYLA":
+            result = minimize(
+                objective,
+                initial,
+                method="COBYLA",
+                options={
+                    "maxiter": max_circuit_executions - 1,
+                    "rhobeg": 0.5,
+                },
+            )
+            parameters = np.asarray(result.x, dtype=float)
+        else:
+            parameters, _, _ = _spsa(
+                objective,
+                initial,
+                max_circuit_executions - 1,
+                seeds.optimizer,
+            )
+    except ExecutionLimitError:
+        # The optimizer asked for an execution that the budget forbids.
+        # Stop the optimizer at the cap and use the best parameters found.
+        # The reserved final sampling execution still runs.
+        if optimizer_evaluations == 0:
+            parameters = np.array(initial, dtype=float)
+        else:
+            parameters = np.array(best_parameters, dtype=float)
 
     # One final sampling execution is deliberately kept separate from the
     # optimizer evaluations so circuit_executions = optimizer_evaluations + 1.
@@ -443,18 +591,29 @@ def run_qaoa(
         inplace=False,
     )
 
-    final_result = simulator.run(
-        final_circuit,
+    final_counts = ledger.execute(
+        simulator=simulator,
+        circuit=final_circuit,
         shots=shots,
-        seed_simulator=seed + 100000,
-    ).result()
+        seed=seeds.final_sampling,
+        role="final_sampling",
+        eval_index=FINAL_SAMPLING_EVAL_INDEX,
+        circuit_depth=circuit_depth,
+        two_qubit_gates=two_qubit_gates,
+        transpiled_circuit_hash=circuit_hash(final_circuit),
+    )
 
-    final_counts = final_result.get_counts(final_circuit)
-    expected, best_sampled = _counts_to_cut_statistics(graph, final_counts)
+    expected, best_sampled = _counts_to_cut_statistics(
+        graph, final_counts
+    )
 
     runtime = perf_counter() - start
-    circuit_executions = optimizer_evaluations + 1
 
+    ledger.finish_run(optimizer_evaluations=optimizer_evaluations)
+
+    circuit_executions = ledger.executions
+
+    # Secondary safeguard. The ledger rejects an execution before it runs.
     if circuit_executions > max_circuit_executions:
         raise RuntimeError("Circuit-execution cap was exceeded")
 
@@ -467,7 +626,7 @@ def run_qaoa(
         noise_condition=noise_condition,
         optimizer_evaluations=optimizer_evaluations,
         circuit_executions=circuit_executions,
-        total_executed_shots=shots * circuit_executions,
+        total_executed_shots=ledger.total_shots,
         two_qubit_gates=two_qubit_gates,
         circuit_depth=circuit_depth,
         simulator_runtime_seconds=runtime,

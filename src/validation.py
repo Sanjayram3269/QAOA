@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Mapping
 
 import pandas as pd
 
 from .configurations import CONFIGURATIONS
+from .ledger import LEDGER_COLUMNS, VALID_ROLES
 from .noise import NOISE_CONDITIONS
 
 
@@ -47,28 +49,49 @@ EXPECTED_CONFIG_IDS = {
 
 EXPECTED_NOISE_IDS = set(NOISE_CONDITIONS)
 
-EXPECTED_SEEDS = {20000, 20001, 20002}
+# Run seeds used by the submitted 100-graph dataset (commit 44c26ad).
+EXPECTED_SEEDS = {1000, 1001}
+
+# Superseded contract values. They were never the seeds of the submitted
+# dataset. Keep them frozen for historical reference only.
+HISTORICAL_EXPECTED_SEEDS = {20000, 20001, 20002}
 
 EXPECTED_GRAPH_FAMILIES = {
     "erdos_renyi",
     "random_regular",
 }
 
-MAX_CIRCUIT_EXECUTIONS = 200
+# The submitted experiment runner used a cap of 80 executions per run.
+MAX_CIRCUIT_EXECUTIONS = 80
+
+# Superseded contract value. Keep it for historical reference only.
+HISTORICAL_MAX_CIRCUIT_EXECUTIONS = 200
 
 
 class DatasetValidationError(ValueError):
     """Raised when a raw experiment dataset violates the data contract."""
 
 
-def validate_raw_results(results: pd.DataFrame) -> None:
+def validate_raw_results(
+    results: pd.DataFrame,
+    *,
+    expected_seeds: set[int] | None = None,
+) -> None:
     """Validate a raw quantum experiment DataFrame.
 
     Raises DatasetValidationError when the dataset violates the
     frozen quantum-to-ML data contract.
+
+    ``expected_seeds`` defaults to the submitted dataset seeds. Pass
+    ``HISTORICAL_EXPECTED_SEEDS`` only when auditing an older contract.
     """
     _validate_columns(results)
-    _validate_allowed_values(results)
+    _validate_allowed_values(
+        results,
+        expected_seeds=(
+            EXPECTED_SEEDS if expected_seeds is None else expected_seeds
+        ),
+    )
     _validate_experiment_ids(results)
     _validate_resources(results)
     _validate_measurements(results)
@@ -77,7 +100,11 @@ def validate_raw_results(results: pd.DataFrame) -> None:
     _validate_schema_version(results)
 
 
-def validate_raw_csv(path: str | Path) -> pd.DataFrame:
+def validate_raw_csv(
+    path: str | Path,
+    *,
+    expected_seeds: set[int] | None = None,
+) -> pd.DataFrame:
     """Load and validate a raw CSV.
 
     Returns the loaded DataFrame if validation succeeds.
@@ -88,7 +115,7 @@ def validate_raw_csv(path: str | Path) -> pd.DataFrame:
         raise FileNotFoundError(path)
 
     results = pd.read_csv(path, dtype={"schema_version": str})
-    validate_raw_results(results)
+    validate_raw_results(results, expected_seeds=expected_seeds)
 
     return results
 
@@ -102,7 +129,14 @@ def _validate_columns(results: pd.DataFrame) -> None:
         )
 
 
-def _validate_allowed_values(results: pd.DataFrame) -> None:
+def _validate_allowed_values(
+    results: pd.DataFrame,
+    *,
+    expected_seeds: set[int] | None = None,
+) -> None:
+    if expected_seeds is None:
+        expected_seeds = EXPECTED_SEEDS
+
     if not set(results["config_id"].dropna()).issubset(
         EXPECTED_CONFIG_IDS
     ):
@@ -119,7 +153,7 @@ def _validate_allowed_values(results: pd.DataFrame) -> None:
         raise DatasetValidationError("Unknown graph_family detected")
 
     if not set(results["run_seed"].dropna()).issubset(
-        EXPECTED_SEEDS
+        expected_seeds
     ):
         raise DatasetValidationError("Unexpected run_seed detected")
 
@@ -259,4 +293,298 @@ def _validate_schema_version(results: pd.DataFrame) -> None:
         raise DatasetValidationError(
             f"Expected schema version {SCHEMA_VERSION}, "
             f"found {sorted(versions)}"
+        )
+
+
+# ---------------------------------------------------------------------------
+# Execution ledger and provenance validation
+# ---------------------------------------------------------------------------
+
+LEDGER_REQUIRED_COLUMNS = set(LEDGER_COLUMNS)
+
+LEDGER_RUN_KEYS = [
+    "graph_id",
+    "config_id",
+    "noise_condition",
+    "qaoa_seed",
+    "replicate_index",
+]
+
+LEDGER_RUN_TOTALS = [
+    "optimizer_evaluations",
+    "circuit_executions",
+    "total_executed_shots",
+]
+
+PROVENANCE_REQUIRED_KEYS = (
+    "provenance_schema_version",
+    "code_commit",
+    "working_tree_clean",
+    "source_tree_hash",
+    "source_revision",
+    "python_version",
+    "numpy_version",
+    "networkx_version",
+    "scipy_version",
+    "qiskit_version",
+    "qiskit_aer_version",
+    "backend_name",
+    "simulator_methods",
+    "device",
+    "execution_platform",
+    "experiment_config_hash",
+    "package_versions",
+)
+
+
+def validate_ledger(ledger: pd.DataFrame) -> None:
+    """Validate an execution ledger and its resource accounting.
+
+    Each attempt has its own run_id. The validator checks run identity,
+    attempt completeness, execution-index uniqueness, row and shot
+    accounting, and N1/N2 seed separation.
+    """
+    if ledger is None or ledger.empty:
+        raise DatasetValidationError("Execution ledger is empty")
+
+    missing = LEDGER_REQUIRED_COLUMNS - set(ledger.columns)
+
+    if missing:
+        raise DatasetValidationError(
+            f"Execution ledger is missing columns: {sorted(missing)}"
+        )
+
+    if not set(ledger["execution_role"].dropna()).issubset(
+        set(VALID_ROLES)
+    ):
+        raise DatasetValidationError("Unknown execution_role in ledger")
+
+    if not set(ledger["run_status"].dropna()).issubset(
+        {"success", "failed"}
+    ):
+        raise DatasetValidationError("Unknown run_status in ledger")
+
+    if ledger["transpiled_circuit_hash"].fillna("").eq("").any():
+        raise DatasetValidationError(
+            "Ledger row is missing transpiled_circuit_hash"
+        )
+
+    run_ids = ledger["run_id"].astype(str)
+
+    if run_ids.str.strip().eq("").any():
+        raise DatasetValidationError("Ledger row is missing run_id")
+
+    duplicates = ledger.duplicated(subset=["run_id", "execution_index"])
+
+    if duplicates.any():
+        raise DatasetValidationError(
+            "Duplicate (run_id, execution_index) in ledger"
+        )
+
+    _validate_ledger_identity(ledger)
+
+    for run_id, group in ledger.groupby("run_id", dropna=False):
+        _validate_ledger_run(run_id, group)
+
+    _validate_ledger_seed_separation(ledger)
+
+
+def _validate_ledger_identity(ledger: pd.DataFrame) -> None:
+    """Check that one run_id maps to exactly one run identity."""
+    for run_id, group in ledger.groupby("run_id", dropna=False):
+        identities = group[LEDGER_RUN_KEYS].drop_duplicates()
+
+        if len(identities) != 1:
+            raise DatasetValidationError(
+                f"run_id {run_id} maps to {len(identities)} "
+                "graph/config/seed identities"
+            )
+
+
+def _validate_ledger_run(run_id, group: pd.DataFrame) -> None:
+    """Validate one execution attempt."""
+    executions = len(group)
+
+    missing_totals = [
+        column
+        for column in LEDGER_RUN_TOTALS
+        if (
+            group[column].isna()
+            | group[column].astype(str).str.strip().eq("")
+        ).any()
+    ]
+
+    if missing_totals:
+        raise DatasetValidationError(
+            f"Incomplete attempt {run_id}: missing {missing_totals}. "
+            "The run did not finish."
+        )
+
+    declared = group["circuit_executions"].unique()
+
+    if len(declared) != 1 or int(declared[0]) != executions:
+        raise DatasetValidationError(
+            f"Ledger execution count mismatch for run {run_id}: "
+            f"{executions} rows, declared {declared.tolist()}"
+        )
+
+    totals = group["total_executed_shots"].unique()
+    shot_sum = int(group["shots_per_circuit"].sum())
+
+    if len(totals) != 1 or int(totals[0]) != shot_sum:
+        raise DatasetValidationError(
+            f"Ledger shot accounting mismatch for run {run_id}"
+        )
+
+    indices = sorted(int(value) for value in group["execution_index"])
+
+    if indices != list(range(executions)):
+        raise DatasetValidationError(
+            f"Execution indices of run {run_id} are not contiguous "
+            f"from 0 to {executions - 1}"
+        )
+
+    roles = group["execution_role"]
+    final_rows = int((roles == "final_sampling").sum())
+
+    if final_rows > 1:
+        raise DatasetValidationError(
+            f"Run {run_id} has more than one final sampling execution"
+        )
+
+    if (roles == "optimizer_eval").any() and final_rows != 1:
+        raise DatasetValidationError(
+            f"Optimized run {run_id} is missing its final sampling "
+            "execution"
+        )
+
+    if (roles == "fixed_parameter_eval").any() and final_rows != 0:
+        raise DatasetValidationError(
+            f"Fixed-parameter run {run_id} has a final sampling execution"
+        )
+
+    if not group["simulator_seed"].is_unique:
+        raise DatasetValidationError(
+            f"Simulator seed reused inside run {run_id}"
+        )
+
+
+def _validate_ledger_seed_separation(ledger: pd.DataFrame) -> None:
+    n1 = ledger[ledger["noise_condition"] == "N1"]
+    n2 = ledger[ledger["noise_condition"] == "N2"]
+
+    if n1.empty or n2.empty:
+        return
+
+    key_columns = [
+        "graph_id",
+        "config_id",
+        "qaoa_seed",
+        "replicate_index",
+    ]
+
+    for key, group in n1.groupby(key_columns, dropna=False):
+        key_values = key if isinstance(key, tuple) else (key,)
+        match = n2
+
+        for column, value in zip(key_columns, key_values):
+            match = match[match[column] == value]
+
+        if match.empty:
+            continue
+
+        shared = set(group["simulator_seed"]) & set(
+            match["simulator_seed"]
+        )
+
+        if shared:
+            raise DatasetValidationError(
+                "N1 and N2 reuse simulator seeds for run "
+                f"{key}: {sorted(shared)}"
+            )
+
+
+def validate_provenance(record: Mapping) -> None:
+    """Validate a provenance record.
+
+    The record must describe simulator execution, never hardware.
+    """
+    if not isinstance(record, Mapping):
+        raise DatasetValidationError("Provenance record must be a mapping")
+
+    missing = [
+        key for key in PROVENANCE_REQUIRED_KEYS if key not in record
+    ]
+
+    if missing:
+        raise DatasetValidationError(
+            f"Missing provenance keys: {missing}"
+        )
+
+    empty = [
+        key
+        for key in PROVENANCE_REQUIRED_KEYS
+        if record[key] in (None, "", {})
+    ]
+
+    if empty:
+        raise DatasetValidationError(
+            f"Empty provenance values: {empty}"
+        )
+
+    if str(record["execution_platform"]) != "simulator":
+        raise DatasetValidationError(
+            "Provenance must report simulator execution"
+        )
+
+    commit = str(record["code_commit"])
+
+    if commit != "unknown":
+        if len(commit) != 40 or any(
+            char not in "0123456789abcdef" for char in commit
+        ):
+            raise DatasetValidationError(
+                f"Invalid code_commit in provenance: {commit}"
+            )
+
+    config_hash = str(record["experiment_config_hash"])
+
+    if len(config_hash) != 64 or any(
+        char not in "0123456789abcdef" for char in config_hash
+    ):
+        raise DatasetValidationError(
+            "Invalid experiment_config_hash in provenance"
+        )
+
+    tree_hash = str(record["source_tree_hash"])
+
+    if tree_hash != "unknown" and (
+        len(tree_hash) != 64
+        or any(char not in "0123456789abcdef" for char in tree_hash)
+    ):
+        raise DatasetValidationError(
+            "Invalid source_tree_hash in provenance"
+        )
+
+    clean = record.get("working_tree_clean")
+
+    if clean is not None and not isinstance(clean, (bool,)):
+        raise DatasetValidationError(
+            "working_tree_clean must be a boolean or null"
+        )
+
+    commit_text = str(record["code_commit"])
+    revision = str(record["source_revision"])
+
+    if not clean and commit_text != "unknown":
+        if revision == commit_text:
+            raise DatasetValidationError(
+                "A dirty working tree must not claim the bare commit"
+            )
+
+    master_seed = record.get("master_seed")
+
+    if master_seed is not None and not isinstance(master_seed, int):
+        raise DatasetValidationError(
+            "master_seed must be an integer when present"
         )

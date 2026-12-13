@@ -44,6 +44,9 @@ from src.evaluation import (
     save_raw_results,
 )
 from src.graph_generation import GraphSpec, generate_graph
+from src.ledger import ExecutionLedger, append_ledger_csv
+from src.provenance import collect_provenance, save_provenance
+from src.reproducibility import DEFAULT_MASTER_SEED
 
 
 # ===========================================================================
@@ -65,6 +68,13 @@ OUTPUT_DIR = ROOT / "data" / "results"
 
 N0_OUTPUT = OUTPUT_DIR / "n0_results.csv"
 NOISY_OUTPUT = OUTPUT_DIR / "noisy_results.csv"
+
+# Separate execution ledger. It records one row per simulator execution.
+LEDGER_OUTPUT = OUTPUT_DIR / "execution_ledger.csv"
+PROVENANCE_OUTPUT = OUTPUT_DIR / "provenance.json"
+
+MAX_CIRCUIT_EXECUTIONS = 80
+MASTER_SEED = DEFAULT_MASTER_SEED
 
 MANIFEST_PATH = ROOT / "data" / "graphs" / "master_graph_manifest.csv"
 
@@ -479,6 +489,8 @@ def run_n0_graph(
 
     print("  N0 — optimized QAOA")
 
+    ledger = ExecutionLedger()
+
     result = evaluate_graph(
         graph=graph,
         graph_id=graph_id,
@@ -487,8 +499,12 @@ def run_n0_graph(
         noise_condition="N0",
         run_seeds=RUN_SEEDS,
         exact_max_nodes=20,
-        max_circuit_executions=80,
+        max_circuit_executions=MAX_CIRCUIT_EXECUTIONS,
+        master_seed=MASTER_SEED,
+        ledger=ledger,
     )
+
+    append_ledger_csv(ledger.as_dataframe(), LEDGER_OUTPUT)
 
     if not isinstance(result, pd.DataFrame):
         result = pd.DataFrame(result)
@@ -587,6 +603,8 @@ def run_noise_graph(
             f"{len(missing_n0)} missing fixed-parameter evaluations"
         )
 
+        ledger = ExecutionLedger()
+
         result = evaluate_noisy_graph(
             graph=graph,
             graph_id=graph_id,
@@ -595,7 +613,13 @@ def run_noise_graph(
             noise_condition=noise_condition,
             n0_results=missing_n0,
             exact_max_nodes=20,
+            run_seeds=RUN_SEEDS,
+            max_circuit_executions=1,
+            master_seed=MASTER_SEED,
+            ledger=ledger,
         )
+
+        append_ledger_csv(ledger.as_dataframe(), LEDGER_OUTPUT)
 
         if not isinstance(result, pd.DataFrame):
             result = pd.DataFrame(result)
@@ -634,6 +658,11 @@ def main() -> None:
     OUTPUT_DIR.mkdir(
         parents=True,
         exist_ok=True,
+    )
+
+    save_provenance(
+        collect_provenance(master_seed=MASTER_SEED),
+        PROVENANCE_OUTPUT,
     )
 
     if args.mode == "n0":
