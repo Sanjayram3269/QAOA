@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import hashlib
+from time import perf_counter
 
 import numpy as np
 import pandas as pd
+from scipy.spatial.distance import cdist
 from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import RepeatedStratifiedKFold, train_test_split
-from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 
 from .ml_selector import BUDGETS, FEATURE_SETS, GRAPH_FEATURES, TARGET, make_model
@@ -112,12 +113,22 @@ def rule_choices(train: pd.DataFrame, test: pd.DataFrame, min_graphs: int = 3) -
 
 
 def nearest_choices(train: pd.DataFrame, test: pd.DataFrame, k: int = 5) -> pd.DataFrame:
-    """Scale graph descriptors using training graphs, then average neighbour outcomes."""
+    """Scale on training graphs; resolve equal distances by graph ID."""
     train_graphs = train[["graph_id", *GRAPH_FEATURES]].drop_duplicates("graph_id").sort_values("graph_id")
     test_graphs = test[["graph_id", *GRAPH_FEATURES]].drop_duplicates("graph_id").sort_values("graph_id")
     scaler = StandardScaler().fit(train_graphs[GRAPH_FEATURES])
-    neighbours = NearestNeighbors(n_neighbors=min(k, len(train_graphs))).fit(scaler.transform(train_graphs[GRAPH_FEATURES]))
-    _, indices = neighbours.kneighbors(scaler.transform(test_graphs[GRAPH_FEATURES]))
+    distances = cdist(
+        scaler.transform(test_graphs[GRAPH_FEATURES]),
+        scaler.transform(train_graphs[GRAPH_FEATURES]),
+        metric="euclidean",
+    )
+    # NearestNeighbors may return arbitrary graph IDs for exact/near-exact
+    # distance ties. The rounded-distance rule is fixed before outcome lookup.
+    ids = train_graphs["graph_id"].to_numpy(dtype=str)
+    indices = np.asarray([
+        np.lexsort((ids, np.round(row, 12)))[:min(k, len(ids))]
+        for row in distances
+    ])
     lookup = pd.DataFrame({
         "graph_id": np.repeat(test_graphs["graph_id"].to_numpy(), indices.shape[1]),
         "neighbor_graph_id": train_graphs["graph_id"].to_numpy()[indices.ravel()],
@@ -158,23 +169,55 @@ def score_choices(test: pd.DataFrame, choices: pd.DataFrame, method: str) -> pd.
     )[KEY + ["oracle_quality"]]
     selected = selected.merge(oracle, on=KEY, validate="one_to_one")
     selected["method"] = method
-    selected["regret"] = (selected["oracle_quality"] - selected["quality"]).clip(lower=0)
+    selected["regret"] = selected["oracle_quality"] - selected["quality"]
+    if (selected["regret"] < -1e-12).any():
+        raise ValueError(f"{method} selected quality exceeds feasible oracle")
     return selected
 
 
-def evaluate(data: pd.DataFrame, n_splits: int = 5, repeats: int = 3, seed: int = 2027, trees: int = 500):
+def _graph_ids_sha256(ids: set[str]) -> str:
+    return hashlib.sha256(("\n".join(sorted(ids)) + "\n").encode("utf-8")).hexdigest()
+
+
+def evaluate(data: pd.DataFrame, n_splits: int = 5, repeats: int = 3, seed: int = 2027,
+             trees: int = 500, include_ranker: bool = False):
     validate_population(data)
-    cases, assignments = [], []
+    cases, assignments, provenance = [], [], []
     for repeat, fold, train_ids, test_ids in graph_folds(data, n_splits, repeats, seed):
         train = data[data["graph_id"].isin(train_ids)]
         test = data[data["graph_id"].isin(test_ids)]
-        assignments.extend({"repeat": repeat, "fold": fold, "graph_id": graph} for graph in sorted(test_ids))
+        model_seed = seed + repeat * n_splits + fold
+        assignments.extend({"repeat": repeat, "fold": fold, "graph_id": graph,
+                            "model_seed": model_seed} for graph in sorted(test_ids))
+        fold_record = {
+            "repeat": repeat, "fold": fold, "split_seed": seed, "model_seed": model_seed,
+            "train_graphs": len(train_ids), "test_graphs": len(test_ids),
+            "train_graph_ids_sha256": _graph_ids_sha256(train_ids),
+            "test_graph_ids_sha256": _graph_ids_sha256(test_ids),
+            "train_graph_ids": ";".join(sorted(train_ids)),
+            "test_graph_ids": ";".join(sorted(test_ids)),
+        }
         methods = {
             "fixed": fixed_choices(train, test),
             "rule": rule_choices(train, test),
             "nearest": nearest_choices(train, test),
-            "extra_trees": ml_choices(train, test, seed + repeat * n_splits + fold, trees),
+            "extra_trees": ml_choices(train, test, model_seed, trees),
         }
+        if include_ranker:
+            # Local import avoids a circular dependency with the ranker's
+            # shared feasibility/choice helpers.
+            from .revision_ranker import PairwiseLogisticRanker
+
+            ranker = PairwiseLogisticRanker(seed=model_seed)
+            started = perf_counter()
+            ranker.fit(train)
+            fold_record["ranker_total_fit_seconds"] = perf_counter() - started
+            fold_record["ranker_model_fit_seconds"] = ranker.fit_report_.fit_seconds
+            fold_record["ranker_augmented_pair_rows"] = ranker.fit_report_.augmented_rows
+            fold_record["ranker_exact_ties_excluded"] = ranker.fit_report_.excluded_exact_ties
+            fold_record["ranker_converged"] = ranker.fit_report_.converged
+            methods["pairwise_logistic"] = ranker.choose(test)
+        provenance.append(fold_record)
         for name, choices in methods.items():
             scored = score_choices(test, choices, name)
             scored["repeat"], scored["fold"] = repeat, fold
@@ -188,18 +231,22 @@ def evaluate(data: pd.DataFrame, n_splits: int = 5, repeats: int = 3, seed: int 
         mean_quality=("quality", "mean"), mean_regret=("regret", "mean"),
         fold_quality_sd=("quality", "std"), fold_regret_sd=("regret", "std"), folds=("fold", "size"),
     )
-    return case_frame, fold_frame, summary, pd.DataFrame(assignments)
+    return case_frame, fold_frame, summary, pd.DataFrame(assignments), pd.DataFrame(provenance)
 
 
 def paired_graph_summary(cases: pd.DataFrame, seed: int = 2027, bootstrap_repetitions: int = 2000) -> pd.DataFrame:
     """Descriptive graph-clustered CIs; repeated folds are not new graphs."""
     graph_means = cases.groupby(["graph_id", "method"])["quality"].mean().unstack("method")
     rows = []
-    for offset, baseline in enumerate(["fixed", "rule", "nearest"]):
-        differences = (graph_means["extra_trees"] - graph_means[baseline]).to_numpy()
+    comparisons = [("extra_trees", baseline) for baseline in ("fixed", "rule", "nearest")]
+    if "pairwise_logistic" in graph_means:
+        comparisons.extend(("pairwise_logistic", baseline) for baseline in
+                           ("fixed", "rule", "nearest", "extra_trees"))
+    for offset, (method, baseline) in enumerate(comparisons):
+        differences = (graph_means[method] - graph_means[baseline]).to_numpy()
         rng = np.random.default_rng(seed + offset)
         samples = differences[rng.integers(0, len(differences), (bootstrap_repetitions, len(differences)))].mean(axis=1)
-        rows.append({"comparison": f"extra_trees_minus_{baseline}", "graphs": len(differences),
+        rows.append({"comparison": f"{method}_minus_{baseline}", "graphs": len(differences),
                      "mean_paired_difference": differences.mean(), "graph_sd": differences.std(ddof=1),
                      "descriptive_ci95_low": np.quantile(samples, .025), "descriptive_ci95_high": np.quantile(samples, .975)})
     return pd.DataFrame(rows)
@@ -220,7 +267,7 @@ def seed_sensitivity(cases: pd.DataFrame, seed_rows: pd.DataFrame) -> pd.DataFra
     )
 
 
-def leakage_diagnostic(data: pd.DataFrame, seed: int = 2027, trees: int = 200) -> pd.DataFrame:
+def leakage_diagnostic(data: pd.DataFrame, seed: int = 2027, trees: int = 500) -> pd.DataFrame:
     """Row prediction diagnostic only; row split cannot form complete selection cases."""
     features = FEATURE_SETS["full"].columns
     graphs = data["graph_id"].drop_duplicates().sort_values().to_numpy()
@@ -235,7 +282,8 @@ def leakage_diagnostic(data: pd.DataFrame, seed: int = 2027, trees: int = 200) -
         model = make_model("extra_trees", FEATURE_SETS["full"], seed)
         model.named_steps["model"].set_params(n_estimators=trees)
         model.fit(train[features], train[TARGET])
-        rows.append({"split": name, "train_rows": len(train), "test_rows": len(test),
+        rows.append({"split": name, "split_seed": seed, "model_seed": seed,
+                     "extra_trees_estimators": trees, "train_rows": len(train), "test_rows": len(test),
                      "train_graphs": train["graph_id"].nunique(), "test_graphs": test["graph_id"].nunique(),
                      "overlapping_graphs": len(set(train["graph_id"]) & set(test["graph_id"])),
                      "row_rmse": mean_squared_error(test[TARGET], model.predict(test[features])) ** .5})

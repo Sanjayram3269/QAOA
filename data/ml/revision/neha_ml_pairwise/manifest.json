@@ -1,0 +1,56 @@
+{
+  "status": "exploratory_existing_100_graphs_not_independent_confirmation",
+  "reason": "The original test set and earlier selector choices have already been inspected.",
+  "input": "data/ml/splits/ml_performance_common.csv",
+  "input_sha256_raw_bytes": "615c1e0a77d1df6e4b48637bb4852927166f21eae7a6dacd6ec15db1ff48639b",
+  "input_sha256_lf_normalized": "615c1e0a77d1df6e4b48637bb4852927166f21eae7a6dacd6ec15db1ff48639b",
+  "seed_input": "data/ml/ml_seed_level_performance.csv",
+  "seed_input_sha256_raw_bytes": "039de289d5b0b7f8486759d1ea77c7cec6d9328a9e7b7056f39287bf7fcc4308",
+  "seed_input_sha256_lf_normalized": "039de289d5b0b7f8486759d1ea77c7cec6d9328a9e7b7056f39287bf7fcc4308",
+  "source_sha256_lf_normalized": {
+    "scripts/revision_ml_evaluation.py": "36274cbf3305e42b974f7303894680f382be7c4bddcdadc03e7726e787b5661e",
+    "src/revision_ml.py": "b2cd5eec29783be95f419e6ea2c98ca73b9b0d8d174cfe748d6195fbc77ea801",
+    "src/revision_ranker.py": "5453223482d3d234e205ac7c7abba5d64e4745c96a658682e282cf368a325fda",
+    "src/ml_selector.py": "82a9d061c3b52370bfe17cff09e2bbbed26578f951af931c37b6e44b2e6b7ac4"
+  },
+  "population_graphs": 100,
+  "population_rows": 3600,
+  "split_unit": "graph_id",
+  "strata": [
+    "graph_family",
+    "num_nodes"
+  ],
+  "folds": 5,
+  "repeats": 3,
+  "fold_generator": "RepeatedStratifiedKFold on sorted graph IDs",
+  "fold_random_seed": 2027,
+  "per_fold_model_seed": "fold_random_seed + repeat * folds + fold",
+  "fold_provenance_file": "fold_provenance.csv",
+  "qaoa_run_seeds": [
+    1000,
+    1001
+  ],
+  "selector": "previously specified ExtraTrees/full features; no outer-fold tuning",
+  "trees": 500,
+  "leakage_diagnostic_trees": 500,
+  "baselines": [
+    "train-only fixed",
+    "train-only family/size rule with fixed fallback",
+    "five nearest training graphs",
+    "pairwise logistic C=1"
+  ],
+  "budget": "shots per circuit, not total executed shots",
+  "paired_ci": "descriptive graph bootstrap; repeated folds are not independent graphs",
+  "leakage_diagnostic": "row-level RMSE only; not a selector comparison or model-selection input",
+  "raw_experiment_files_read_or_modified": false,
+  "outputs": [
+    "case_decisions.csv",
+    "fold_results.csv",
+    "method_summary.csv",
+    "test_fold_assignments.csv",
+    "fold_provenance.csv",
+    "paired_graph_differences.csv",
+    "seed_sensitivity.csv",
+    "leakage_diagnostic.csv"
+  ]
+}

@@ -46,8 +46,8 @@ context rejection. Raw QAOA files and the submitted results were unchanged.
 
 ## Remaining gate
 
-Sanjay and Neha still need to freeze compute/seed coverage, the 30-graph
-manifest and holdout-opening policy, graph edge-list schema, and cost ledger
-definitions. This dry run supports feasibility only. It does not authorize
-full retrospective or prospective ranking evaluation, publication of a
-ranking result, or merging PR #10.
+Sanjay has since approved the full **retrospective** 5-fold × 3-repeat
+comparison under this fixed specification. The prospective evaluation remains
+blocked until the compute/seed coverage, 30-graph manifest and holdout rule,
+edge-list schema and cost definitions are frozen jointly. PR #10 remains
+draft and unmerged.

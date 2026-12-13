@@ -26,7 +26,12 @@ viewed or used for model selection. The present script never uses raw QAOA CSVs.
   a cell.
 - Nearest-neighbour baseline: scale pre-execution graph descriptors on
   training graphs only; average each configuration's outcomes on the five
-  nearest training graphs, separately by noise.
+  nearest training graphs, separately by noise. Resolve distance ties after
+  rounding to 12 decimals by training graph ID, before seeing their outcomes.
+- Approved additional pairwise baseline: fixed `C=1` logistic utility model,
+  training-only graph/configuration/noise interactions and reverse-pair
+  augmentation. See `PAIRWISE_DRY_RUN.md`; it is evaluated on the same held-out
+  graph folds with `--include-ranker`, never tuned on those fold outcomes.
 - Both budgets remain *per-circuit shot-feasibility* constraints, not a claim
   about total execution cost. Sanjay's cost ledger is a future join.
 - Report fold-wise mean selected quality and feasible-oracle regret; pair
@@ -39,15 +44,18 @@ viewed or used for model selection. The present script never uses raw QAOA CSVs.
   for model choice. The split test populations differ, so do not attribute
   any RMSE difference solely to leakage.
 
-The rule and nearest-neighbour policies are implemented now. Pairwise ranking
-is an investigation item: only add it after agreeing on a train-only pair
-construction, inner-fold tuning policy, runtime budget and tie/feasibility
-rules. Do not report an unrun ranking result.
+The retrospective comparison is an exploratory robustness study on graphs
+whose original test results have already been inspected. Its pairwise model
+is a competing baseline, not a replacement for the existing ExtraTrees
+selector or a reason to retune it. A prospective evaluation remains blocked
+until the 30-graph manifest, seed coverage, cost definitions and opening rule
+are jointly frozen.
 
 ## Run and verify
 
 ```bash
 python scripts/revision_ml_evaluation.py
+python scripts/revision_ml_evaluation.py --include-ranker
 python -m pytest tests/test_revision_ml.py
 ```
 
@@ -55,5 +63,12 @@ Use `--repeats 1 --folds 5 --trees 100` for an integration smoke run; such
 numbers are *not* the specified full analysis. Default outputs are confined
 to `data/ml/revision/neha_ml/` and include fold assignments, case decisions,
 paired graph differences, seed sensitivity, the leakage diagnostic and hashes.
+The ranker flag writes to a separate `data/ml/revision/neha_ml_pairwise/`
+directory, preserving the earlier four-method snapshot. The script rejects
+anything but the original 100 IDs/3,600 aggregate rows, records both raw-byte
+and LF-normalized hashes, and writes every fold's split/model seed and graph
+membership. The leakage diagnostic now uses the same 500-tree setting as the
+selector by default; it remains a different-population diagnostic, not a
+causal leakage estimate.
 Before any final revised run, Sanjay and Neha must agree on new holdout IDs,
 noise evidence, cost definition, dataset manifest and the full protocol.
