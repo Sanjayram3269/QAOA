@@ -8,14 +8,14 @@
 - Seed-plan arithmetic: verified by `verify_phase3c.py` (60/60).
 - Statistical configuration validation: Monte Carlo settings documented as PROPOSED.
 - Manifest schema checks: 30 rows, IDs G0101–G0130, unique hashes.
-- Checksum verification: 17/17 OK.
-- Package-content audit: ZIP contains 19 files; no private case-level or prospective outcome files.
+- Checksum verification: 20/20 OK.
+- Package-content audit: ZIP contains 22 files; no private case-level or prospective outcome files.
 - Review ZIP: `phase3c_review_package.zip`, SHA-256 `c717be2b41a4fd5ebf2b9ce6c6933d8490343d17f0eb15a0699dae021d16725e`.
 
-Date: 2026-12-13
+Date: 2026-12-14
 Repository: `C:/Users/SANJAYRAM/QAOA-revision-2027`
 Branch: `revision/nqcomp-2027`
-Source revision: `b89cc98`
+Source revision: `127b0f5`
 Frozen baseline: `44c26ad` (not modified)
 Python: `3.12.10` (project venv), networkx `3.6.1`, pandas `3.0.5`
 
@@ -120,8 +120,9 @@ Seed skips: none. All 30 graphs use the first candidate seed from the plan, so
 
 ## 6. Seed plan evidence
 
-- Seed manifest has 6 rows: 2 historical (1000, 1001), 1 new (1002), 3 not
-  selected (1003–1005).
+- Seed manifest has 90 assignments: 30 prospective graphs × seeds 1000, 1001,
+  1002. These are planned assignments, not executed experiments.
+- Replicate mapping: 1000 → 0, 1001 → 1, 1002 → 2.
 - Replicate index equals the rank of the seed in sorted order for every row.
 - Master seed is 2027 everywhere.
 - The eight namespaces are recorded and match `src/reproducibility.py`.
@@ -131,7 +132,10 @@ Seed skips: none. All 30 graphs use the first candidate seed from the plan, so
 
 ## 7. Resource and ML consistency
 
-- Amortized cost × 3 equals the total cost of a unit. No double counting.
+- Amortized cost allocation (S0 = 30,720; S1 = 384; S2 = 384):
+  N0 = 10,240, N1 = 10,624, N2 = 10,624; total = 31,488.
+- Conservation check: 10,240 + 10,624 + 10,624 = 31,488 = S0 + S1 + S2.
+  No N0 cost is counted twice.
 - Marginal cost is smaller than total cost.
 - All 36 ledger columns named in `RESOURCE_ACCOUNTING_CONTRACT.md` exist in
   `src/ledger.py`.

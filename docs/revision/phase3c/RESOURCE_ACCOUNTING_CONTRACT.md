@@ -243,7 +243,7 @@ gaps, not worked around:
 | `configuration_hash` (was `experiment_config_hash`) | IMPLEMENTED in ledger | global experiment config hash per row |
 | run start/end timestamps | IMPLEMENTED in ledger | ISO-8601 UTC, set at begin_run / finish_run |
 | `recorded_shot_budget` (was `total_shot_budget`) | IMPLEMENTED in ledger | shot budget enforced for the run, recorded per row |
-| `dataset_version` on raw CSVs | OPEN | raw schema has `schema_version` only; historical vs new rows need an explicit version |
+| `dataset_version` on raw CSVs | IMPLEMENTED (prospective) | Prospective raw results include `dataset_version` (`nqcomp-2027-v1`); historical CSVs keep `schema_version` only and are never rewritten. |
 
 Until these are closed, cost reports must state which quantities are computed
 from the ledger and which are joined from provenance or assumed.

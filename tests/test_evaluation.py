@@ -1,6 +1,7 @@
 import networkx as nx
 
 from src.evaluation import SCHEMA_VERSION, evaluate_graph
+from src.provenance import DATASET_VERSION
 
 
 REQUIRED_COLUMNS = {
@@ -30,6 +31,7 @@ REQUIRED_COLUMNS = {
     "run_status",
     "failure_reason",
     "schema_version",
+    "dataset_version",
 }
 
 
@@ -63,6 +65,7 @@ def test_evaluate_graph_returns_all_configs_for_each_paired_seed():
     assert (results["exact_optimum"] == 4).all()
     assert (results["run_status"] == "success").all()
     assert (results["schema_version"] == SCHEMA_VERSION).all()
+    assert (results["dataset_version"] == DATASET_VERSION).all()
 
     assert (
         results["total_executed_shots"]

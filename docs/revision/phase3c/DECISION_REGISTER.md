@@ -21,7 +21,7 @@ named in every row.
 | P3C-D10 | The shifted indicator is omitted from predictive features where possible; if retained it is exactly 0 in training and prediction. Familiar/shifted classification is kept for reporting. | No shifted outcomes may inform encoding; avoids an untrained category and unnecessary schema complexity. | PR #10 §3 unknown-category rule; `GRAPH_POPULATION_SPEC.md` §8 | PROPOSED | Joint |
 | P3C-D11 | Seed plan B: 3 seeds (1000, 1001, 1002) on the 30 prospective graphs. | Gives a first seed-variance estimate; costs 58 % of the historical run. | `SEED_COVERAGE_PLAN.md` §3, §6 | PROPOSED | Joint |
 | P3C-D12 | Six-seed coverage on all 30 graphs. | 3× the rows and 2× the cost of plan B, for precision that is not the primary claim. | `SEED_COVERAGE_PLAN.md` §3 | BLOCKED | Joint |
-| P3C-D13 | Additional seeds on G0001–G0100. | One extra seed on the old 100 costs 98,400 executions, more than plan B, and rewrites the paper's evidence base. | `SEED_COVERAGE_PLAN.md` §3 | OPEN | Joint |
+| P3C-D13 | No additional seeds on the historical 100 graphs. | One extra seed on the old 100 costs 98,400 executions, more than plan B, and would rewrite the paper's evidence base. Jointly accepted 2026-12-14. | `SEED_COVERAGE_PLAN.md` §3; Phase 3C.3 joint decision 1 | APPROVED | Joint |
 | P3C-D14 | Historical rows stay labelled historical; a new run is a new observation, never a relabelled stream. | Keeps submitted evidence identifiable. | `DECISIONS.md` D08; committed `dataset_version` and `run_id` | APPROVED | Sanjay |
 | P3C-D15 | B256/B512 are per-circuit shot feasibility labels, not total cost. | N1/N2 reuse N0 angles, so total shots are not comparable across conditions. | `DECISIONS.md` D22; `ML_SELECTOR_METHOD.md` | APPROVED | Joint |
 | P3C-D16 | Cost = marginal and amortized (N0 split equally over 3 conditions). | Reports shared optimizer cost without double counting. | `RESOURCE_ACCOUNTING_CONTRACT.md` §4 | PROPOSED | Joint |
@@ -32,11 +32,12 @@ named in every row.
 | P3C-D21 | Inference is graph-clustered; cases and folds are not independent. | Repeated cases share graphs. | `ML_EVALUATION_PROTOCOL.md` §6; PR #10 manifest | PROPOSED | Joint |
 | P3C-D22 | Retrospective results are exploratory only and are never presented as confirmation. | Test graphs were already inspected. | PR #10 manifest status; `ML_SELECTOR_METHOD.md` | APPROVED | Joint |
 | P3C-D23 | Holdout freeze list, one-time opening and compromise replacement. | A single clean confirmatory shot. | `HOLDOUT_GOVERNANCE.md` | PROPOSED | Joint |
-| P3C-D24 | Prospective access: Sanjay custodian, Neha analyst after opening, independent witness. | Separates data generation from analysis. | `HOLDOUT_GOVERNANCE.md` §4 | OPEN — witness not assigned | Joint |
-| P3C-D25 | Publish or officially withhold PR #10 `case_decisions.csv`. | The manifest lists a file that the bundle does not contain. | `ML_EVALUATION_PROTOCOL.md` §11 row 1 | OPEN | Neha |
-| P3C-D26 | Treat the LF-normalised digest as canonical; rename or drop `input_sha256_raw_bytes`. | The raw-byte digest differs by checkout on Windows. | verified: raw `d3ca3cce…` vs recorded `615c1e0a…`, LF matches | OPEN | Neha |
+| P3C-D24 | Prospective access: Sanjay custodian, Neha analyst after opening, independent witness. | Separates data generation from analysis. Witness remains unassigned. | `HOLDOUT_GOVERNANCE.md` §4 | OPEN_PENDING_EXPLICIT_CONSENT | Joint |
+| P3C-D25 | Officially withhold PR #10 `case_decisions.csv` and describe it as a withheld output in the manifest. | Disclosure risk; the file stays private. Jointly accepted 2026-12-14. | `ML_EVALUATION_PROTOCOL.md` §11 row 1; Phase 3C.3 joint decision 2 | APPROVED | Neha |
+| P3C-D26 | Treat the LF-normalised digest as canonical; rename or drop `input_sha256_raw_bytes`. | The raw-byte digest differs by checkout on Windows. Jointly accepted 2026-12-14. | verified: raw `d3ca3cce…` vs recorded `615c1e0a…`, LF matches; Phase 3C.3 joint decision 3 | APPROVED | Neha |
 | P3C-D27 | Merge PR #10. | Not allowed in this phase; it stays draft. | task constraints; PR status | BLOCKED | Joint |
 | P3C-D28 | Monte Carlo paired sign-flip settings: 1,000,000 permutations, seed 20271213, two-sided, plus-one correction, Holm across four primary comparisons. | Tractable replacement for exhaustive 2^30 enumeration; proposed analysis settings. | `ML_EVALUATION_PROTOCOL.md` §6 | PROPOSED | Joint |
+| P3C-D29 | Prospective raw results include `dataset_version`; historical CSVs are never rewritten. | Historical rows keep `schema_version` only; new runs need an explicit version. Jointly accepted 2026-12-14. | `RESOURCE_ACCOUNTING_CONTRACT.md` §6; Phase 3C.3 joint decision 4 | APPROVED | Sanjay |
 
 ## Open scientific questions
 
@@ -46,16 +47,15 @@ named in every row.
    planned claim? Without a pilot, this cannot be answered now. (P3C-D11)
 3. Are the 10 shifted graphs enough to support any subgroup statement? No. The
    protocol therefore treats that subgroup as descriptive. (P3C-D21)
-4. Should the old 100 graphs receive extra seeds? Cost is high and the
-   historical evidence is already fixed. (P3C-D13)
+4. (Resolved) The old 100 graphs receive no extra seeds. (P3C-D13 APPROVED)
 5. Who is the independent witness for the holdout opening? (P3C-D24)
 
 ## Decision counts
 
 | Status | Count |
 |---|---:|
-| APPROVED | 5 |
+| APPROVED | 9 |
 | PROPOSED | 15 |
-| OPEN | 4 |
+| OPEN | 1 |
 | BLOCKED | 2 |
-| **total** | **26** |
+| **total** | **27** |

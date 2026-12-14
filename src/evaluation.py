@@ -13,6 +13,7 @@ from .configurations import CONFIGURATIONS
 from .ledger import ExecutionLedger
 from .maxcut import approximation_ratio, exact_maxcut
 from .qaoa import evaluate_qaoa_parameters, run_qaoa
+from .provenance import DATASET_VERSION
 from .reproducibility import DEFAULT_MASTER_SEED, seed_replicate_map
 
 SCHEMA_VERSION = "1.0"
@@ -66,6 +67,7 @@ def _make_record(
             "exact_optimum": optimum,
             "run_seed": run_seed,
             "schema_version": SCHEMA_VERSION,
+            "dataset_version": DATASET_VERSION,
             "expected_approximation_ratio": approximation_ratio(
                 result.expected_cut,
                 optimum,

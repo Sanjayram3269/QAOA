@@ -10,6 +10,7 @@ import pandas as pd
 from .configurations import CONFIGURATIONS
 from .ledger import LEDGER_COLUMNS, VALID_ROLES
 from .noise import NOISE_CONDITIONS
+from .provenance import DATASET_VERSION
 
 
 SCHEMA_VERSION = "1.0"
@@ -98,6 +99,7 @@ def validate_raw_results(
     _validate_ratios(results)
     _validate_failures(results)
     _validate_schema_version(results)
+    _validate_dataset_version(results)
 
 
 def validate_raw_csv(
@@ -292,6 +294,27 @@ def _validate_schema_version(results: pd.DataFrame) -> None:
     if versions != {SCHEMA_VERSION}:
         raise DatasetValidationError(
             f"Expected schema version {SCHEMA_VERSION}, "
+            f"found {sorted(versions)}"
+        )
+
+
+def _validate_dataset_version(results: pd.DataFrame) -> None:
+    """Validate dataset_version when it is present.
+
+    Historical raw CSVs do not carry dataset_version. Prospective raw results
+    must carry it and it must match the frozen dataset version.
+    """
+    if "dataset_version" not in results.columns:
+        return
+
+    versions = {
+        str(version)
+        for version in results["dataset_version"].dropna()
+    }
+
+    if versions != {DATASET_VERSION}:
+        raise DatasetValidationError(
+            f"Expected dataset version {DATASET_VERSION}, "
             f"found {sorted(versions)}"
         )
 

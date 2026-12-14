@@ -145,8 +145,9 @@ Rules the ML side must respect:
 - report marginal and amortized cost separately;
 - B256/B512 are per-circuit limits.
 
-Still OPEN: `dataset_version` on raw CSVs (the ledger has `dataset_version`,
-but raw result CSVs carry only `schema_version`).
+`dataset_version` on prospective raw CSVs: IMPLEMENTED via `src/evaluation.py`
+(`nqcomp-2027-v1`); historical CSVs keep `schema_version` only and are never
+rewritten (P3C-D29, Phase 3C.3).
 
 ## 7. Pairwise retrospective status
 
