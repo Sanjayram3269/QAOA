@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import pickle
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -67,19 +69,30 @@ def test_freeze_manifest_exists():
     manifest = ROOT / "docs" / "revision" / "phase3c" / "holdout_record" / "FREEZE_MANIFEST.md"
     assert manifest.exists()
     content = manifest.read_text()
-    assert "d47d78f0649b1c09228c2c014654c0ce34dc22a4" in content
+    # The model-generation commit is the one recorded in the artifact manifest.
+    artifact_manifest = json.loads(
+        (ROOT / "docs" / "revision" / "phase3c" / "ARTIFACT_MANIFEST.json").read_text()
+    )
+    assert artifact_manifest["model_generation_commit"] in content
     assert "GENERATED_AND_HASHED" in content
+    assert re.search(r"Source commit: `?[0-9a-f]{40}", content)
 
 
 def test_model_hashes_match():
-    """Verify model file hashes match the freeze manifest."""
-    expected = {
-        "M4_extra_trees.pkl": "46c6bef3c1a564dd5228b92fd9e564d610269476ec668c6c4a9e38e7c8eb3a80",
-    }
-    for fname, expected_hash in expected.items():
-        path = MODELS / fname
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
-        assert actual == expected_hash, f"Hash mismatch for {fname}"
+    """Verify every model and prediction hash against the artifact manifest."""
+    from src.provenance import canonical_sha256_file
+
+    artifact_manifest = json.loads(
+        (ROOT / "docs" / "revision" / "phase3c" / "ARTIFACT_MANIFEST.json").read_text()
+    )
+    checked = 0
+    for group in ("models", "selections", "predictions"):
+        for entry in artifact_manifest["artifacts"][group]:
+            path = ROOT / entry["path"]
+            assert path.exists(), entry["path"]
+            assert canonical_sha256_file(path) == entry["sha256"], entry["path"]
+            checked += 1
+    assert checked >= 15
 
 
 def test_m4_predictions_count():

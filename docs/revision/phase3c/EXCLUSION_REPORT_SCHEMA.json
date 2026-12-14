@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 3C.6 complete-case exclusion report",
+  "type": "object",
+  "required": ["schema_version", "unit", "exclusion_rule", "n_excluded", "exclusions"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "unit": {"const": "graph"},
+    "exclusion_rule": {"type": "string"},
+    "n_excluded": {"type": "integer", "minimum": 0},
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["graph_id", "stage", "missing_key", "reason"],
+        "properties": {
+          "graph_id": {"type": "string", "pattern": "^G[0-9]{4}$"},
+          "stage": {
+            "enum": ["attempt_resolution", "seed_aggregation", "decision_validation"]
+          },
+          "missing_key": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

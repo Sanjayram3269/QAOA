@@ -1,0 +1,13 @@
+# Pinned environment for Phase 3C.6 verification.
+# Python 3.12.10
+numpy==2.5.5
+pandas==3.0.5
+scipy==1.17.1
+networkx==3.6.1
+scikit-learn==1.9.0
+pyyaml==6.0.3
+qiskit==2.5.2
+qiskit-aer==0.17.2
+matplotlib==3.11.2
+joblib==1.6.0
+pytest==8.4.2

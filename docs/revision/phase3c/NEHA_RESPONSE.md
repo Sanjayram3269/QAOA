@@ -184,3 +184,50 @@ The opening procedure, the compromise rule and the replacement block are in
 5. Confirm that the retrospective analysis remains exploratory and will not be
    presented as confirmation.
 6. Name the independent witness, or accept P3C-D24 as OPEN.
+
+## 10. Phase 3C.6 response to the Phase 3C.5 review
+
+Both blockers are addressed. No prospective run, outcome access, or holdout
+opening occurred.
+
+### A. Canonical reproducibility across ZIP and fresh bundle checkout
+
+- The canonical digest rule is now the SHA-256 of LF-normalised bytes. The exact
+  algorithm is documented in `REPRODUCIBILITY.md` and implemented once in
+  `src/provenance.py`.
+- The checksum manifest is generated after every other package file and does not
+  list itself. The external `phase3c_release_metadata.json` records the manifest
+  hash, ZIP hash, bundle hash, final HEAD and parent.
+- `ARTIFACT_MANIFEST.json` lists every model, selection, prediction, analysis
+  script, statistical setting, feature schema, source file and the pinned
+  environment.
+- The ZIP and a fresh clone of the Git bundle are verified with the same
+  commands (`verify_checksums.py`, `verify_phase3c.py`, `pytest`).
+
+### B. Three-seed prospective quality pipeline
+
+- `src/prospective.py` implements schema validation, attempt identity checks,
+  retry resolution, three-seed aggregation, frozen decision validation,
+  complete-case exclusion and a separate cost-ledger validation.
+- `scripts/analyze_phase3c.py` runs the twelve required stages end to end.
+- `tests/test_phase3c_pipeline.py` covers the complete synthetic dataset, missing
+  seed, retry, retry exhaustion, missing decision, invalid configuration,
+  invalid budget, wrong dataset version and hash, conflicting run identity,
+  parent-N0 mismatch, common complete-case exclusion, the 24-graph threshold
+  and determinism.
+- The synthetic command and expected output are in `REPRODUCIBILITY.md`.
+
+### Reconciled artifact hashes
+
+Phase 3C.5 recorded model and prediction hashes that do not match the delivered
+artifacts. Phase 3C.6 preserves the delivered artifacts and records their actual
+canonical hashes in `FREEZE_MANIFEST.md` and `ARTIFACT_MANIFEST.json`. The
+model-generation source commit is `d47d78f`; the model-generation source tree
+hash is `2f6f27f...`. The delivered HEAD and parent are recorded externally.
+
+### Still open
+
+- Joint sign-off of P3C-D30 to D33 and the earlier 15 PROPOSED decisions.
+- An independent witness for the holdout opening (P3C-D24 remains OPEN).
+- No confirmatory claim is made until at least 24 of 30 graphs are complete and
+  the opening record is signed.

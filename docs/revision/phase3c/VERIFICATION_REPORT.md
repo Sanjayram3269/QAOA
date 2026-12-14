@@ -1,5 +1,17 @@
 # Phase 3C — Verification Report
 
+## Phase 3C.6 update (canonical package and seed-level pipeline)
+
+- Canonical digest rule: SHA-256 of LF-normalised bytes; original bytes are
+  preserved. See `REPRODUCIBILITY.md`.
+- Checksum manifest: 25 package entries, no self-referential entry, plus 42
+  artifacts in `ARTIFACT_MANIFEST.json`.
+- Protocol verifier: 94/94 checks pass.
+- Full unit suite: 90 passed, 0 failed.
+- Model-generation source commit: `d47d78f`; delivered HEAD and parent are in
+  the external release metadata.
+- No prospective outcome, holdout access or QAOA execution occurred.
+
 ## Phase 3C.1 update (Neha review corrections)
 
 - Unit test suite: 43 passed, 0 failed (with `OMP_NUM_THREADS=1`).
@@ -26,7 +38,7 @@ prospective outcome.
 
 ## 1. Result
 
-**71 of 71 checks pass.** Full machine-readable output:
+**94 of 94 checks pass.** Full machine-readable output:
 `verification/verification_results.json`.
 
 Command:
@@ -51,7 +63,12 @@ validator and applies the two committed schema files to the two manifests.
 | Holdout separation and governance content | 5 | pass |
 | Document cross-references | 13 | pass |
 | Checksums | 2 | pass |
-| **total** | **71** | **pass** |
+| Canonical digest documentation | 2 | pass |
+| Artifact manifest and hashes | 4 | pass |
+| Seed-level quality pipeline contract | 8 | pass |
+| Analysis entry-point stages | 6 | pass |
+| Manifest self-reference and coverage | 3 | pass |
+| **total** | **94** | **pass** |
 
 ## 3. Key computed values
 
@@ -91,15 +108,15 @@ validator and applies the two committed schema files to the two manifests.
 | `graphs/prospective_graph_manifest.csv` | `95e29cddaff28f52b509f869244190aff300015609843851fa0625a3028aac79` |
 | `graphs/prospective_graph_manifest.sha256` | matches the value above |
 
-`CHECKSUMS.sha256` lists the SHA-256 of every file in this package except
-itself and `verification/verification_results.json`. Both are regenerated and
-would otherwise make the list unstable.
+`CHECKSUMS.sha256` lists the canonical SHA-256 of every package file except
+itself. It does list `verification/verification_results.json`; that file is
+deterministic once the protocol checks stabilise.
 
-Verify all entries:
+Verify all entries with the canonical (LF-normalised) verifier. Do not use a
+raw-byte `sha256sum -c` on a Windows checkout:
 
 ```bash
-cd <repo root>
-sha256sum -c docs/revision/phase3c/CHECKSUMS.sha256
+python docs/revision/phase3c/tools/verify_checksums.py
 ```
 
 ## 5. Graph population evidence

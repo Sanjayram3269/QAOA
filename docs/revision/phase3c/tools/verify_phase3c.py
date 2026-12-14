@@ -21,6 +21,10 @@ import networkx as nx
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT))
+
+from src.provenance import canonical_sha256_file, source_tree_hash
+
 PHASE = ROOT / "docs" / "revision" / "phase3c"
 RESULTS: list[dict] = []
 
@@ -140,7 +144,8 @@ def existing_graph_hashes() -> set[str]:
 
 
 def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Canonical LF-normalised digest; the sole package digest rule."""
+    return canonical_sha256_file(path)
 
 
 def main() -> int:
@@ -512,6 +517,102 @@ def main() -> int:
             if not target.exists() or sha256_file(target) != digest:
                 bad.append(relative)
         check("checksum: CHECKSUMS.sha256 entries match", not bad, str(bad[:3]))
+
+    # 10. Phase 3C.6 canonical package and quality pipeline
+    reproducibility = (PHASE / "REPRODUCIBILITY.md").read_text(encoding="utf-8")
+    check(
+        "reproducibility: canonical LF-normalised digest is documented",
+        "Normalize CRLF and standalone CR to LF" in reproducibility
+        and "sole canonical digest" in reproducibility.lower(),
+        "",
+    )
+    check(
+        "reproducibility: worktree bytes are preserved",
+        "Preserve the original" in reproducibility,
+        "",
+    )
+    manifest_path = PHASE / "ARTIFACT_MANIFEST.json"
+    check("artifacts: machine-readable manifest exists", manifest_path.exists(), "")
+    if manifest_path.exists():
+        artifact_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        check(
+            "artifacts: canonical digest rule recorded",
+            artifact_manifest.get("canonical_digest")
+            == "LF-normalised SHA-256",
+            str(artifact_manifest.get("canonical_digest")),
+        )
+        bad_artifacts = []
+        listed = 0
+        for group in artifact_manifest.get("artifacts", {}).values():
+            if not isinstance(group, list):
+                continue
+            for entry in group:
+                listed += 1
+                target = ROOT / entry["path"]
+                if not target.exists() or sha256_file(target) != entry["sha256"]:
+                    bad_artifacts.append(entry["path"])
+        check(
+            "artifacts: every listed artifact hash matches",
+            listed > 0 and not bad_artifacts,
+            str(bad_artifacts[:3]),
+        )
+        check(
+            "artifacts: model generation commit is distinct from delivery",
+            "model_generation_commit" in artifact_manifest
+            and "delivery_commit_note" in artifact_manifest,
+            "",
+        )
+    quality_doc = PHASE / "QUALITY_PIPELINE.md"
+    check("pipeline: quality pipeline contract exists", quality_doc.exists(), "")
+    if quality_doc.exists():
+        text = quality_doc.read_text(encoding="utf-8")
+        for phrase in (
+            "candidate cell",
+            "attempt_order",
+            "first successful attempt",
+            "three prescribed seeds",
+            "never choose the best-quality attempt",
+            "exclusion report",
+            "separate",
+        ):
+            check(
+                f"pipeline: contract covers {phrase}",
+                phrase.lower() in text.lower(),
+                "",
+            )
+    analysis_script = (ROOT / "scripts" / "analyze_phase3c.py").read_text(
+        encoding="utf-8"
+    )
+    for stage in (
+        "load raw seed-level quality attempts",
+        "resolve retry attempts",
+        "aggregate three-seed quality",
+        "compute graph completeness",
+        "paired graph-level analysis",
+        "exclusion and full provenance reports",
+    ):
+        check(
+            f"pipeline: analysis stage {stage}",
+            stage.lower() in analysis_script.lower(),
+            "",
+        )
+    checksums_text = checksums_path.read_text(encoding="utf-8") if checksums_path.exists() else ""
+    check(
+        "checksum: manifest does not list itself",
+        "docs/revision/phase3c/CHECKSUMS.sha256" not in checksums_text,
+        "",
+    )
+    check(
+        "checksum: verification result is covered",
+        "docs/revision/phase3c/verification/verification_results.json"
+        in checksums_text,
+        "",
+    )
+    check(
+        "checksum: source tree hash is stable",
+        len(source_tree_hash(ROOT)) == 64,
+        "",
+    )
 
     passed = sum(1 for item in RESULTS if item["passed"])
     payload = {

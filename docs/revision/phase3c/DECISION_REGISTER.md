@@ -59,3 +59,18 @@ named in every row.
 | OPEN | 1 |
 | BLOCKED | 2 |
 | **total** | **27** |
+
+## Phase 3C.6 addendum (2026-12-14)
+
+These items respond to Neha's Phase 3C.5 review. They do not change any
+scientific definition; they make the package internally consistent.
+
+| ID | Decision | Status | Requires |
+|---|---|---|---|
+| P3C-D30 | The sole canonical package digest is the SHA-256 of LF-normalised bytes (CRLF and standalone CR become LF). Original distributed bytes are preserved. The checksum manifest does not list itself; its hash is recorded in an external release metadata file. | PROPOSED | Joint |
+| P3C-D31 | Raw prospective quality input keeps one row per attempt with the full seed and attempt identity. A candidate cell is graph × config × seed × noise. The primary result is the first successful attempt by `attempt_order`; a retry is never chosen for better quality. | PROPOSED | Joint |
+| P3C-D32 | Quality is aggregated as the arithmetic mean over the three prescribed seeds, and only when all three successful seed cells exist. Cost accounting stays separate and validates the N1/N2 parent-N0 association. | PROPOSED | Joint |
+| P3C-D33 | A graph is complete only with all 108 quality cells and all 30 frozen decisions per graph. An incomplete graph is excluded from all four comparisons with a machine-readable reason. Fewer than 24 complete graphs means descriptive-only status. | PROPOSED | Joint |
+
+Status summary for this addendum: 4 PROPOSED, 0 APPROVED. The earlier counts in
+this register do not include these four items.

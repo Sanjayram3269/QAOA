@@ -41,6 +41,26 @@ SIMULATOR_METHODS = {
 
 DATASET_VERSION = "nqcomp-2027-v1"
 
+
+def lf_normalise_bytes(data: bytes) -> bytes:
+    """Normalise CRLF and standalone CR line endings to LF.
+
+    The canonical package digest is the SHA-256 of these normalised bytes.
+    Normalisation is used only for digest calculation; distributed file bytes
+    are never rewritten by this function.
+    """
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def canonical_sha256_bytes(data: bytes) -> str:
+    """Return the canonical (LF-normalised) SHA-256 of a byte string."""
+    return hashlib.sha256(lf_normalise_bytes(data)).hexdigest()
+
+
+def canonical_sha256_file(path: str | Path) -> str:
+    """Return the canonical (LF-normalised) SHA-256 of a file."""
+    return canonical_sha256_bytes(Path(path).read_bytes())
+
 PACKAGE_NAMES = (
     "numpy",
     "networkx",
@@ -190,7 +210,7 @@ def source_tree_hash(repo_root: str | Path | None = None) -> str:
             digest.update(b"\0")
             continue
 
-        content = file_path.read_bytes().replace(b"\r\n", b"\n")
+        content = lf_normalise_bytes(file_path.read_bytes())
         digest.update(hashlib.sha256(content).digest())
         digest.update(b"\0")
 

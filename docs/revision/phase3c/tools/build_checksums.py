@@ -6,16 +6,20 @@ verification result, whose content changes each time the verifier runs.
 
 from __future__ import annotations
 
-import hashlib
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT))
+
+from src.provenance import canonical_sha256_file
+
 PHASE = ROOT / "docs" / "revision" / "phase3c"
 OUTPUT = PHASE / "CHECKSUMS.sha256"
-SKIP = {
-    OUTPUT.resolve(),
-    (PHASE / "verification" / "verification_results.json").resolve(),
-}
+# The manifest never lists itself: a self-referential checksum is mutable and
+# cannot be verified. Every other package file is listed, including the
+# deterministic protocol-verification result.
+SKIP = {OUTPUT.resolve()}
 
 lines = []
 for path in sorted(PHASE.rglob("*")):
@@ -23,7 +27,7 @@ for path in sorted(PHASE.rglob("*")):
         continue
     if "__pycache__" in path.parts:
         continue
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    digest = canonical_sha256_file(path)
     minutes = path.relative_to(ROOT).as_posix()
     lines.append(f"{digest}  {minutes}")
 
