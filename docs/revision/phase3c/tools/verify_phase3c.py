@@ -23,7 +23,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 
-from src.provenance import canonical_sha256_file, source_tree_hash
+from src.provenance import (
+    canonical_sha256_bytes,
+    canonical_sha256_file,
+    lf_normalise_bytes,
+)
 
 PHASE = ROOT / "docs" / "revision" / "phase3c"
 RESULTS: list[dict] = []
@@ -608,9 +612,13 @@ def main() -> int:
         in checksums_text,
         "",
     )
+    raw = b"a" + bytes([13, 10]) + b"b" + bytes([13]) + b"c" + bytes([10])
+    lf_only = b"a" + bytes([10]) + b"b" + bytes([10]) + b"c" + bytes([10])
     check(
-        "checksum: source tree hash is stable",
-        len(source_tree_hash(ROOT)) == 64,
+        "checksum: canonical digest is stable",
+        lf_normalise_bytes(raw) == lf_only
+        and canonical_sha256_bytes(raw) == hashlib.sha256(lf_only).hexdigest()
+        and canonical_sha256_bytes(raw) == canonical_sha256_bytes(lf_only),
         "",
     )
 

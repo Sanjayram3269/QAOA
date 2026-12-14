@@ -89,6 +89,10 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--source-parent", default="8ae0a19f5953f50ad45da48e4e1e059bdf6f0261")
+    parser.add_argument(
+        "--model-generation-commit",
+        default="d47d78f0649b1c09228c2c014654c0ce34dc22a4",
+    )
     args = parser.parse_args()
 
     metadata = json.loads((FREEZE / "freeze_metadata.json").read_text(encoding="utf-8"))
@@ -106,6 +110,7 @@ def main() -> int:
     lines.append("")
     lines.append(f"Source commit: {args.source_commit}")
     lines.append(f"Source parent commit: {args.source_parent}")
+    lines.append(f"Model-generation source commit: {args.model_generation_commit}")
     lines.append("Delivery HEAD: recorded in external phase3c_release_metadata.json")
     lines.append("Delivery parent: recorded in external phase3c_release_metadata.json")
     lines.append("Frozen baseline: 44c26ad (not modified)")

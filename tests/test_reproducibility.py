@@ -28,6 +28,10 @@ from src.reproducibility import (
 )
 from src.validation import validate_provenance
 
+ROOT = Path(__file__).resolve().parents[1]
+HAS_GIT = (ROOT / ".git").exists()
+
+
 
 def _seeds(**overrides):
     arguments = {
@@ -169,6 +173,7 @@ def test_seed_ledger_records_every_derived_seed():
         assert record["master_seed"] == DEFAULT_MASTER_SEED
 
 
+@pytest.mark.skipif(not HAS_GIT, reason="needs Git metadata; a ZIP snapshot has none")
 def test_provenance_generation():
     record = collect_provenance(master_seed=DEFAULT_MASTER_SEED)
 
@@ -291,6 +296,7 @@ def test_source_hash_changes_with_a_source_file():
         shutil.rmtree(root, ignore_errors=True)
 
 
+@pytest.mark.skipif(not HAS_GIT, reason="needs Git metadata; a ZIP snapshot has none")
 def test_provenance_never_hides_a_dirty_tree():
     record = collect_provenance()
 
