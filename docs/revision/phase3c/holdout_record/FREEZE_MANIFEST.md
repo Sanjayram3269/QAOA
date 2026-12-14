@@ -2,8 +2,8 @@
 
 Status: PRE-OUTCOME FREEZE - AWAITING JOINT SIGN-OFF. No prospective outcome exists.
 
-Source commit: cace658acd4480b412e91f7ecfc2cb48c8e63594
-Source parent commit: ae6b779e417630c25db4ef3acb697bf49105c28a
+Source commit: d10e51473dc4bea9b7961e6a64397ce53472a1a9
+Source parent commit: 58b74dc7e43f1a74e0addf3bdc2959448a911417
 Model-generation source commit: d47d78f0649b1c09228c2c014654c0ce34dc22a4
 Delivery HEAD: recorded in external phase3c_release_metadata.json
 Delivery parent: recorded in external phase3c_release_metadata.json
@@ -13,7 +13,7 @@ Dataset version: nqcomp-2027-v1
 Provenance schema version: 2.0
 Experiment config hash: 08324b9159ef74384a30f725ecd7d98dbbc64e7c010914f5eaa8dcf5fc06504e
 Model-generation source tree hash: 2f6f27f04291e5bdd30a5cf2641fdb39ed4391b9a2ec8c18f40bdb3f0a1270e2
-Delivery source tree hash: 08cfc66b4cd8827124703ba09825475591f78b9b75050d25ace0938556156dab
+Delivery source tree hash: 23e86ae9dbbd3d10137c0dd796afc5a7ebcac93ab614c03d4657f3faf662c367
 
 Environment:
 - numpy 2.5.5
