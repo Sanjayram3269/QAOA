@@ -58,7 +58,8 @@ def main() -> int:
         return 1
 
     subprocess.run(
-        ["git", "bundle", "create", str(args.bundle), BRANCH],
+        # One pack thread keeps the bundle bytes identical across rebuilds.
+        ["git", "-c", "pack.threads=1", "bundle", "create", str(args.bundle), BRANCH],
         cwd=ROOT,
         check=True,
         capture_output=True,
