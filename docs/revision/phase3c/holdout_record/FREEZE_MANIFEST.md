@@ -2,14 +2,14 @@
 
 Status: PRE-OUTCOME FREEZE - AWAITING JOINT SIGN-OFF. No prospective outcome exists.
 
-Source commit: 8ae0a19f5953f50ad45da48e4e1e059bdf6f0261
-Parent commit: 3841a26bc7decf6a6677d0d53b51b01c2bca7573
+Source commit: d47d78f0649b1c09228c2c014654c0ce34dc22a4
+Parent commit: 8ae0a19f5953f50ad45da48e4e1e059bdf6f0261
 Frozen baseline: 44c26ad (not modified)
 Branch: revision/nqcomp-2027
 Dataset version: nqcomp-2027-v1
 Provenance schema version: 2.0
 Experiment config hash: 08324b9159ef74384a30f725ecd7d98dbbc64e7c010914f5eaa8dcf5fc06504e
-Source tree hash: f44bb0fc064c74f74ae570e3259774d745e0a0ea038eafb93dab6921294790bf
+Source tree hash: 2f6f27f04291e5bdd30a5cf2641fdb39ed4391b9a2ec8c18f40bdb3f0a1270e2
 
 Environment:
 - Python 3.12.10
@@ -68,9 +68,9 @@ section 7) permits this final refit on all historical graphs.
 
 ## 6. Source commit and environment (VERIFIED_EXISTING)
 
-Source commit: 8ae0a19f5953f50ad45da48e4e1e059bdf6f0261
-Source tree hash: f44bb0fc064c74f74ae570e3259774d745e0a0ea038eafb93dab6921294790bf
-Parent commit: 3841a26bc7decf6a6677d0d53b51b01c2bca7573
+Source commit: d47d78f0649b1c09228c2c014654c0ce34dc22a4
+Source tree hash: 2f6f27f04291e5bdd30a5cf2641fdb39ed4391b9a2ec8c18f40bdb3f0a1270e2
+Parent commit: 8ae0a19f5953f50ad45da48e4e1e059bdf6f0261
 
 No prospective outcome has been generated. The holdout remains closed.
 PR #10 remains unchanged.

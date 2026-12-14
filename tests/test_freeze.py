@@ -67,7 +67,7 @@ def test_freeze_manifest_exists():
     manifest = ROOT / "docs" / "revision" / "phase3c" / "holdout_record" / "FREEZE_MANIFEST.md"
     assert manifest.exists()
     content = manifest.read_text()
-    assert "8ae0a19f5953f50ad45da48e4e1e059bdf6f0261" in content
+    assert "d47d78f0649b1c09228c2c014654c0ce34dc22a4" in content
     assert "GENERATED_AND_HASHED" in content
 
 
