@@ -2,7 +2,7 @@
 
 Date: 2026-12-14
 Branch: feature/phase3c7-correction
-Final commit: 4aadb154a2baaeeac5508a50bb6b7564bcce154e
+Final commit: ff2cc30dab6546e121fb378e27da278c7bdffcbb
 
 Consolidated from DECISION_REGISTER.md. All 21 PROPOSED decisions remain
 PROPOSED/PENDING. No signatures fabricated.

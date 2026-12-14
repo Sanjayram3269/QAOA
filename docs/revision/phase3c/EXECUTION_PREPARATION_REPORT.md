@@ -82,6 +82,6 @@ no scientific or governance approval is claimed.
 ## Phase 3C Final Technical Closure (2026-12-14)
 
 - Base commit: 62fbd4ce0b8ad8da1b7978283e0f766868b4b067
-- Final commit: 4aadb154a2baaeeac5508a50bb6b7564bcce154e
+- Final commit: ff2cc30dab6546e121fb378e27da278c7bdffcbb
 - Branch: feature/phase3c7-correction
 - Four blockers resolved in code and tests.
