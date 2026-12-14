@@ -12,6 +12,7 @@ import pandas as pd
 from .configurations import CONFIGURATIONS
 from .ledger import ExecutionLedger
 from .maxcut import approximation_ratio, exact_maxcut
+from .prospective_writer import run_id_for
 from .qaoa import evaluate_qaoa_parameters, run_qaoa
 from .provenance import DATASET_VERSION
 from .reproducibility import DEFAULT_MASTER_SEED, seed_replicate_map
@@ -100,6 +101,7 @@ def evaluate_graph(
     max_circuit_executions: int = 200,
     master_seed: int = DEFAULT_MASTER_SEED,
     ledger: ExecutionLedger | None = None,
+    attempt_order: int = 1,
 ) -> pd.DataFrame:
     """
     Evaluate all canonical configurations.
@@ -144,6 +146,14 @@ def evaluate_graph(
                 config_id=config.config_id,
                 replicate_index=replicate_index,
                 ledger=ledger,
+                run_id=run_id_for(
+                    graph_id=graph_id,
+                    config_id=config.config_id,
+                    noise_condition=noise_condition,
+                    qaoa_seed=run_seed,
+                    attempt_order=attempt_order,
+                ),
+                attempt_order=attempt_order,
             )
 
             rows.append(
@@ -200,6 +210,7 @@ def evaluate_noisy_graph(
     master_seed: int = DEFAULT_MASTER_SEED,
     ledger: ExecutionLedger | None = None,
     parent_run_id: str | None = None,
+    attempt_order: int = 1,
 ) -> pd.DataFrame:
     """
     Evaluate the N0-optimized parameters under N1/N2 noise.
@@ -303,6 +314,19 @@ def evaluate_noisy_graph(
 
         replicate_index = replicate_map[run_seed]
 
+        if parent_run_id is None:
+            from src.prospective_writer import run_id_for
+
+            row_parent = run_id_for(
+                graph_id=graph_id,
+                config_id=config_id,
+                noise_condition="N0",
+                qaoa_seed=run_seed,
+                attempt_order=attempt_order,
+            )
+        else:
+            row_parent = parent_run_id
+
         result = evaluate_qaoa_parameters(
             graph=graph,
             depth=config.depth,
@@ -317,7 +341,15 @@ def evaluate_noisy_graph(
             config_id=config.config_id,
             replicate_index=replicate_index,
             ledger=ledger,
-            parent_run_id=parent_run_id,
+            parent_run_id=row_parent,
+            run_id=run_id_for(
+                graph_id=graph_id,
+                config_id=config_id,
+                noise_condition=noise_condition,
+                qaoa_seed=run_seed,
+                attempt_order=attempt_order,
+            ),
+            attempt_order=attempt_order,
         )
 
         rows.append(

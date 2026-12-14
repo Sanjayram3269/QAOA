@@ -304,6 +304,7 @@ def evaluate_qaoa_parameters(
     ledger: ExecutionLedger | None = None,
     parent_run_id: str | None = None,
     attempt_order: int = 1,
+    run_id: str | None = None,
 ) -> QAOAResult:
     """Evaluate fixed QAOA parameters without running an optimizer."""
     if depth < 1:
@@ -358,6 +359,7 @@ def evaluate_qaoa_parameters(
         reserve_for_final=False,
         parent_run_id=parent_run_id,
         attempt_order=attempt_order,
+        run_id=run_id,
     )
 
     start = perf_counter()
@@ -414,6 +416,7 @@ def run_qaoa(
     ledger: ExecutionLedger | None = None,
     parent_run_id: str | None = None,
     attempt_order: int = 1,
+    run_id: str | None = None,
 ) -> QAOAResult:
     """Optimize and evaluate one QAOA configuration."""
     if depth < 1:
@@ -461,6 +464,7 @@ def run_qaoa(
         reserve_for_final=True,
         parent_run_id=parent_run_id,
         attempt_order=attempt_order,
+        run_id=run_id,
     )
 
     rng = np.random.default_rng(seeds.parameter_initialization)
