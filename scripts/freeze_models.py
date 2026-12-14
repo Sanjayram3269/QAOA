@@ -25,7 +25,7 @@ from src.ml_selector import (
     make_model,
     merge_graph_features,
 )
-from src.provenance import DATASET_VERSION, experiment_config_hash
+from src.provenance import DATASET_VERSION, experiment_config_hash, current_git_commit, source_tree_hash
 from src.revision_ml import (
     fixed_choices as revision_fixed_choices,
     rule_choices as revision_rule_choices,
@@ -154,8 +154,15 @@ def main():
     print("Computing M2 (Rule)...")
     m2_choices = revision_rule_choices(hist, hist)
     m2_choices.to_csv(MODELS_DIR / "M2_rule_choices.csv", index=False)
+    m2_artifact = {
+        "choices": m2_choices,
+        "method": "M2_rule",
+        "rule": "best config per (graph_family, num_nodes, noise_condition, budget); "
+                "fallback to M1 fixed when fewer than 3 training graphs support cell",
+        "min_graphs": 3,
+    }
     with open(MODELS_DIR / "M2_rule.pkl", "wb") as f:
-        pickle.dump({"choices": m2_choices, "method": "M2_rule"}, f)
+        pickle.dump(m2_artifact, f)
     print("  M2 saved.")
 
     print("Fitting M3 (NearestNeighbor)...")
@@ -281,41 +288,31 @@ def main():
     print("  M1 selections saved.")
 
     print("Generating M2 selections...")
-    m2_all = []
-    for _, g_row in pros_manifest.iterrows():
-        gid = g_row["graph_id"]
-        for budget_name, limit in BUDGETS.items():
-            for noise in ["N0", "N1", "N2"]:
-                match = m2_choices[
-                    (m2_choices["noise_condition"] == noise) &
-                    (m2_choices["budget"] == budget_name)
-                ]
-                if len(match) > 0:
-                    cfg = match.iloc[0]["selected_config_id"]
-                    score = 0.0
-                else:
-                    m1_match = m1_choices[
-                        (m1_choices["noise_condition"] == noise) &
-                        (m1_choices["budget"] == budget_name)
-                    ]
-                    cfg = m1_match.iloc[0]["selected_config_id"] if len(m1_match) > 0 else None
-                    score = 0.0
-                m2_all.append({
-                    "graph_id": gid,
-                    "noise_condition": noise,
-                    "budget": budget_name,
-                    "selected_config_id": cfg,
-                    "predicted_score": score,
-                    "model_id": "M2_rule",
-                })
-    pd.DataFrame(m2_all).to_csv(PREDS_DIR / "M2_selections.csv", index=False)
+    # Apply the family-and-size rule separately to each prospective graph.
+    # Fall back to M1 only when the (family, size, noise, budget) cell has
+    # fewer than the required number of supporting training graphs.
+    m2_pros_choices = revision_rule_choices(hist, pros_df)
+    m2_pros_choices = m2_pros_choices.copy()
+    m2_pros_choices["predicted_score"] = 0.0
+    m2_pros_choices["model_id"] = "M2_rule"
+    m2_pros_choices = m2_pros_choices[
+        ["graph_id", "noise_condition", "budget", "selected_config_id",
+         "predicted_score", "model_id"]
+    ]
+    m2_pros_choices.to_csv(PREDS_DIR / "M2_selections.csv", index=False)
+    m2_pros_choices.to_csv(MODELS_DIR / "M2_rule_prospective_choices.csv", index=False)
     print("  M2 selections saved.")
 
     metadata = {
         "dataset_version": DATASET_VERSION,
         "experiment_config_hash": experiment_config_hash(),
-        "source_commit": "00f1caf169d505b5c69cac841f218f68f85eb899",
+        "source_commit": current_git_commit(ROOT),
+        "source_tree_hash": source_tree_hash(ROOT),
+        "historical_training_graphs": "G0001-G0100 (all 100 historical graphs)",
+        "historical_training_graph_count": 100,
+        "prospective_graphs": "G0101-G0130 (30 graphs, no outcomes used)",
         "models": ["M1", "M2", "M3", "M4", "M5"],
+        "m2_rule": "family-and-size rule applied per prospective graph; fallback M1",
     }
     with open(OUTPUT_DIR / "freeze_metadata.json", "w") as f:
         json.dump(metadata, f, indent=2)
