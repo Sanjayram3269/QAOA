@@ -354,11 +354,126 @@
       "check": "checksum: CHECKSUMS.sha256 entries match",
       "passed": true,
       "detail": "[]"
+    },
+    {
+      "check": "reproducibility: canonical LF-normalised digest is documented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reproducibility: worktree bytes are preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "artifacts: machine-readable manifest exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "artifacts: canonical digest rule recorded",
+      "passed": true,
+      "detail": "LF-normalised SHA-256"
+    },
+    {
+      "check": "artifacts: every listed artifact hash matches",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "artifacts: model generation commit is distinct from delivery",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: quality pipeline contract exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: contract covers candidate cell",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: contract covers attempt_order",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: contract covers first successful attempt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: contract covers three prescribed seeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: contract covers never choose the best-quality attempt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: contract covers exclusion report",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: contract covers separate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: analysis stage load raw seed-level quality attempts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: analysis stage resolve retry attempts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: analysis stage aggregate three-seed quality",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: analysis stage compute graph completeness",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: analysis stage paired graph-level analysis",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "pipeline: analysis stage exclusion and full provenance reports",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum: manifest does not list itself",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum: verification result is covered",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "checksum: source tree hash is stable",
+      "passed": true,
+      "detail": ""
     }
   ],
-  "passed": 71,
+  "passed": 94,
   "failed": 0,
-  "total": 71,
+  "total": 94,
   "computations": {
     "plan_rows": {
       "2": 2160,

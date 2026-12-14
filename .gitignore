@@ -17,3 +17,6 @@ env/
 
 # Local logs
 *.log
+
+# Phase 3C.6 frozen artifacts (delivered in the review ZIP, not tracked)
+/data/ml/freeze/

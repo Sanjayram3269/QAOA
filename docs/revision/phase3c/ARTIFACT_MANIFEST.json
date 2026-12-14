@@ -1,0 +1,328 @@
+{
+  "artifacts": {
+    "analysis_scripts": [
+      {
+        "note": "End-to-end analysis entry point",
+        "path": "scripts/analyze_phase3c.py",
+        "sha256": "c293e91db92fed3c3ad8c2d24f602fd183d0965c67ec6166b9ee758d98878fc3"
+      },
+      {
+        "note": "Seed-level loader, retry, aggregation, exclusions, cost",
+        "path": "src/prospective.py",
+        "sha256": "54d8a027df920bccecb8482a491f00848bb51c97216bc562b42d107768dde106"
+      },
+      {
+        "note": "Frozen model and prediction generation",
+        "path": "scripts/freeze_models.py",
+        "sha256": "804d0f6701dbacf35866b2660a2e781dfb9530a31adb0bace4aa61778369566a"
+      },
+      {
+        "note": "Protocol verifier",
+        "path": "docs/revision/phase3c/tools/verify_phase3c.py",
+        "sha256": "d7d6158b9c0a803665a49ad9d32a7f6de6d8c2c9119ccf5b3ddda94a09957a26"
+      },
+      {
+        "note": "Canonical checksum verifier",
+        "path": "docs/revision/phase3c/tools/verify_checksums.py",
+        "sha256": "a3ae457737cf64a7eb3e16cbc199363c68b8200141177209a7d52e2bcbf70b22"
+      },
+      {
+        "note": "Canonical checksum builder",
+        "path": "docs/revision/phase3c/tools/build_checksums.py",
+        "sha256": "1b201219f6184f356925cf896b44c83769e6af4f0737296d83b1daab55ee0c11"
+      },
+      {
+        "note": "Artifact manifest generator",
+        "path": "scripts/build_artifact_manifest.py",
+        "sha256": "28cc4ccb2e5ad9422d90523d064200e8f5b6c66a3ce90f6f87ff761943d098f0"
+      }
+    ],
+    "documents": [
+      {
+        "note": "Seed-level quality contract",
+        "path": "docs/revision/phase3c/QUALITY_PIPELINE.md",
+        "sha256": "97249beb6eb1f2741e1444ea57c9aee059b33909a8f18a4be615e8a5a72f0008"
+      },
+      {
+        "note": "Canonical reproducibility instructions",
+        "path": "docs/revision/phase3c/REPRODUCIBILITY.md",
+        "sha256": "ba0f58f7d90187e0c187e20eaeec781b0fa90bccf68bff9a607466154d4c9ec3"
+      },
+      {
+        "note": "Pinned environment and commands",
+        "path": "docs/revision/phase3c/TEST_ENVIRONMENT.md",
+        "sha256": "9d56c41621c425ab33485dc9267efe946f85a6139ed1668866d789e8442a8ed1"
+      },
+      {
+        "note": "Frozen statistical protocol",
+        "path": "docs/revision/phase3c/ML_EVALUATION_PROTOCOL.md",
+        "sha256": "e67a20ee3e4243fe448d41c3d9fe47860a0423078b2a9bb12a7a194621e0e370"
+      },
+      {
+        "note": "Exclusion report schema",
+        "path": "docs/revision/phase3c/EXCLUSION_REPORT_SCHEMA.json",
+        "sha256": "47f660e2144ee6ec1fbd751a33e36de33bc8ada5b0b8290ee82cdba7b8b0eb5f"
+      },
+      {
+        "note": "Pre-outcome freeze record",
+        "path": "docs/revision/phase3c/holdout_record/FREEZE_MANIFEST.md",
+        "sha256": "d0a0bd2507532a3a82099b31f77ffca491ed8feef7f27eeac00366e9a50535bd"
+      }
+    ],
+    "models": [
+      {
+        "note": "M1_fixed model artifact",
+        "path": "data/ml/freeze/models/M1_fixed.pkl",
+        "sha256": "e0372b69674344875b876bd347001021e713b6fd668bea0fabb9a30dd2a9a23f"
+      },
+      {
+        "note": "M1_fixed choices",
+        "path": "data/ml/freeze/models/M1_fixed_choices.csv",
+        "sha256": "ebefea3a293675a90b56ffa9178e3783f1a5cdef9fe21cb3634340d9ea4a4cf8"
+      },
+      {
+        "note": "M2_rule model artifact",
+        "path": "data/ml/freeze/models/M2_rule.pkl",
+        "sha256": "668e88b5c04395cff50a59e5f8e3f5dbea6c61409851bb6c2e40bd05e7365a3c"
+      },
+      {
+        "note": "M2_rule choices",
+        "path": "data/ml/freeze/models/M2_rule_choices.csv",
+        "sha256": "3a8f7e3028d49a4940e671c2b440cdcf40bc6e82605c4b06fa0a6f5337867ba4"
+      },
+      {
+        "note": "M3_nearest model artifact",
+        "path": "data/ml/freeze/models/M3_nearest_neighbor.pkl",
+        "sha256": "ab405cdf54a0dac9564cfd6439a97739111577bdf0545f4ff4e54e6c3f308173"
+      },
+      {
+        "note": "M4_extra_trees model artifact",
+        "path": "data/ml/freeze/models/M4_extra_trees.pkl",
+        "sha256": "8f21eb3fc6b05d45d4bfc9fd1d128336bb0c72af2316cc27ef5b4d0c19f29432"
+      },
+      {
+        "note": "M5_pairwise_logistic model artifact",
+        "path": "data/ml/freeze/models/M5_pairwise_logistic.pkl",
+        "sha256": "4620930ad1f5d1fdd3f5900135db68de2b4564b83ccbd14f1c875ede1e089218"
+      }
+    ],
+    "predictions": [
+      {
+        "note": "M3_nearest predictions",
+        "path": "data/ml/freeze/predictions/M3_predictions.csv",
+        "sha256": "72c23a68f2d9c89410f89ce9b92fa78f6b09dbaf6025c600f0b2e9a51aab07cc"
+      },
+      {
+        "note": "M4_extra_trees predictions",
+        "path": "data/ml/freeze/predictions/M4_predictions.csv",
+        "sha256": "486c4f2192fd263d3086b5ae3e29ba0e53032a459c4450c6ae04dc386633ef61"
+      },
+      {
+        "note": "M5_pairwise_logistic predictions",
+        "path": "data/ml/freeze/predictions/M5_predictions.csv",
+        "sha256": "0b942015259a5688be228f832ef8cffc03b1ff77cfd88a227dba612d6a04da33"
+      }
+    ],
+    "protocol_data": [
+      {
+        "note": "30 prospective graphs",
+        "path": "docs/revision/phase3c/graphs/prospective_graph_manifest.csv",
+        "sha256": "95e29cddaff28f52b509f869244190aff300015609843851fa0625a3028aac79"
+      },
+      {
+        "note": "90 planned seed assignments",
+        "path": "docs/revision/phase3c/seeds/seed_manifest.csv",
+        "sha256": "18117171a3e74f31a3a319010bcfea894b3a2ee42e8e28daa4d4999c4f93c68b"
+      },
+      {
+        "note": "100-graph historical training corpus",
+        "path": "data/ml/splits/ml_performance_common.csv",
+        "sha256": "615c1e0a77d1df6e4b48637bb4852927166f21eae7a6dacd6ec15db1ff48639b"
+      },
+      {
+        "note": "Pinned environment specification",
+        "path": "requirements-phase3c.txt",
+        "sha256": "e4b69473e707012178de9d86a301ba59affd0b86fa6e0e42c90b279327ce8527"
+      }
+    ],
+    "selections": [
+      {
+        "note": "M1_fixed frozen decisions",
+        "path": "data/ml/freeze/predictions/M1_selections.csv",
+        "sha256": "0b93527d76b6d870c9f34aba3f6dab14552efc750353b7436c848644c9cd2050"
+      },
+      {
+        "note": "M2_rule frozen decisions",
+        "path": "data/ml/freeze/predictions/M2_selections.csv",
+        "sha256": "27bafe7e68831347f62beaab408a582e255f4519cabaf0b26dad6f0a56ec08c1"
+      },
+      {
+        "note": "M3_nearest frozen decisions",
+        "path": "data/ml/freeze/predictions/M3_selections.csv",
+        "sha256": "ef3cb66d8f7560faa9de06f4e1e45967a1a7467aaebbdd1d9a64f135445b298b"
+      },
+      {
+        "note": "M4_extra_trees frozen decisions",
+        "path": "data/ml/freeze/predictions/M4_selections.csv",
+        "sha256": "f8f009d0ab54564c4b28b2a6a693de8313c98b8299d1a2bda535f9df79fe3741"
+      },
+      {
+        "note": "M5_pairwise_logistic frozen decisions",
+        "path": "data/ml/freeze/predictions/M5_selections.csv",
+        "sha256": "0e061c3c1d3486621374339e956b690a60d68aa866f876bc29472557e3f967d6"
+      }
+    ],
+    "source_files": [
+      {
+        "note": "M1-M5 historical implementations",
+        "path": "src/revision_ml.py",
+        "sha256": "b2cd5eec29783be95f419e6ea2c98ca73b9b0d8d174cfe748d6195fbc77ea801"
+      },
+      {
+        "note": "Pairwise logistic ranker (M5)",
+        "path": "src/revision_ranker.py",
+        "sha256": "5453223482d3d234e205ac7c7abba5d64e4745c96a658682e282cf368a325fda"
+      },
+      {
+        "note": "Feature sets, models and statistical helpers",
+        "path": "src/ml_selector.py",
+        "sha256": "c3a20b8d128d18f38e349dd3e213772d74bb0f09aa3703ccf18b112d51767eca"
+      },
+      {
+        "note": "Edge-list feature extraction",
+        "path": "src/features.py",
+        "sha256": "68e6edddd0e9ceb09769aeee4a25c454c1089f4f28152c5178b954f8d91deabb"
+      },
+      {
+        "note": "12 canonical configurations",
+        "path": "src/configurations.py",
+        "sha256": "b73fdadb9f9b5a641b5135e3377973a5454e555cdbf8c1548b439012bd9585a9"
+      },
+      {
+        "note": "Provenance and canonical digest",
+        "path": "src/provenance.py",
+        "sha256": "aa124a40e51d294a386e8b836f92d32034766825118201a1f857c21086478813"
+      },
+      {
+        "note": "Raw data, ledger and complete-case helpers",
+        "path": "src/validation.py",
+        "sha256": "7279baa15214344011a854a3d0d405c9cadbbffc7959ffaf16d1280e914194b5"
+      },
+      {
+        "note": "Execution ledger schema",
+        "path": "src/ledger.py",
+        "sha256": "43be00a5cb3d65f86e1899f25fcee50656ad269ae1d767fd02c2113fbf247e03"
+      },
+      {
+        "note": "Raw result serialization",
+        "path": "src/evaluation.py",
+        "sha256": "df803bc09f2eca68ad285ff582bbfea4618ff09f0e69a27f996a16a5f839ccf5"
+      },
+      {
+        "note": "QAOA implementation (not executed here)",
+        "path": "src/qaoa.py",
+        "sha256": "afd5318da6ec71cfe026429f1a22665b80923cf453baf2a2b2b5401e86b5cc5f"
+      }
+    ]
+  },
+  "canonical_digest": "LF-normalised SHA-256",
+  "dataset_version": "nqcomp-2027-v1",
+  "delivery_commit_note": "The delivered final HEAD, its parent, and the ZIP and bundle digests are recorded in the external phase3c_release_metadata.json, which is generated after this manifest is committed.",
+  "digest_algorithm": "SHA-256 of bytes after CRLF and standalone CR are normalised to LF",
+  "environment": {
+    "environment_variables": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "packages": {
+      "networkx": "3.6.1",
+      "numpy": "2.5.5",
+      "pandas": "3.0.5",
+      "qiskit": "2.5.2",
+      "qiskit-aer": "0.17.2",
+      "scipy": "1.17.1"
+    },
+    "pinned_file": "requirements-phase3c.txt",
+    "python": "3.12.10"
+  },
+  "feature_schema": {
+    "config_categorical": [
+      "optimizer",
+      "config_id"
+    ],
+    "config_numeric": [
+      "depth",
+      "shots"
+    ],
+    "context_categorical": [
+      "graph_family",
+      "noise_condition"
+    ],
+    "excluded": [
+      "graph_id",
+      "graph_seed",
+      "shifted indicator"
+    ],
+    "graph_features": [
+      "num_nodes",
+      "num_edges",
+      "density",
+      "average_degree",
+      "degree_std",
+      "min_degree",
+      "max_degree",
+      "triangle_count",
+      "average_clustering",
+      "transitivity",
+      "component_count",
+      "largest_component_fraction",
+      "spectral_radius",
+      "adjacency_spectral_gap",
+      "algebraic_connectivity",
+      "laplacian_spectral_radius",
+      "triangle_density",
+      "degree_assortativity",
+      "average_shortest_path_length",
+      "diameter"
+    ]
+  },
+  "model_generation_commit": "d47d78f0649b1c09228c2c014654c0ce34dc22a4",
+  "model_generation_note": "Models and predictions were generated at this source commit. Phase 3C.6 does not change their source or schema, so their hashes are verified and preserved rather than regenerated.",
+  "pipeline_version": "phase3c.6-v1",
+  "schema_version": "1.0",
+  "statistical_configuration": {
+    "bootstrap_repetitions": 2000,
+    "bootstrap_seed": 2027,
+    "budgets": [
+      "B256",
+      "B512"
+    ],
+    "complete_case_threshold": 24,
+    "holm_family_size": 4,
+    "max_attempts_per_cell": 2,
+    "multiple_comparison": "Holm",
+    "noise_conditions": [
+      "N0",
+      "N1",
+      "N2"
+    ],
+    "primary_attempt_rule": "first successful attempt by attempt_order",
+    "primary_comparisons": [
+      "M2_rule_minus_M1_fixed",
+      "M3_nearest_minus_M1_fixed",
+      "M4_extra_trees_minus_M1_fixed",
+      "M5_pairwise_logistic_minus_M1_fixed"
+    ],
+    "quality_metric": "expected_approximation_ratio",
+    "seeds": [
+      1000,
+      1001,
+      1002
+    ],
+    "signflip_correction": "plus-one",
+    "signflip_repetitions": 1000000,
+    "signflip_seed": 20271213,
+    "signflip_sides": 2,
+    "unit_of_analysis": "graph"
+  }
+}
