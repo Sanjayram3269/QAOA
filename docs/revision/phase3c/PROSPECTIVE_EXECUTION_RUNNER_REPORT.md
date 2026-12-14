@@ -64,7 +64,7 @@ No experiments executed. No holdout accessed. No code changed to methodology.
 ## Phase 3C Final Technical Closure (2026-12-14)
 
 - Base commit: 62fbd4ce0b8ad8da1b7978283e0f766868b4b067
-- Final commit: 91da38af09bd493de48142603f1ab8d9cc325139
+- Final commit: 4aadb154a2baaeeac5508a50bb6b7564bcce154e
 - Branch: feature/phase3c7-correction
 - D31 retry semantics implemented: at most one retry on technical failure, first
   successful attempt by attempt_order, distinct run IDs, resume after failed
