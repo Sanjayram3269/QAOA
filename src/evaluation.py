@@ -96,6 +96,7 @@ def evaluate_graph(
     noise_condition: str,
     run_seed_start: int | None = None,
     run_seeds: Iterable[int] | None = None,
+    configs: Sequence | None = None,
     exact_max_nodes: int = 20,
     max_optimizer_evals: int = 80,
     max_circuit_executions: int = 200,
@@ -128,10 +129,26 @@ def evaluate_graph(
             "Either run_seed_start or run_seeds must be provided."
         )
 
+    if configs is None:
+        selected_configs = list(CONFIGURATIONS)
+    else:
+        wanted = {str(c) for c in configs}
+        # Allow either config ids or config objects.
+        selected_configs = [
+            c for c in CONFIGURATIONS
+            if c.config_id in wanted or c in (configs or [])
+        ]
+        if not selected_configs:
+            # Fall back to matching by identity.
+            selected_configs = [
+                c for c in CONFIGURATIONS
+                if str(c) in wanted or c.config_id in wanted
+            ]
+
     rows: list[dict] = []
 
     for run_seed, replicate_index in replicate_map.items():
-        for config in CONFIGURATIONS:
+        for config in selected_configs:
 
             result = run_qaoa(
                 graph=graph,

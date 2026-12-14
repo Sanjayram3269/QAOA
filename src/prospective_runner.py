@@ -167,12 +167,24 @@ def _cell_key(graph_id: str, config_id: str, noise: str, seed: int) -> tuple:
 
 
 def completed_cells(attempts: pd.DataFrame | None) -> set[tuple]:
+    """Return successful cells when a success column is available.
+
+    Older callers/tests without a success column are treated as completed
+    for backward compatibility.
+    """
     if attempts is None or attempts.empty:
         return set()
+    frame = attempts
+    if "success" in frame.columns:
+        frame = frame[frame["success"].astype(int) == 1]
     cells = set()
-    for row in attempts.itertuples():
+    for row in frame.itertuples():
         cells.add(_cell_key(row.graph_id, row.config_id, row.noise_condition, int(row.qaoa_seed)))
     return cells
+
+
+def successful_cells(attempts: pd.DataFrame | None) -> set[tuple]:
+    return completed_cells(attempts)
 
 
 def expected_cells(graph_ids: list[str]) -> set[tuple]:
@@ -407,12 +419,9 @@ def run_prospective(
             "output_dir": str(output_dir),
             "manifest_path": str(manifest_path),
         }
-
-    # Authorized execution path.
     import pandas as pd
     from src.graph_generation import GraphSpec, generate_graph
-    from src.ledger import ExecutionLedger, append_ledger_csv
-
+    from src.ledger import ExecutionLedger
     graph_manifest = pd.read_csv(graph_manifest_path)
     graph_hash_map = dict(
         zip(graph_manifest["graph_id"].astype(str), graph_manifest["graph_hash"].astype(str))
@@ -421,10 +430,9 @@ def run_prospective(
 
     attempts_path = output_dir / "attempts.csv"
     ledger_path = output_dir / "execution_ledger.csv"
+    n0_raw_path = output_dir / "n0_raw_results.csv"
 
     existing_attempts = load_attempts(attempts_path) if resume else None
-    done = completed_cells(existing_attempts)
-
     attempts_out = existing_attempts
 
     existing_ledger_df = None
@@ -434,9 +442,95 @@ def run_prospective(
         except Exception:
             existing_ledger_df = None
 
-    ledger = ExecutionLedger(provenance=collect_provenance())
+    existing_n0_raw = None
+    if resume and n0_raw_path.exists():
+        try:
+            existing_n0_raw = pd.read_csv(n0_raw_path)
+        except Exception:
+            existing_n0_raw = None
 
-    verified_graphs: list[dict[str, Any]] = []
+    ledger = ExecutionLedger(provenance=collect_provenance())
+    verified_graphs = []
+    n0_raw_out = existing_n0_raw
+
+    def _cell_success(cell):
+        if attempts_out is None or attempts_out.empty:
+            return False
+        f = attempts_out
+        m = (
+            (f["graph_id"].astype(str) == str(cell[0]))
+            & (f["config_id"].astype(str) == str(cell[1]))
+            & (f["noise_condition"].astype(str) == str(cell[2]))
+            & (f["qaoa_seed"].astype(int) == int(cell[3]))
+            & (f["success"].astype(int) == 1)
+        )
+        return bool(m.any())
+
+    def _failed_count(cell):
+        if attempts_out is None or attempts_out.empty:
+            return 0
+        f = attempts_out
+        m = (
+            (f["graph_id"].astype(str) == str(cell[0]))
+            & (f["config_id"].astype(str) == str(cell[1]))
+            & (f["noise_condition"].astype(str) == str(cell[2]))
+            & (f["qaoa_seed"].astype(int) == int(cell[3]))
+            & (f["success"].astype(int) == 0)
+        )
+        return int(m.sum())
+
+    def _n0_runid(gid, cfg, seed):
+        if attempts_out is None or attempts_out.empty:
+            return None
+        f = attempts_out
+        m = (
+            (f["graph_id"].astype(str) == str(gid))
+            & (f["config_id"].astype(str) == str(cfg))
+            & (f["noise_condition"].astype(str) == "N0")
+            & (f["qaoa_seed"].astype(int) == int(seed))
+            & (f["success"].astype(int) == 1)
+        )
+        s = f[m]
+        if s.empty:
+            return None
+        s = s.sort_values("attempt_order", kind="mergesort")
+        return str(s.iloc[0]["run_id"])
+
+    def _n0_raw(run_id):
+        if n0_raw_out is None or n0_raw_out.empty:
+            return None
+        m = n0_raw_out["run_id"].astype(str) == str(run_id)
+        if not m.any():
+            return None
+        return n0_raw_out[m].head(1).copy()
+
+    def _save():
+        nonlocal n0_raw_out
+        if attempts_out is not None and not attempts_out.empty:
+            save_attempts(attempts_path, attempts_out)
+        # ledger
+        new_df = ledger.as_dataframe()
+        if existing_ledger_df is not None and not existing_ledger_df.empty:
+            combined = pd.concat([existing_ledger_df, new_df], ignore_index=True)
+            combined = combined.drop_duplicates(subset=["run_id", "execution_index"], keep="last")
+        else:
+            combined = new_df
+        if combined is not None and not combined.empty:
+            combined.to_csv(ledger_path, index=False, lineterminator="\n")
+        if n0_raw_out is not None and not n0_raw_out.empty:
+            n0_raw_out.to_csv(n0_raw_path, index=False, lineterminator="\n")
+
+    def _failed_raw(gid, cfg, noise, seed):
+        return pd.DataFrame({
+            "dataset_version": [DATASET_VERSION],
+            "graph_id": [gid],
+            "config_id": [cfg],
+            "noise_condition": [noise],
+            "run_seed": [int(seed)],
+            "run_status": ["failed"],
+            "expected_approximation_ratio": [float("nan")],
+            "optimal_parameters": [""],
+        })
 
     for gid in graph_ids:
         graph_row = graph_manifest[graph_manifest["graph_id"].astype(str) == gid].iloc[0]
@@ -450,159 +544,273 @@ def run_prospective(
             degree = int(graph_row.get("degree", 3))
             spec = GraphSpec(graph_id=gid, family=family, num_nodes=num_nodes, seed=graph_seed, probability=None, degree=degree)
         graph = generate_graph(spec)
-
-        # Graph integrity verification before any engine invocation.
         evidence = verify_graph_integrity(graph, graph_row)
         verified_graphs.append(evidence)
 
-        # Skip graph if all cells already present.
-        graph_cells = {c for c in expected_cells([gid])}
-        if graph_cells.issubset(done):
+        graph_cells = expected_cells([gid])
+        if all(_cell_success(c) for c in graph_cells):
             continue
 
-        # Attempt 1
-        n0_raw_1 = evaluate_graph(
-            graph=graph,
-            graph_id=gid,
-            graph_family=family,
-            graph_seed=graph_seed,
-            noise_condition="N0",
-            run_seeds=SEEDS,
-            max_circuit_executions=80,
-            master_seed=DEFAULT_MASTER_SEED,
-            ledger=ledger,
-            attempt_order=1,
-        )
-        n0_attempts_1 = raw_to_attempts(n0_raw_1, graph_hash_map=graph_hash_map, attempt_order=1)
-
-        n1_raw_1 = evaluate_noisy_graph(
-            graph=graph,
-            graph_id=gid,
-            graph_family=family,
-            graph_seed=graph_seed,
-            noise_condition="N1",
-            n0_results=n0_raw_1,
-            run_seeds=SEEDS,
-            max_circuit_executions=80,
-            master_seed=DEFAULT_MASTER_SEED,
-            ledger=ledger,
-            parent_run_id=None,
-            attempt_order=1,
-        )
-        n1_attempts_1 = raw_to_attempts(n1_raw_1, graph_hash_map=graph_hash_map, attempt_order=1)
-
-        n2_raw_1 = evaluate_noisy_graph(
-            graph=graph,
-            graph_id=gid,
-            graph_family=family,
-            graph_seed=graph_seed,
-            noise_condition="N2",
-            n0_results=n0_raw_1,
-            run_seeds=SEEDS,
-            max_circuit_executions=80,
-            master_seed=DEFAULT_MASTER_SEED,
-            ledger=ledger,
-            parent_run_id=None,
-            attempt_order=1,
-        )
-        n2_attempts_1 = raw_to_attempts(n2_raw_1, graph_hash_map=graph_hash_map, attempt_order=1)
-
-        new_attempts_1 = pd.concat(
-            [n0_attempts_1, n1_attempts_1, n2_attempts_1], ignore_index=True
-        )
-
-        # Identify failed cells from attempt 1.
-        failed_cells = set()
-        if "success" in new_attempts_1.columns:
-            for row in new_attempts_1.itertuples():
-                if int(row.success) == 0:
-                    failed_cells.add(
-                        (str(row.graph_id), str(row.config_id), str(row.noise_condition), int(row.qaoa_seed))
+        # --- N0 cells ---
+        for cfg in CONFIG_IDS:
+            for seed in SEEDS:
+                cell = (gid, cfg, "N0", int(seed))
+                if _cell_success(cell):
+                    continue
+                if _failed_count(cell) >= MAX_ATTEMPTS:
+                    continue
+                fc = _failed_count(cell)
+                attempt_order = 2 if fc == 1 else 1
+                try:
+                    raw = evaluate_graph(
+                        graph=graph,
+                        graph_id=gid,
+                        graph_family=family,
+                        graph_seed=graph_seed,
+                        noise_condition="N0",
+                        run_seeds=[int(seed)],
+                        configs=[cfg],
+                        max_circuit_executions=80,
+                        master_seed=DEFAULT_MASTER_SEED,
+                        ledger=ledger,
+                        attempt_order=attempt_order,
                     )
+                except Exception:
+                    raw = _failed_raw(gid, cfg, "N0", int(seed))
+                if raw is None or raw.empty:
+                    raw = _failed_raw(gid, cfg, "N0", int(seed))
+                attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
+                raw = raw.copy()
+                if "run_id" not in raw.columns:
+                    raw["run_id"] = attempts_new["run_id"].values
+                raw["attempt_order"] = attempt_order
+                attempts_out = merge_attempts(attempts_out, attempts_new)
+                # preserve successful N0 raw
+                for i in range(len(raw)):
+                    if str(raw.iloc[i].get("run_status", "")) == "success":
+                        row_df = raw.iloc[[i]].copy()
+                        if n0_raw_out is None or n0_raw_out.empty:
+                            n0_raw_out = row_df
+                        else:
+                            n0_raw_out = pd.concat([n0_raw_out, row_df], ignore_index=True)
+                _save()
 
-        # Retry pass: attempt 2 for failed cells only.
-        retry_attempts_list = []
-        if failed_cells:
-            n0_raw_2 = evaluate_graph(
-                graph=graph,
-                graph_id=gid,
-                graph_family=family,
-                graph_seed=graph_seed,
-                noise_condition="N0",
-                run_seeds=SEEDS,
-                max_circuit_executions=80,
-                master_seed=DEFAULT_MASTER_SEED,
-                ledger=ledger,
-                attempt_order=2,
-            )
-            n0_attempts_2 = raw_to_attempts(n0_raw_2, graph_hash_map=graph_hash_map, attempt_order=2)
-            n0_attempts_2 = n0_attempts_2[
-                n0_attempts_2.apply(
-                    lambda r: (str(r.graph_id), str(r.config_id), str(r.noise_condition), int(r.qaoa_seed)) in failed_cells,
-                    axis=1,
-                )
-            ]
-            retry_attempts_list.append(n0_attempts_2)
+        # --- N0 retry pass ---
+        for cfg in CONFIG_IDS:
+            for seed in SEEDS:
+                cell = (gid, cfg, "N0", int(seed))
+                if _cell_success(cell):
+                    continue
+                if _failed_count(cell) != 1:
+                    continue
+                attempt_order = 2
+                try:
+                    raw = evaluate_graph(
+                        graph=graph,
+                        graph_id=gid,
+                        graph_family=family,
+                        graph_seed=graph_seed,
+                        noise_condition="N0",
+                        run_seeds=[int(seed)],
+                        configs=[cfg],
+                        max_circuit_executions=80,
+                        master_seed=DEFAULT_MASTER_SEED,
+                        ledger=ledger,
+                        attempt_order=attempt_order,
+                    )
+                except Exception:
+                    raw = _failed_raw(gid, cfg, "N0", int(seed))
+                if raw is None or raw.empty:
+                    raw = _failed_raw(gid, cfg, "N0", int(seed))
+                attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
+                raw = raw.copy()
+                if "run_id" not in raw.columns:
+                    raw["run_id"] = attempts_new["run_id"].values
+                raw["attempt_order"] = attempt_order
+                attempts_out = merge_attempts(attempts_out, attempts_new)
+                # preserve successful N0 raw
+                for i in range(len(raw)):
+                    if str(raw.iloc[i].get("run_status", "")) == "success":
+                        row_df = raw.iloc[[i]].copy()
+                        if n0_raw_out is None or n0_raw_out.empty:
+                            n0_raw_out = row_df
+                        else:
+                            n0_raw_out = pd.concat([n0_raw_out, row_df], ignore_index=True)
+                _save()
 
-            n1_raw_2 = evaluate_noisy_graph(
-                graph=graph,
-                graph_id=gid,
-                graph_family=family,
-                graph_seed=graph_seed,
-                noise_condition="N1",
-                n0_results=n0_raw_1,
-                run_seeds=SEEDS,
-                max_circuit_executions=80,
-                master_seed=DEFAULT_MASTER_SEED,
-                ledger=ledger,
-                parent_run_id=None,
-                attempt_order=2,
-            )
-            n1_attempts_2 = raw_to_attempts(n1_raw_2, graph_hash_map=graph_hash_map, attempt_order=2)
-            n1_attempts_2 = n1_attempts_2[
-                n1_attempts_2.apply(
-                    lambda r: (str(r.graph_id), str(r.config_id), str(r.noise_condition), int(r.qaoa_seed)) in failed_cells,
-                    axis=1,
-                )
-            ]
-            retry_attempts_list.append(n1_attempts_2)
+        # --- N1 cells ---
+        for cfg in CONFIG_IDS:
+            for seed in SEEDS:
+                cell = (gid, cfg, "N1", int(seed))
+                if _cell_success(cell):
+                    continue
+                if _failed_count(cell) >= MAX_ATTEMPTS:
+                    continue
+                n0_rid = _n0_runid(gid, cfg, int(seed))
+                if not n0_rid:
+                    continue
+                n0_row = _n0_raw(n0_rid)
+                if n0_row is None:
+                    continue
+                fc = _failed_count(cell)
+                attempt_order = 2 if fc == 1 else 1
+                try:
+                    raw = evaluate_noisy_graph(
+                        graph=graph,
+                        graph_id=gid,
+                        graph_family=family,
+                        graph_seed=graph_seed,
+                        noise_condition="N1",
+                        n0_results=n0_row,
+                        run_seeds=[int(seed)],
+                        allowed_seeds={int(seed)},
+                        max_circuit_executions=80,
+                        master_seed=DEFAULT_MASTER_SEED,
+                        ledger=ledger,
+                        parent_run_id=n0_rid,
+                        attempt_order=attempt_order,
+                    )
+                except Exception:
+                    raw = _failed_raw(gid, cfg, "N1", int(seed))
+                if raw is None or raw.empty:
+                    raw = _failed_raw(gid, cfg, "N1", int(seed))
+                attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
+                raw = raw.copy()
+                if "run_id" not in raw.columns:
+                    raw["run_id"] = attempts_new["run_id"].values
+                raw["attempt_order"] = attempt_order
+                attempts_out = merge_attempts(attempts_out, attempts_new)
+                _save()
 
-            n2_raw_2 = evaluate_noisy_graph(
-                graph=graph,
-                graph_id=gid,
-                graph_family=family,
-                graph_seed=graph_seed,
-                noise_condition="N2",
-                n0_results=n0_raw_1,
-                run_seeds=SEEDS,
-                max_circuit_executions=80,
-                master_seed=DEFAULT_MASTER_SEED,
-                ledger=ledger,
-                parent_run_id=None,
-                attempt_order=2,
-            )
-            n2_attempts_2 = raw_to_attempts(n2_raw_2, graph_hash_map=graph_hash_map, attempt_order=2)
-            n2_attempts_2 = n2_attempts_2[
-                n2_attempts_2.apply(
-                    lambda r: (str(r.graph_id), str(r.config_id), str(r.noise_condition), int(r.qaoa_seed)) in failed_cells,
-                    axis=1,
-                )
-            ]
-            retry_attempts_list.append(n2_attempts_2)
+        # --- N1 retry pass ---
+        for cfg in CONFIG_IDS:
+            for seed in SEEDS:
+                cell = (gid, cfg, "N1", int(seed))
+                if _cell_success(cell):
+                    continue
+                if _failed_count(cell) != 1:
+                    continue
+                n0_rid = _n0_runid(gid, cfg, int(seed))
+                if not n0_rid:
+                    continue
+                n0_row = _n0_raw(n0_rid)
+                if n0_row is None:
+                    continue
+                attempt_order = 2
+                try:
+                    raw = evaluate_noisy_graph(
+                        graph=graph,
+                        graph_id=gid,
+                        graph_family=family,
+                        graph_seed=graph_seed,
+                        noise_condition="N1",
+                        n0_results=n0_row,
+                        run_seeds=[int(seed)],
+                        allowed_seeds={int(seed)},
+                        max_circuit_executions=80,
+                        master_seed=DEFAULT_MASTER_SEED,
+                        ledger=ledger,
+                        parent_run_id=n0_rid,
+                        attempt_order=attempt_order,
+                    )
+                except Exception:
+                    raw = _failed_raw(gid, cfg, "N1", int(seed))
+                if raw is None or raw.empty:
+                    raw = _failed_raw(gid, cfg, "N1", int(seed))
+                attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
+                raw = raw.copy()
+                if "run_id" not in raw.columns:
+                    raw["run_id"] = attempts_new["run_id"].values
+                raw["attempt_order"] = attempt_order
+                attempts_out = merge_attempts(attempts_out, attempts_new)
+                _save()
 
-        new_attempts = new_attempts_1
-        if retry_attempts_list:
-            retry_df = pd.concat(retry_attempts_list, ignore_index=True)
-            if not retry_df.empty:
-                new_attempts = pd.concat([new_attempts, retry_df], ignore_index=True)
+        # --- N2 cells ---
+        for cfg in CONFIG_IDS:
+            for seed in SEEDS:
+                cell = (gid, cfg, "N2", int(seed))
+                if _cell_success(cell):
+                    continue
+                if _failed_count(cell) >= MAX_ATTEMPTS:
+                    continue
+                n0_rid = _n0_runid(gid, cfg, int(seed))
+                if not n0_rid:
+                    continue
+                n0_row = _n0_raw(n0_rid)
+                if n0_row is None:
+                    continue
+                fc = _failed_count(cell)
+                attempt_order = 2 if fc == 1 else 1
+                try:
+                    raw = evaluate_noisy_graph(
+                        graph=graph,
+                        graph_id=gid,
+                        graph_family=family,
+                        graph_seed=graph_seed,
+                        noise_condition="N2",
+                        n0_results=n0_row,
+                        run_seeds=[int(seed)],
+                        allowed_seeds={int(seed)},
+                        max_circuit_executions=80,
+                        master_seed=DEFAULT_MASTER_SEED,
+                        ledger=ledger,
+                        parent_run_id=n0_rid,
+                        attempt_order=attempt_order,
+                    )
+                except Exception:
+                    raw = _failed_raw(gid, cfg, "N2", int(seed))
+                if raw is None or raw.empty:
+                    raw = _failed_raw(gid, cfg, "N2", int(seed))
+                attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
+                raw = raw.copy()
+                if "run_id" not in raw.columns:
+                    raw["run_id"] = attempts_new["run_id"].values
+                raw["attempt_order"] = attempt_order
+                attempts_out = merge_attempts(attempts_out, attempts_new)
+                _save()
 
-        attempts_out = merge_attempts(attempts_out, new_attempts)
-        save_attempts(attempts_path, attempts_out)
-        done = completed_cells(attempts_out)
-
-        # Backup after graph completion.
-        if backup_dir is not None:
-            backup_file(attempts_path, Path(backup_dir))
+        # --- N2 retry pass ---
+        for cfg in CONFIG_IDS:
+            for seed in SEEDS:
+                cell = (gid, cfg, "N2", int(seed))
+                if _cell_success(cell):
+                    continue
+                if _failed_count(cell) != 1:
+                    continue
+                n0_rid = _n0_runid(gid, cfg, int(seed))
+                if not n0_rid:
+                    continue
+                n0_row = _n0_raw(n0_rid)
+                if n0_row is None:
+                    continue
+                attempt_order = 2
+                try:
+                    raw = evaluate_noisy_graph(
+                        graph=graph,
+                        graph_id=gid,
+                        graph_family=family,
+                        graph_seed=graph_seed,
+                        noise_condition="N2",
+                        n0_results=n0_row,
+                        run_seeds=[int(seed)],
+                        allowed_seeds={int(seed)},
+                        max_circuit_executions=80,
+                        master_seed=DEFAULT_MASTER_SEED,
+                        ledger=ledger,
+                        parent_run_id=n0_rid,
+                        attempt_order=attempt_order,
+                    )
+                except Exception:
+                    raw = _failed_raw(gid, cfg, "N2", int(seed))
+                if raw is None or raw.empty:
+                    raw = _failed_raw(gid, cfg, "N2", int(seed))
+                attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
+                raw = raw.copy()
+                if "run_id" not in raw.columns:
+                    raw["run_id"] = attempts_new["run_id"].values
+                raw["attempt_order"] = attempt_order
+                attempts_out = merge_attempts(attempts_out, attempts_new)
+                _save()
 
     # Identity records (planned; no outcome claims).
     write_prospective_execution(

@@ -324,7 +324,9 @@ def validate_attempts(
 
     for cell, group in frame.groupby(cell_keys, dropna=False):
         orders = sorted(int(value) for value in group["attempt_order"])
-        if orders != list(range(1, len(orders) + 1)):
+        # A single physical batch may contain only a retry attempt (attempt 2);
+        # contiguity is validated on the merged attempt history, not per batch.
+        if any(b - a != 1 for a, b in zip(orders, orders[1:])):
             raise ProspectiveValidationError(
                 f"Non-contiguous attempt_order for candidate cell {cell}: {orders}"
             )
