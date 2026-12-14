@@ -19,7 +19,7 @@
       {
         "note": "Protocol verifier",
         "path": "docs/revision/phase3c/tools/verify_phase3c.py",
-        "sha256": "d7d6158b9c0a803665a49ad9d32a7f6de6d8c2c9119ccf5b3ddda94a09957a26"
+        "sha256": "bc320276b52dcad4961f68d6b5c17df65856ffc53a89ad0c8ec844849c1cb695"
       },
       {
         "note": "Canonical checksum verifier",
@@ -66,7 +66,7 @@
       {
         "note": "Pre-outcome freeze record",
         "path": "docs/revision/phase3c/holdout_record/FREEZE_MANIFEST.md",
-        "sha256": "d0a0bd2507532a3a82099b31f77ffca491ed8feef7f27eeac00366e9a50535bd"
+        "sha256": "adf97380ffb3bc106be1684e69b20c4c73b4386afe7255d4c45485e2ffc3ee70"
       }
     ],
     "models": [

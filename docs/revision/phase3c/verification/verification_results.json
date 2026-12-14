@@ -466,7 +466,7 @@
       "detail": ""
     },
     {
-      "check": "checksum: source tree hash is stable",
+      "check": "checksum: canonical digest is stable",
       "passed": true,
       "detail": ""
     }
