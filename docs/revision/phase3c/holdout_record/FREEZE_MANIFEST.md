@@ -2,7 +2,7 @@
 
 Status: PRE-OUTCOME FREEZE - AWAITING JOINT SIGN-OFF. No prospective outcome exists.
 
-Source commit: b3d629f1a035f7ef43d0f12029ce435e9720377d
+Source commit: 3841a26bc7decf6a6677d0d53b51b01c2bca7573
 Parent commit: 127b0f564e3217f0583bb318b246d91751d35f0b
 Frozen baseline: 44c26ad (not modified)
 Branch: revision/nqcomp-2027
@@ -47,7 +47,7 @@ M5 predictions: 560961bcf7bcf7f64683d213efbe0de00a9947c5834df0d0d71de29876afd622
 
 ## 5. Source commit and environment (VERIFIED_EXISTING)
 
-Source commit: b3d629f1a035f7ef43d0f12029ce435e9720377d
+Source commit: 3841a26bc7decf6a6677d0d53b51b01c2bca7573
 Source tree hash: b5170e02371f7da6063877edfff67de64369d27804fe5d2ea98169555aa05a55
 
 No prospective outcome has been generated. The holdout remains closed.
