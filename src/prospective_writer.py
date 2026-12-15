@@ -217,8 +217,17 @@ def validate_graphs(frame: pd.DataFrame, graph_ids: list[str] | None = None) -> 
     if "graph_id" not in frame.columns:
         raise ProspectiveWriterError("Missing graph_id column")
     if graph_ids is None:
-        # default: G0101..G0130
-        graph_ids = [f"G{i:04d}" for i in range(101, 131)]
+        # validate against explicit v2 manifest loaded from docs/revision/phase3c/graphs/prospective_graph_manifest_v2.csv
+        # only graph_ids present in the manifest are accepted
+        # G0131 is accepted, G0101 is rejected (manifest is authoritative)
+        try:
+            manifest_df = pd.read_csv(
+                "docs/revision/phase3c/graphs/prospective_graph_manifest_v2.csv"
+            )
+            graph_ids = manifest_df["graph_id"].astype(str).tolist()
+        except FileNotFoundError:
+            # fallback: G0101..G0130 if manifest not found
+            graph_ids = [f"G{i:04d}" for i in range(101, 131)]
     unknown = set(frame["graph_id"].astype(str)) - set(graph_ids)
     if unknown:
         raise ProspectiveWriterError(
