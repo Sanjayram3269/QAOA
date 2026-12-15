@@ -561,22 +561,19 @@ def run_prospective(
                     continue
                 fc = _failed_count(cell)
                 attempt_order = 2 if fc == 1 else 1
-                try:
-                    raw = evaluate_graph(
-                        graph=graph,
-                        graph_id=gid,
-                        graph_family=family,
-                        graph_seed=graph_seed,
-                        noise_condition="N0",
-                        run_seeds=[int(seed)],
-                        configs=[cfg],
-                        max_circuit_executions=80,
-                        master_seed=DEFAULT_MASTER_SEED,
-                        ledger=ledger,
-                        attempt_order=attempt_order,
-                    )
-                except Exception:
-                    raw = _failed_raw(gid, cfg, "N0", int(seed))
+                raw = evaluate_graph(
+                    graph=graph,
+                    graph_id=gid,
+                    graph_family=family,
+                    graph_seed=graph_seed,
+                    noise_condition="N0",
+                    run_seeds=[int(seed)],
+                    configs=[cfg],
+                    max_circuit_executions=80,
+                    master_seed=DEFAULT_MASTER_SEED,
+                    ledger=ledger,
+                    attempt_order=attempt_order,
+                )
                 if raw is None or raw.empty:
                     raw = _failed_raw(gid, cfg, "N0", int(seed))
                 attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
@@ -604,22 +601,19 @@ def run_prospective(
                 if _failed_count(cell) != 1:
                     continue
                 attempt_order = 2
-                try:
-                    raw = evaluate_graph(
-                        graph=graph,
-                        graph_id=gid,
-                        graph_family=family,
-                        graph_seed=graph_seed,
-                        noise_condition="N0",
-                        run_seeds=[int(seed)],
-                        configs=[cfg],
-                        max_circuit_executions=80,
-                        master_seed=DEFAULT_MASTER_SEED,
-                        ledger=ledger,
-                        attempt_order=attempt_order,
-                    )
-                except Exception:
-                    raw = _failed_raw(gid, cfg, "N0", int(seed))
+                raw = evaluate_graph(
+                    graph=graph,
+                    graph_id=gid,
+                    graph_family=family,
+                    graph_seed=graph_seed,
+                    noise_condition="N0",
+                    run_seeds=[int(seed)],
+                    configs=[cfg],
+                    max_circuit_executions=80,
+                    master_seed=DEFAULT_MASTER_SEED,
+                    ledger=ledger,
+                    attempt_order=attempt_order,
+                )
                 if raw is None or raw.empty:
                     raw = _failed_raw(gid, cfg, "N0", int(seed))
                 attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
@@ -654,24 +648,20 @@ def run_prospective(
                     continue
                 fc = _failed_count(cell)
                 attempt_order = 2 if fc == 1 else 1
-                try:
-                    raw = evaluate_noisy_graph(
-                        graph=graph,
-                        graph_id=gid,
-                        graph_family=family,
-                        graph_seed=graph_seed,
-                        noise_condition="N1",
-                        n0_results=n0_row,
-                        run_seeds=[int(seed)],
-                        allowed_seeds={int(seed)},
-                        max_circuit_executions=80,
-                        master_seed=DEFAULT_MASTER_SEED,
-                        ledger=ledger,
-                        parent_run_id=n0_rid,
-                        attempt_order=attempt_order,
-                    )
-                except Exception:
-                    raw = _failed_raw(gid, cfg, "N1", int(seed))
+                raw = evaluate_noisy_graph(
+                    graph=graph,
+                    graph_id=gid,
+                    graph_family=family,
+                    graph_seed=graph_seed,
+                    noise_condition="N1",
+                    n0_results=n0_row,
+                    run_seeds=[int(seed)],
+                    max_circuit_executions=80,
+                    master_seed=DEFAULT_MASTER_SEED,
+                    ledger=ledger,
+                    parent_run_id=n0_rid,
+                    attempt_order=attempt_order,
+                )
                 if raw is None or raw.empty:
                     raw = _failed_raw(gid, cfg, "N1", int(seed))
                 attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
@@ -697,24 +687,20 @@ def run_prospective(
                 if n0_row is None:
                     continue
                 attempt_order = 2
-                try:
-                    raw = evaluate_noisy_graph(
-                        graph=graph,
-                        graph_id=gid,
-                        graph_family=family,
-                        graph_seed=graph_seed,
-                        noise_condition="N1",
-                        n0_results=n0_row,
-                        run_seeds=[int(seed)],
-                        allowed_seeds={int(seed)},
-                        max_circuit_executions=80,
-                        master_seed=DEFAULT_MASTER_SEED,
-                        ledger=ledger,
-                        parent_run_id=n0_rid,
-                        attempt_order=attempt_order,
-                    )
-                except Exception:
-                    raw = _failed_raw(gid, cfg, "N1", int(seed))
+                raw = evaluate_noisy_graph(
+                    graph=graph,
+                    graph_id=gid,
+                    graph_family=family,
+                    graph_seed=graph_seed,
+                    noise_condition="N1",
+                    n0_results=n0_row,
+                    run_seeds=[int(seed)],
+                    max_circuit_executions=80,
+                    master_seed=DEFAULT_MASTER_SEED,
+                    ledger=ledger,
+                    parent_run_id=n0_rid,
+                    attempt_order=attempt_order,
+                )
                 if raw is None or raw.empty:
                     raw = _failed_raw(gid, cfg, "N1", int(seed))
                 attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
@@ -741,24 +727,20 @@ def run_prospective(
                     continue
                 fc = _failed_count(cell)
                 attempt_order = 2 if fc == 1 else 1
-                try:
-                    raw = evaluate_noisy_graph(
-                        graph=graph,
-                        graph_id=gid,
-                        graph_family=family,
-                        graph_seed=graph_seed,
-                        noise_condition="N2",
-                        n0_results=n0_row,
-                        run_seeds=[int(seed)],
-                        allowed_seeds={int(seed)},
-                        max_circuit_executions=80,
-                        master_seed=DEFAULT_MASTER_SEED,
-                        ledger=ledger,
-                        parent_run_id=n0_rid,
-                        attempt_order=attempt_order,
-                    )
-                except Exception:
-                    raw = _failed_raw(gid, cfg, "N2", int(seed))
+                raw = evaluate_noisy_graph(
+                    graph=graph,
+                    graph_id=gid,
+                    graph_family=family,
+                    graph_seed=graph_seed,
+                    noise_condition="N2",
+                    n0_results=n0_row,
+                    run_seeds=[int(seed)],
+                    max_circuit_executions=80,
+                    master_seed=DEFAULT_MASTER_SEED,
+                    ledger=ledger,
+                    parent_run_id=n0_rid,
+                    attempt_order=attempt_order,
+                )
                 if raw is None or raw.empty:
                     raw = _failed_raw(gid, cfg, "N2", int(seed))
                 attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)
@@ -784,24 +766,20 @@ def run_prospective(
                 if n0_row is None:
                     continue
                 attempt_order = 2
-                try:
-                    raw = evaluate_noisy_graph(
-                        graph=graph,
-                        graph_id=gid,
-                        graph_family=family,
-                        graph_seed=graph_seed,
-                        noise_condition="N2",
-                        n0_results=n0_row,
-                        run_seeds=[int(seed)],
-                        allowed_seeds={int(seed)},
-                        max_circuit_executions=80,
-                        master_seed=DEFAULT_MASTER_SEED,
-                        ledger=ledger,
-                        parent_run_id=n0_rid,
-                        attempt_order=attempt_order,
-                    )
-                except Exception:
-                    raw = _failed_raw(gid, cfg, "N2", int(seed))
+                raw = evaluate_noisy_graph(
+                    graph=graph,
+                    graph_id=gid,
+                    graph_family=family,
+                    graph_seed=graph_seed,
+                    noise_condition="N2",
+                    n0_results=n0_row,
+                    run_seeds=[int(seed)],
+                    max_circuit_executions=80,
+                    master_seed=DEFAULT_MASTER_SEED,
+                    ledger=ledger,
+                    parent_run_id=n0_rid,
+                    attempt_order=attempt_order,
+                )
                 if raw is None or raw.empty:
                     raw = _failed_raw(gid, cfg, "N2", int(seed))
                 attempts_new = raw_to_attempts(raw, graph_hash_map=graph_hash_map, attempt_order=attempt_order)

@@ -331,9 +331,9 @@ def evaluate_noisy_graph(
 
         replicate_index = replicate_map[run_seed]
 
-        if parent_run_id is None:
-            from src.prospective_writer import run_id_for
+        from src.prospective_writer import run_id_for
 
+        if parent_run_id is None:
             row_parent = run_id_for(
                 graph_id=graph_id,
                 config_id=config_id,
