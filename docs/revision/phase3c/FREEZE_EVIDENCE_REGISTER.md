@@ -1,16 +1,16 @@
 # 16-Item Freeze Evidence Register
 
 Date: 2026-12-14
-Branch: feature/phase3c7-correction
-Final commit: ff2cc30dab6546e121fb378e27da278c7bdffcbb
+Branch: feature/phase3c8-cell-specific-retry
+Final commit: 2cda5c05f148f5b7f278eeabda5c555a1386c346
 
 | # | Item | Path | Status | Approval |
 |---|---|---|---|---|
 | 1 | Graph manifest | docs/revision/phase3c/graphs/prospective_graph_manifest.csv | VERIFIED | PROPOSED |
 | 2 | Seed manifest | docs/revision/phase3c/seeds/seed_manifest.csv | VERIFIED | PROPOSED |
 | 3 | Feature schema | src/features.py, src/ml_selector.py | VERIFIED | PROPOSED |
-| 4 | Trained models | data/ml/freeze (not created) | NOT VERIFIED | PENDING |
-| 5 | Predictions | data/ml/freeze (not created) | NOT VERIFIED | PENDING |
+| 4 | Trained models | data/ml/freeze (15 artifacts) | VERIFIED | PROPOSED |
+| 5 | Predictions | data/ml/freeze (15 artifacts) | VERIFIED | PROPOSED |
 | 6 | Fixed baselines | ML_EVALUATION_PROTOCOL.md sec 2 | VERIFIED | PROPOSED |
 | 7 | Analysis code | scripts/analyze_phase3c.py | VERIFIED | PROPOSED |
 | 8 | Statistical config | ML_EVALUATION_PROTOCOL.md sec 6 | VERIFIED | PROPOSED |

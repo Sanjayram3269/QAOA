@@ -1,8 +1,8 @@
 # Execution Preparation Report (Phase 3C)
 
 Date: 2026-12-14
-Branch: feature/phase3c7-prospective-execution-writer
-HEAD: 62fbd4ce0b8ad8da1b7978283e0f766868b4b067
+Branch: feature/phase3c8-cell-specific-retry
+HEAD: 2cda5c05f148f5b7f278eeabda5c555a1386c346
 Mode: verification only. No experiments executed. No holdout accessed.
 
 ## Verification performed
@@ -24,13 +24,13 @@ Mode: verification only. No experiments executed. No holdout accessed.
 - git rev-parse baseline/nqcomp-2027-submitted ; git ls-files | grep case_decisions
 
 ## Test results
-- Full suite: 121 passed, 10 warnings, 0 failures (152.55s).
+- Full suite: 148 passed, 10 warnings, 0 failures (328.02s).
 - Integration: 9 passed.
 - Writer + pipeline regression: 41 passed.
 
 ## Commit and branch information
-- Branch: feature/phase3c7-prospective-execution-writer
-- HEAD: 62fbd4ce0b8ad8da1b7978283e0f766868b4b067
+- Branch: feature/phase3c8-cell-specific-retry
+- HEAD: 2cda5c05f148f5b7f278eeabda5c555a1386c346
 - Base (merge-base with revision/nqcomp-2027): 63875eb2b05603d90436011c4618f8e659486ba6
 - Working tree: no tracked-file changes (only untracked new docs/tests).
 - Baseline tag: baseline/nqcomp-2027-submitted -> 85dff43d4a5a093accbfae537d2cec4da1018c65 (unchanged).
@@ -81,7 +81,7 @@ no scientific or governance approval is claimed.
 
 ## Phase 3C Final Technical Closure (2026-12-14)
 
-- Base commit: 62fbd4ce0b8ad8da1b7978283e0f766868b4b067
-- Final commit: ff2cc30dab6546e121fb378e27da278c7bdffcbb
-- Branch: feature/phase3c7-correction
+- Base commit: 2200fe2cb970ad2a1e5a3fb1c085a2490d9c9739
+- Final commit: 2cda5c05f148f5b7f278eeabda5c555a1386c346
+- Branch: feature/phase3c8-cell-specific-retry
 - Four blockers resolved in code and tests.

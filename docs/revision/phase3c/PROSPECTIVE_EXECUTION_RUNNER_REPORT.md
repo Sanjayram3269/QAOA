@@ -1,8 +1,8 @@
 # Prospective Execution Runner Report
 
 Date: 2026-12-14
-Branch: feature/phase3c7-prospective-execution-writer
-HEAD: 62fbd4ce0b8ad8da1b7978283e0f766868b4b067
+Branch: feature/phase3c8-cell-specific-retry
+HEAD: 2cda5c05f148f5b7f278eeabda5c555a1386c346
 
 ## Architecture and data flow
 - Runner module: src/prospective_runner.py
@@ -63,9 +63,9 @@ No experiments executed. No holdout accessed. No code changed to methodology.
 
 ## Phase 3C Final Technical Closure (2026-12-14)
 
-- Base commit: 62fbd4ce0b8ad8da1b7978283e0f766868b4b067
-- Final commit: ff2cc30dab6546e121fb378e27da278c7bdffcbb
-- Branch: feature/phase3c7-correction
+- Base commit: 2cda5c05f148f5b7f278eeabda5c555a1386c346
+- Final commit: 2cda5c05f148f5b7f278eeabda5c555a1386c346
+- Branch: feature/phase3c8-cell-specific-retry
 - D31 retry semantics implemented: at most one retry on technical failure, first
   successful attempt by attempt_order, distinct run IDs, resume after failed
   first attempt, missing-cell handling.
