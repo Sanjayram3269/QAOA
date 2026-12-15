@@ -2,7 +2,7 @@
 
 Date: 2026-12-14
 Branch: feature/phase3c8-cell-specific-retry
-HEAD: 2cda5c05f148f5b7f278eeabda5c555a1386c346
+HEAD: a349f15b5af3a8b8d61763624be6e1d6618a7ef7
 Mode: verification only. No experiments executed. No holdout accessed.
 
 ## Verification performed
@@ -30,7 +30,7 @@ Mode: verification only. No experiments executed. No holdout accessed.
 
 ## Commit and branch information
 - Branch: feature/phase3c8-cell-specific-retry
-- HEAD: 2cda5c05f148f5b7f278eeabda5c555a1386c346
+- HEAD: a349f15b5af3a8b8d61763624be6e1d6618a7ef7
 - Base (merge-base with revision/nqcomp-2027): 63875eb2b05603d90436011c4618f8e659486ba6
 - Working tree: no tracked-file changes (only untracked new docs/tests).
 - Baseline tag: baseline/nqcomp-2027-submitted -> 85dff43d4a5a093accbfae537d2cec4da1018c65 (unchanged).
@@ -82,6 +82,39 @@ no scientific or governance approval is claimed.
 ## Phase 3C Final Technical Closure (2026-12-14)
 
 - Base commit: 2200fe2cb970ad2a1e5a3fb1c085a2490d9c9739
-- Final commit: 2cda5c05f148f5b7f278eeabda5c555a1386c346
+- Final commit: a349f15b5af3a8b8d61763624be6e1d6618a7ef7
 - Branch: feature/phase3c8-cell-specific-retry
 - Four blockers resolved in code and tests.
+
+## Incident Closure v2 correction record (2026-12-15)
+
+This section corrects stale transcript and report references without erasing
+the old values (IC2-16, IC2-17).
+
+Old values preserved:
+- Repository `docs/revision/phase3c/FULL_PYTEST_TRANSCRIPT.txt` reports
+  `121 passed, 10 warnings in 152.55s`. Raw SHA-256:
+  `dcba5bfacb3ca4266c3c3a86cb521750ba6fcacae3424e01d58d68cd53ee0523`.
+  The file is preserved unchanged.
+- The earlier report text said `148 passed, 10 warnings, 0 failures (328.02s)`.
+  The actual 148-pass transcript for historical final HEAD `a349f15` reports
+  `148 passed, 10 warnings in 283.81s` (0:04:43). Raw SHA-256:
+  `1775501cdddae398d48420f15f68a27b7e789252e150447b762883811ec721a7`.
+  It is now stored in the repository as
+  `docs/revision/phase3c/transcripts/HISTORICAL_FINAL_HEAD_a349f15_FULL_PYTEST_TRANSCRIPT.txt`.
+  The 328.02s value is not supported by the available transcript.
+- The committed tree at `a349f15` contains report references to `2cda5c0`;
+  the working-tree updates reference `a349f15`. The forensic audit records this
+  discrepancy. Both values are kept in history.
+
+Closure v2 result:
+- New full-suite transcript for the corrected test tree:
+  `docs/revision/phase3c/transcripts/INCIDENT_CLOSURE_V2_FULL_PYTEST_TRANSCRIPT.txt`.
+- Result: `154 passed, 10 warnings in 148.43s`.
+- Raw SHA-256: `dfb7c0a49da66836eeb1e4c13b6ed2a3905df3b971d2740b46da04f1e7d89a72`.
+- The full suite ran with a fresh explicit pytest base temp directory so the
+  existing incident pytest temporary directories were not touched.
+- Final v2 commit hash is recorded in the external release metadata file
+  generated after the commit.
+- No QAOA execution, holdout access, retraining, tuning, historical result
+  change, or PR #10 change occurred. Status remains NO-GO.

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nqcomp2027/schemas/phase3c/graph_manifest_v2.schema.json",
+  "title": "NQComp 2027 Phase 3C incident-closure v2 prospective graph manifest",
+  "description": "One row per v2 prospective MaxCut graph. G0101 is excluded. G0131 replaces G0101. The edge list is authoritative; the seed is provenance.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "graph_id",
+      "split",
+      "family",
+      "num_nodes",
+      "num_edges",
+      "probability",
+      "degree",
+      "graph_seed",
+      "generator",
+      "generator_version",
+      "hash_scheme",
+      "graph_hash",
+      "edge_list",
+      "is_connected",
+      "duplicate_edges",
+      "degree_min",
+      "degree_max",
+      "degree_mean",
+      "density",
+      "population_version",
+      "manifest_status"
+    ],
+    "properties": {
+      "graph_id": {
+        "type": "string",
+        "pattern": "^G0(10[2-9]|11[0-9]|12[0-9]|13[01])$",
+        "description": "G0102 through G0131, unique. G0101 is not allowed."
+      },
+      "split": {
+        "type": "string",
+        "enum": [
+          "familiar",
+          "shifted"
+        ]
+      },
+      "family": {
+        "type": "string",
+        "enum": [
+          "erdos_renyi",
+          "random_regular"
+        ]
+      },
+      "num_nodes": {
+        "type": "integer",
+        "enum": [
+          10,
+          12,
+          15,
+          18,
+          20
+        ]
+      },
+      "num_edges": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "probability": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "ER edge probability; null for random_regular."
+      },
+      "degree": {
+        "type": [
+          "integer",
+          "number",
+          "null"
+        ],
+        "description": "Random-regular degree; null for erdos_renyi."
+      },
+      "graph_seed": {
+        "type": "integer",
+        "minimum": 31000,
+        "maximum": 39999
+      },
+      "generator": {
+        "type": "string",
+        "const": "nqcomp2027.generate_graph"
+      },
+      "generator_version": {
+        "type": "string",
+        "pattern": "^networkx-[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+      },
+      "hash_scheme": {
+        "type": "string",
+        "const": "nqcomp2027-maxcut-graph-v1"
+      },
+      "graph_hash": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "edge_list": {
+        "type": "string",
+        "pattern": "^[0-9]+-[0-9]+(;[0-9]+-[0-9]+)*$"
+      },
+      "is_connected": {
+        "type": "boolean",
+        "const": true
+      },
+      "duplicate_edges": {
+        "type": "integer",
+        "const": 0
+      },
+      "degree_min": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "degree_max": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "degree_mean": {
+        "type": "number",
+        "minimum": 0
+      },
+      "density": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "population_version": {
+        "type": "string",
+        "const": "phase3c-prospective-30-v2"
+      },
+      "manifest_status": {
+        "type": "string",
+        "enum": [
+          "PROPOSED",
+          "APPROVED"
+        ]
+      }
+    }
+  },
+  "minItems": 30,
+  "maxItems": 30
+}

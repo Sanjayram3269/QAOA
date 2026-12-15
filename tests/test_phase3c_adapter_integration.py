@@ -29,8 +29,8 @@ from src.prospective_writer import (
     run_id_for,
 )
 
-MANIFEST = ROOT / "docs" / "revision" / "phase3c" / "graphs" / "prospective_graph_manifest.csv"
-SEED_MANIFEST = ROOT / "docs" / "revision" / "phase3c" / "seeds" / "seed_manifest.csv"
+MANIFEST = ROOT / "docs" / "revision" / "phase3c" / "graphs" / "prospective_graph_manifest_v2.csv"
+SEED_MANIFEST = ROOT / "docs" / "revision" / "phase3c" / "seeds" / "seed_manifest_v2.csv"
 
 N_GRAPHS = 2
 

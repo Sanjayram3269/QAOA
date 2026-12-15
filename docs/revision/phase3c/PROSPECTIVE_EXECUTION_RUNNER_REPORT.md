@@ -2,7 +2,7 @@
 
 Date: 2026-12-14
 Branch: feature/phase3c8-cell-specific-retry
-HEAD: 2cda5c05f148f5b7f278eeabda5c555a1386c346
+HEAD: a349f15b5af3a8b8d61763624be6e1d6618a7ef7
 
 ## Architecture and data flow
 - Runner module: src/prospective_runner.py
@@ -63,8 +63,8 @@ No experiments executed. No holdout accessed. No code changed to methodology.
 
 ## Phase 3C Final Technical Closure (2026-12-14)
 
-- Base commit: 2cda5c05f148f5b7f278eeabda5c555a1386c346
-- Final commit: 2cda5c05f148f5b7f278eeabda5c555a1386c346
+- Base commit: a349f15b5af3a8b8d61763624be6e1d6618a7ef7
+- Final commit: a349f15b5af3a8b8d61763624be6e1d6618a7ef7
 - Branch: feature/phase3c8-cell-specific-retry
 - D31 retry semantics implemented: at most one retry on technical failure, first
   successful attempt by attempt_order, distinct run IDs, resume after failed
@@ -72,3 +72,22 @@ No experiments executed. No holdout accessed. No code changed to methodology.
 - Execution ledger persisted to execution_ledger.csv with measured counts.
 - Graph integrity verification before every engine invocation.
 - Persistence failures now raise explicit errors.
+
+## Incident Closure v2 test correction (2026-12-15)
+
+- Branch: `feature/phase3c9-incident-closure-v2`
+- Base commit: `a349f15b5af3a8b8d61763624be6e1d6618a7ef7`
+- Final v2 commit hash: recorded in the external release metadata file after commit.
+- `tests/test_real_evaluation_interface.py` was replaced with a synthetic
+  non-prospective fixture (`SYN0001` in `tmp_path`) and a deterministic fake
+  simulator at `src.qaoa._make_simulator`.
+- The three tests still exercise the real `evaluate_graph`,
+  `evaluate_noisy_graph`, circuit, ledger and runner interfaces.
+- The test file no longer reads the real prospective graph or seed manifest.
+- Manifest-dependent tests were migrated to synthetic fixtures or to the
+  approved v2 manifests where a fixture is needed for verification.
+- No QAOA execution occurred on G0131 or any prospective graph. The simulator
+  double only received the synthetic `SYN0001` graph in tests.
+- The old committed version of the unsafe test remains recoverable at
+  `a349f15` in Git history and in the forensic audit.
+- Status remains NO-GO. No prospective outcome exists.

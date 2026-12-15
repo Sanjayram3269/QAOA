@@ -1,0 +1,63 @@
+{
+  "all_checks_passed": true,
+  "base_commit": "a349f15b5af3a8b8d61763624be6e1d6618a7ef7",
+  "branch": "feature/phase3c9-incident-closure-v2",
+  "date": "2026-12-15",
+  "evidence_preservation_checks": {
+    "evidence_files_checked": 66,
+    "failures": [],
+    "note": "tests/test_real_evaluation_interface.py changed as approved. Its original hash is preserved in evidence_preservation_record.json; the old version remains in Git history at a349f15.",
+    "passed": true
+  },
+  "generated_utc": "2026-12-15T06:03:55.793223+00:00",
+  "manifest_verifier": {
+    "command": "C:\\Users\\SANJAYRAM\\AppData\\Local\\Programs\\Python\\Python312\\python.exe docs/revision/phase3c/tools/verify_manifest_v2.py",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "manifest v2 verification: 0 failure(s); G0131 seed=31000; hash=3522cce60b6818dd905a9d4e892dcf681c51961ae7c6fd7d1896cf4994af90aa\n"
+  },
+  "prediction_verifier": {
+    "command": "C:\\Users\\SANJAYRAM\\AppData\\Local\\Programs\\Python\\Python312\\python.exe scripts/verify_manifest_v2_predictions.py",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "v2 prediction verification: 106/106 checks passed; 0 failure(s)\nreport sha256: ef2e0e6cc92dd7ca9514ed86a6ca4269bec9e011a2b8cbcb9c6d62342b0a9d62\n"
+  },
+  "record_type": "phase3c_incident_closure_v2_verification_results",
+  "status": "NO_GO_HOLDOUT_CLOSED",
+  "v1_preservation_checks": {
+    "closure_transcript_sha256": "dfb7c0a49da66836eeb1e4c13b6ed2a3905df3b971d2740b46da04f1e7d89a72",
+    "failures": [],
+    "historical_final_head_transcript_sha256": "1775501cdddae398d48420f15f68a27b7e789252e150447b762883811ec721a7",
+    "old_transcript_sha256": "dcba5bfacb3ca4266c3c3a86cb521750ba6fcacae3424e01d58d68cd53ee0523",
+    "passed": true,
+    "pre_existing_source_manifest_discrepancies": [
+      {
+        "base_commit_a349f15_canonical_sha256": "fcfa139fabde0ff23aa9ab1a48f5cbc68cf1974a19d6b93828bdf28d1ffbbd10",
+        "current_canonical_sha256": "fcfa139fabde0ff23aa9ab1a48f5cbc68cf1974a19d6b93828bdf28d1ffbbd10",
+        "manifest_group": "analysis_scripts",
+        "manifest_recorded_sha256": "54d8a027df920bccecb8482a491f00848bb51c97216bc562b42d107768dde106",
+        "path": "src/prospective.py",
+        "unchanged_from_base_commit": true
+      },
+      {
+        "base_commit_a349f15_canonical_sha256": "5dfa568ea871c8056a7eca8f973424e562be0d2ee6c41dec356239b678fbcefc",
+        "current_canonical_sha256": "5dfa568ea871c8056a7eca8f973424e562be0d2ee6c41dec356239b678fbcefc",
+        "manifest_group": "source_files",
+        "manifest_recorded_sha256": "df803bc09f2eca68ad285ff582bbfea4618ff09f0e69a27f996a16a5f839ccf5",
+        "path": "src/evaluation.py",
+        "unchanged_from_base_commit": true
+      },
+      {
+        "base_commit_a349f15_canonical_sha256": "a9a1be095c468385b0c9767a9108a127e65a0ed131be89c1be7ae14c39bb415c",
+        "current_canonical_sha256": "a9a1be095c468385b0c9767a9108a127e65a0ed131be89c1be7ae14c39bb415c",
+        "manifest_group": "source_files",
+        "manifest_recorded_sha256": "afd5318da6ec71cfe026429f1a22665b80923cf453baf2a2b2b5401e86b5cc5f",
+        "path": "src/qaoa.py",
+        "unchanged_from_base_commit": true
+      }
+    ],
+    "v1_artifact_entries_checked": 42,
+    "v1_manifest_sha256": "95e29cddaff28f52b509f869244190aff300015609843851fa0625a3028aac79",
+    "v1_seed_manifest_sha256": "18117171a3e74f31a3a319010bcfea894b3a2ee42e8e28daa4d4999c4f93c68b"
+  }
+}

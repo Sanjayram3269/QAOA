@@ -1,0 +1,681 @@
+{
+  "date": "2026-12-15",
+  "evidence_mutated": false,
+  "excluded_graph_id": "G0101",
+  "file_count": 66,
+  "generated_utc": "2026-12-15T05:43:08.388253+00:00",
+  "note": "Metadata and raw-byte SHA-256 hashes only. No CSV content was parsed, summarised, or displayed. No quality values are recorded.",
+  "protocol_version": "phase3c-incident-closure-v2",
+  "quality_values_recorded": false,
+  "record_type": "phase3c_incident_closure_v2_evidence_preservation",
+  "records": [
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "auth.txt",
+      "mtime_ns": 1797304817662654300,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\auth.txt",
+      "preserved": true,
+      "sha256_raw_bytes": "a0f949497a74dde0c63a35cd9ab147012ffa007b019557ea5cecb9a243d0c5de",
+      "size_bytes": 2
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "gm.csv",
+      "mtime_ns": 1797304817662654300,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\gm.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "b7338db3cf5239feb50d139a2c7230941fe86536ba911ee1a4cbaeddc44a22d5",
+      "size_bytes": 554
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/attempts.csv",
+      "mtime_ns": 1797304820411065400,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\out\\attempts.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "e997a8c89ad688a56346f7e92d7e71e38c8dc25ffdbaeda7af036734d2276c1a",
+      "size_bytes": 628
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/cost_ledger_skeleton.csv",
+      "mtime_ns": 1797304820974342200,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\out\\cost_ledger_skeleton.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "30a392282603150c43c2ff1a8e886847dd4d54867fa26e114608aeadf94672e1",
+      "size_bytes": 10229
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/execution_ledger.csv",
+      "mtime_ns": 1797304821044231700,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\out\\execution_ledger.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "fa581e0948c2cd09d4def4cb3d0795d8d84eaaea7dcba429eb3312ac490e22aa",
+      "size_bytes": 26116
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/execution_manifest.json",
+      "mtime_ns": 1797304821468979800,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\out\\execution_manifest.json",
+      "preserved": true,
+      "sha256_raw_bytes": "95107692950dce7a1983f73c37da9cd2ba97204281d560cec54dae9dc5f53e9e",
+      "size_bytes": 3736
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/execution_records.csv",
+      "mtime_ns": 1797304820970302500,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\out\\execution_records.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "70e4e491a5e90da2829d9f8a4db6fd21f4ac306d339215c157ed557d7b53b6ef",
+      "size_bytes": 36362
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/graph_verification.json",
+      "mtime_ns": 1797304821046265200,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\out\\graph_verification.json",
+      "preserved": true,
+      "sha256_raw_bytes": "a07d340928438a9a0637afe6612b06577f0ff2cfc272ffaad908c006464dad39",
+      "size_bytes": 197
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/n0_raw_results.csv",
+      "mtime_ns": 1797304820426871000,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\out\\n0_raw_results.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "77871a9277d6603f9cb1d6295691831c889d474ac4001840f43dbd4ae09f87d6",
+      "size_bytes": 709
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/provenance_report.json",
+      "mtime_ns": 1797304820974342200,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0\\out\\provenance_report.json",
+      "preserved": true,
+      "sha256_raw_bytes": "926adcc42cadcf16b1bfd1f2cff2adb0aab4d06be6a4478f5bfd8719ea8eadf6",
+      "size_bytes": 1012
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "auth.txt",
+      "mtime_ns": 1797305250298174800,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\auth.txt",
+      "preserved": true,
+      "sha256_raw_bytes": "a0f949497a74dde0c63a35cd9ab147012ffa007b019557ea5cecb9a243d0c5de",
+      "size_bytes": 2
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "gm.csv",
+      "mtime_ns": 1797305250298174800,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\gm.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "b7338db3cf5239feb50d139a2c7230941fe86536ba911ee1a4cbaeddc44a22d5",
+      "size_bytes": 554
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/attempts.csv",
+      "mtime_ns": 1797305251552543200,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\out\\attempts.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "e997a8c89ad688a56346f7e92d7e71e38c8dc25ffdbaeda7af036734d2276c1a",
+      "size_bytes": 628
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/cost_ledger_skeleton.csv",
+      "mtime_ns": 1797305251931281000,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\out\\cost_ledger_skeleton.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "30a392282603150c43c2ff1a8e886847dd4d54867fa26e114608aeadf94672e1",
+      "size_bytes": 10229
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/execution_ledger.csv",
+      "mtime_ns": 1797305251975128700,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\out\\execution_ledger.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "0fb6c4367706e18712c99032cbe83c25cb5a491eeb3aec6f23171122dd028e95",
+      "size_bytes": 26123
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/execution_manifest.json",
+      "mtime_ns": 1797305252267023300,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\out\\execution_manifest.json",
+      "preserved": true,
+      "sha256_raw_bytes": "8535a1687d2bb8bdf5193583d5f1dc739cf81c6b194cc094c8f629c242e668be",
+      "size_bytes": 3736
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/execution_records.csv",
+      "mtime_ns": 1797305251927534000,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\out\\execution_records.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "2d79630347eb33cf332bd0fd859fa06fd30637a5e55703744a2c8d0852d108f6",
+      "size_bytes": 36362
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/graph_verification.json",
+      "mtime_ns": 1797305251975128700,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\out\\graph_verification.json",
+      "preserved": true,
+      "sha256_raw_bytes": "a07d340928438a9a0637afe6612b06577f0ff2cfc272ffaad908c006464dad39",
+      "size_bytes": 197
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/n0_raw_results.csv",
+      "mtime_ns": 1797305251553657300,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\out\\n0_raw_results.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "fdad3e06dfd4b1c1655875e74f3e78ba3a4bf33d80a1ebeb88627f259ea0d150",
+      "size_bytes": 709
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/provenance_report.json",
+      "mtime_ns": 1797305251933113500,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0\\out\\provenance_report.json",
+      "preserved": true,
+      "sha256_raw_bytes": "926adcc42cadcf16b1bfd1f2cff2adb0aab4d06be6a4478f5bfd8719ea8eadf6",
+      "size_bytes": 1012
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "auth.txt",
+      "mtime_ns": 1797279442144263800,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\auth.txt",
+      "preserved": true,
+      "sha256_raw_bytes": "a0f949497a74dde0c63a35cd9ab147012ffa007b019557ea5cecb9a243d0c5de",
+      "size_bytes": 2
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "gm.csv",
+      "mtime_ns": 1797279442144263800,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\gm.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "b7338db3cf5239feb50d139a2c7230941fe86536ba911ee1a4cbaeddc44a22d5",
+      "size_bytes": 554
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/attempts.csv",
+      "mtime_ns": 1797279451716421200,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\out\\attempts.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "e5f50ba7e1cce8ab20745504f1f0224a94954fb0907fc6ff1e21e0086e6ad5ef",
+      "size_bytes": 15889
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/cost_ledger_skeleton.csv",
+      "mtime_ns": 1797279452123121100,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\out\\cost_ledger_skeleton.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "30a392282603150c43c2ff1a8e886847dd4d54867fa26e114608aeadf94672e1",
+      "size_bytes": 10229
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/execution_ledger.csv",
+      "mtime_ns": 1797279452170776800,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\out\\execution_ledger.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "c7d4df11779e2222214b5e8a803098c7c021d50b2491bb620d83dcb374211864",
+      "size_bytes": 543
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/execution_manifest.json",
+      "mtime_ns": 1797279452413808000,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\out\\execution_manifest.json",
+      "preserved": true,
+      "sha256_raw_bytes": "c5fcabf75665c2aa21169d29f97e048efe3b9b1ee5b44540040402ebca7ee833",
+      "size_bytes": 3596
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/execution_records.csv",
+      "mtime_ns": 1797279452123121100,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\out\\execution_records.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "87c09d94b2bcb376879dbd9d1873dc01a4315ff6b3db13fb93d3b0524e3fa943",
+      "size_bytes": 36362
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/graph_verification.json",
+      "mtime_ns": 1797279452170776800,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\out\\graph_verification.json",
+      "preserved": true,
+      "sha256_raw_bytes": "a07d340928438a9a0637afe6612b06577f0ff2cfc272ffaad908c006464dad39",
+      "size_bytes": 197
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/n0_raw_results.csv",
+      "mtime_ns": 1797279451716421200,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\out\\n0_raw_results.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "95d251bf5512dd403088dd6e77a59faa955d8251f1fc019bcb5e291183426bbb",
+      "size_bytes": 3308
+    },
+    {
+      "exists": true,
+      "kind": "incident_temp_file",
+      "label": "out/provenance_report.json",
+      "mtime_ns": 1797279452123121100,
+      "path": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o\\out\\provenance_report.json",
+      "preserved": true,
+      "sha256_raw_bytes": "24f62378b00171a7a69bc54275c491ebdc14c4259fb94016999602bfc9662e1d",
+      "size_bytes": 1032
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/HOLDOUT_INCIDENT_FORENSIC_AUDIT.md",
+      "mtime_ns": 1797309231482233300,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\HOLDOUT_INCIDENT_FORENSIC_AUDIT.md",
+      "preserved": true,
+      "sha256_raw_bytes": "4fc31ba10d2b70828aca160b771fb1cfe91352181819c1a80642ae3dc7b38fe7",
+      "size_bytes": 24530
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/INCIDENT_CLOSURE_V2_IMPLEMENTATION_PLAN.md",
+      "mtime_ns": 1797311807964767400,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\INCIDENT_CLOSURE_V2_IMPLEMENTATION_PLAN.md",
+      "preserved": true,
+      "sha256_raw_bytes": "076035f2ce54cd60ca36cdfb1552b23026c635a8175523ecf14fcea4eb07bb94",
+      "size_bytes": 34735
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/FULL_PYTEST_TRANSCRIPT.txt",
+      "mtime_ns": 1797273005059223200,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\FULL_PYTEST_TRANSCRIPT.txt",
+      "preserved": true,
+      "sha256_raw_bytes": "dcba5bfacb3ca4266c3c3a86cb521750ba6fcacae3424e01d58d68cd53ee0523",
+      "size_bytes": 2001
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/graphs/prospective_graph_manifest.csv",
+      "mtime_ns": 1797179154938215700,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\graphs\\prospective_graph_manifest.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "95e29cddaff28f52b509f869244190aff300015609843851fa0625a3028aac79",
+      "size_bytes": 13314
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/graphs/prospective_graph_manifest.sha256",
+      "mtime_ns": 1797179154953407300,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\graphs\\prospective_graph_manifest.sha256",
+      "preserved": true,
+      "sha256_raw_bytes": "fa6304d7249be212baf9bcb8ffeda42b553063d06e39ca5c8cf5fd2bd503e8db",
+      "size_bytes": 97
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/seeds/seed_manifest.csv",
+      "mtime_ns": 1797185784629131000,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\seeds\\seed_manifest.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "18117171a3e74f31a3a319010bcfea894b3a2ee42e8e28daa4d4999c4f93c68b",
+      "size_bytes": 29589
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/schemas/graph_manifest.schema.json",
+      "mtime_ns": 1797179181880272500,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\schemas\\graph_manifest.schema.json",
+      "preserved": true,
+      "sha256_raw_bytes": "478d7c76c56f30c3ad3dcd153628424fcbe42f4d9088844f77b58719d40dd521",
+      "size_bytes": 3392
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/schemas/seed_manifest.schema.json",
+      "mtime_ns": 1797185794835664100,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\schemas\\seed_manifest.schema.json",
+      "preserved": true,
+      "sha256_raw_bytes": "0abbd3a1109842b2cc89b91c793978bd862fa272e59bf436350a9e33a7caf5de",
+      "size_bytes": 2244
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/schemas/execution_record.schema.json",
+      "mtime_ns": 1797270227240423800,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\schemas\\execution_record.schema.json",
+      "preserved": true,
+      "sha256_raw_bytes": "9fee29b730eb652d77fb135414ebb23d3f61ac3fbc89d75bb0c4e41218ce5cbf",
+      "size_bytes": 1799
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/ARTIFACT_MANIFEST.json",
+      "mtime_ns": 1797263945545922700,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\ARTIFACT_MANIFEST.json",
+      "preserved": true,
+      "sha256_raw_bytes": "253e554663318cef4a7203ecc471373216d7c04978eec2aa51965e28453c4aed",
+      "size_bytes": 11741
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/CHECKSUMS.sha256",
+      "mtime_ns": 1797263957573641500,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\CHECKSUMS.sha256",
+      "preserved": true,
+      "sha256_raw_bytes": "00f25891c0ab0098702f0ccad47d9f3882c7a054d951a5349fc7f7393451979e",
+      "size_bytes": 2878
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/holdout_record/FREEZE_MANIFEST.md",
+      "mtime_ns": 1797263939872682400,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\holdout_record\\FREEZE_MANIFEST.md",
+      "preserved": true,
+      "sha256_raw_bytes": "37ef1ff75a59ab872add94005e88e450c72b9635905e2a1a73836b91bc316c6c",
+      "size_bytes": 7461
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "docs/revision/phase3c/verification/verification_results.json",
+      "mtime_ns": 1797263961199410800,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\docs\\revision\\phase3c\\verification\\verification_results.json",
+      "preserved": true,
+      "sha256_raw_bytes": "09fe21b394770880ccaaf389ee678b8e02e70a07699e1c973b6b595e791b152b",
+      "size_bytes": 11445
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/freeze_metadata.json",
+      "mtime_ns": 1797253003484235800,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\freeze_metadata.json",
+      "preserved": true,
+      "sha256_raw_bytes": "ca416833f7549f82572852f46c03b41ea6b355edca422498e6dc6efd39a3991b",
+      "size_bytes": 1008
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/prospective_enhanced_features.csv",
+      "mtime_ns": 1797243044434937200,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\prospective_enhanced_features.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "8d718c2b19951cecd088fa7fdbe161b418610521795c6ddda365c5d6aff50229",
+      "size_bytes": 6128
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/historical_enhanced_features.csv",
+      "mtime_ns": 1797243023441692400,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\historical_enhanced_features.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "b53c26cbda2de750e04186c1c462e80b6a0ff8bf044378a8e9be1890a3029ead",
+      "size_bytes": 19631
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/models/M1_fixed.pkl",
+      "mtime_ns": 1797243023505069600,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\models\\M1_fixed.pkl",
+      "preserved": true,
+      "sha256_raw_bytes": "b0f32c74a89c8c96a80575ee6e78fd0a2d5ecda036c798a4449f25de39dd71fc",
+      "size_bytes": 6574
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/models/M1_fixed_choices.csv",
+      "mtime_ns": 1797243023505069600,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\models\\M1_fixed_choices.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "e1e8007ce158f25fee5cef342aadbce396c7f21ee49db5aca0a4cedaf8de4563",
+      "size_bytes": 11452
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/models/M2_rule.pkl",
+      "mtime_ns": 1797243023579080700,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\models\\M2_rule.pkl",
+      "preserved": true,
+      "sha256_raw_bytes": "258d71c433a9f7e89a6d200e8fc956301e09bb867e967161343ad1417044ad07",
+      "size_bytes": 6731
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/models/M2_rule_choices.csv",
+      "mtime_ns": 1797243023579080700,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\models\\M2_rule_choices.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "96fa363788792a5f5ba6e894d5cb70f063a9a891a54f79f45c0c888547eeb57f",
+      "size_bytes": 11452
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/models/M3_nearest_neighbor.pkl",
+      "mtime_ns": 1797243023651015200,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\models\\M3_nearest_neighbor.pkl",
+      "preserved": true,
+      "sha256_raw_bytes": "54d5e69a10d20ade307a063ddeafcea896721721d628092039259610ff7ed553",
+      "size_bytes": 19390
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/models/M4_extra_trees.pkl",
+      "mtime_ns": 1797243041969621000,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\models\\M4_extra_trees.pkl",
+      "preserved": true,
+      "sha256_raw_bytes": "46c6bef3c1a564dd5228b92fd9e564d610269476ec668c6c4a9e38e7c8eb3a80",
+      "size_bytes": 115003733
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/models/M5_pairwise_logistic.pkl",
+      "mtime_ns": 1797243044270594900,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\models\\M5_pairwise_logistic.pkl",
+      "preserved": true,
+      "sha256_raw_bytes": "fcf37d62f751d44cf0395b2afcc81e376bab165a60537aeaee4f794d4c7db433",
+      "size_bytes": 4883
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/predictions/M1_selections.csv",
+      "mtime_ns": 1797243045641002900,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\predictions\\M1_selections.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "0559f8859a63adf2fb77a96d1bbfad3d57b99bf08a5f976483e4bc279e497f57",
+      "size_bytes": 5837
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/predictions/M2_selections.csv",
+      "mtime_ns": 1797243045747020200,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\predictions\\M2_selections.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "ff998b88bc3b693575fb35f99e56577f7cf80a6b319c98e1c829563a35be3d52",
+      "size_bytes": 5657
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/predictions/M3_selections.csv",
+      "mtime_ns": 1797243045624831600,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\predictions\\M3_selections.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "401838d0a7038a72f7e881a9b9de931ac9b2746479fa16867fa1f714091188fa",
+      "size_bytes": 8862
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/predictions/M4_selections.csv",
+      "mtime_ns": 1797243044994290000,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\predictions\\M4_selections.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "4bcb7b7e670cdeb85d160900ac852c6bf486563b715edec69577c1612502a964",
+      "size_bytes": 9593
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/predictions/M5_selections.csv",
+      "mtime_ns": 1797243045131658900,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\predictions\\M5_selections.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "a1c49331eb6f244af3f7ffc76757281561d7ac02b356192b6fdd6b33816de061",
+      "size_bytes": 10642
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/predictions/M3_predictions.csv",
+      "mtime_ns": 1797243045560818800,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\predictions\\M3_predictions.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "5eddf6bad76e2b4c5a36d011e8f6a0b26c8dafc9092a1864c0dd6e9d04d16806",
+      "size_bytes": 51660
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/predictions/M4_predictions.csv",
+      "mtime_ns": 1797243044880725500,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\predictions\\M4_predictions.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "8410c661f11cc79996414647634f878b6a5a4055e0c0d18268571e3669993800",
+      "size_bytes": 56095
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/freeze/predictions/M5_predictions.csv",
+      "mtime_ns": 1797243045029760500,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\freeze\\predictions\\M5_predictions.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "560961bcf7bcf7f64683d213efbe0de00a9947c5834df0d0d71de29876afd622",
+      "size_bytes": 63291
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/results/n0_results.csv",
+      "mtime_ns": 1797151712524927600,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\results\\n0_results.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "6532366e093f740910132186d90d215659f2a48ad62fafab8e9f32fdb2c8c3af",
+      "size_bytes": 604240
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/results/noisy_results.csv",
+      "mtime_ns": 1797151712559338700,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\results\\noisy_results.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "38af7f1103d838e1ac9d9803182adf5c6d20b038011808e8c5bb787435c00442",
+      "size_bytes": 1192455
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/graphs/master_graph_manifest.csv",
+      "mtime_ns": 1797151710489356800,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\graphs\\master_graph_manifest.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "580d6cd24db4ba69f17c1bfc78d93addd2e20b63aeb97bd5df37d9bbb34abe5a",
+      "size_bytes": 8987
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "data/ml/splits/ml_performance_common.csv",
+      "mtime_ns": 1797151712282081200,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\data\\ml\\splits\\ml_performance_common.csv",
+      "preserved": true,
+      "sha256_raw_bytes": "d3ca3cceac8e30539e127039ce863aab90dc8cee46a667c3c66c50ca2341361b",
+      "size_bytes": 436054
+    },
+    {
+      "exists": true,
+      "kind": "repository_evidence_file",
+      "label": "tests/test_real_evaluation_interface.py",
+      "mtime_ns": 1797303873712116600,
+      "path": "C:\\Users\\SANJAYRAM\\QAOA-revision-2027\\tests\\test_real_evaluation_interface.py",
+      "preserved": true,
+      "sha256_raw_bytes": "f51a950cf331cc77ce7c0b9e7722e11e7df8ec7e8f648351f7eacbee80aeb939",
+      "size_bytes": 5463
+    }
+  ],
+  "replacement_graph_id": "G0131",
+  "separate_records": {
+    "earlier_separate_108_attempt_run": "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\tmp0x_shs1o",
+    "incident_test_runs": [
+      "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-105\\test_real_evaluation_interface0",
+      "C:\\Users\\SANJAY~1\\AppData\\Local\\Temp\\pytest-of-SANJAYRAM\\pytest-107\\test_real_evaluation_interface0"
+    ]
+  }
+}

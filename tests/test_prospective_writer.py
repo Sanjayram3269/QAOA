@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import atexit
 import json
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import pandas as pd
@@ -12,6 +15,25 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from tests.synthetic_helpers import write_synthetic_manifests
+
+_SYNTH_TMP = Path(tempfile.mkdtemp(prefix="nqcomp_test_writer_"))
+atexit.register(shutil.rmtree, _SYNTH_TMP, True)
+MANIFEST, SEED_MANIFEST, SYN_GM = write_synthetic_manifests(_SYNTH_TMP, count=2)
+
+
+@pytest.fixture(autouse=True)
+def _allow_synthetic_graph_ids(monkeypatch):
+    import src.prospective_writer as W
+
+    original = W.validate_graphs
+    allowed = list(SYN_GM["graph_id"].astype(str))
+
+    def _validate(frame, graph_ids=None):
+        return original(frame, graph_ids=allowed if graph_ids is None else graph_ids)
+
+    monkeypatch.setattr(W, "validate_graphs", _validate)
 
 from src.prospective_writer import (
     COST_SKELETON_COLUMNS,
@@ -33,9 +55,6 @@ from src.prospective_writer import (
     write_execution_records,
     write_prospective_execution,
 )
-
-MANIFEST = ROOT / "docs" / "revision" / "phase3c" / "graphs" / "prospective_graph_manifest.csv"
-SEED_MANIFEST = ROOT / "docs" / "revision" / "phase3c" / "seeds" / "seed_manifest.csv"
 
 
 @pytest.fixture
@@ -303,10 +322,13 @@ def test_parent_mismatch_rejected():
         validate_execution_records(bad)
 
 
-def test_graphs_supported_g0101_g0130():
+def test_graphs_supported_v2_population():
     import pandas as pd
-    m = pd.read_csv(MANIFEST)
+    m = pd.read_csv(
+        ROOT / "docs/revision/phase3c/graphs/prospective_graph_manifest_v2.csv"
+    )
     ids = list(m["graph_id"].astype(str))
-    assert ids[0] == "G0101"
+    assert ids[0] == "G0131"
     assert ids[-1] == "G0130"
     assert len(ids) == 30
+    assert "G0101" not in ids

@@ -23,7 +23,7 @@ from src.prospective import (  # noqa: E402
     run_pipeline,
 )
 
-MANIFEST = ROOT / "docs" / "revision" / "phase3c" / "graphs" / "prospective_graph_manifest.csv"
+MANIFEST = ROOT / "docs" / "revision" / "phase3c" / "graphs" / "prospective_graph_manifest_v2.csv"
 
 
 @pytest.fixture(scope="module")
@@ -83,7 +83,7 @@ def test_complete_synthetic_dataset_end_to_end(tmp_path, base_dataset):
 
     matrix = outputs["graph_level_matrix"]
     assert len(matrix) == 30
-    assert matrix.loc["G0101", "M1_fixed"] == pytest.approx(0.80)
+    assert matrix.loc["G0131", "M1_fixed"] == pytest.approx(0.80)
 
     primary = outputs["primary"].set_index("method")
     assert primary.loc["M2_rule", "mean_paired_difference"] == pytest.approx(0.02)
@@ -114,7 +114,7 @@ def test_missing_seed_cell_excludes_graph(tmp_path, base_dataset):
     data = copy_inputs(base_dataset, tmp_path)
     frame = read_attempts(data)
     mask = (
-        (frame["graph_id"] == "G0101")
+        (frame["graph_id"] == "G0131")
         & (frame["config_id"] == "C03")
         & (frame["noise_condition"] == "N1")
         & (frame["qaoa_seed"] == 1001)
@@ -123,9 +123,9 @@ def test_missing_seed_cell_excludes_graph(tmp_path, base_dataset):
 
     outputs = run(data)
     assert outputs["analysis_manifest"]["n_complete_graphs"] == 29
-    assert "G0101" not in outputs["complete_graphs"]
+    assert "G0131" not in outputs["complete_graphs"]
     exclusions = outputs["exclusions"]
-    assert set(exclusions.loc[exclusions["graph_id"] == "G0101", "stage"]) == {
+    assert set(exclusions.loc[exclusions["graph_id"] == "G0131", "stage"]) == {
         "seed_aggregation"
     }
     assert (outputs["primary"]["n_graphs"] == 29).all()
@@ -135,7 +135,7 @@ def test_retry_uses_first_success_not_best_quality(tmp_path, base_dataset):
     data = copy_inputs(base_dataset, tmp_path)
     frame = read_attempts(data)
     cell = (
-        (frame["graph_id"] == "G0101")
+        (frame["graph_id"] == "G0131")
         & (frame["config_id"] == "C05")
         & (frame["noise_condition"] == "N0")
         & (frame["qaoa_seed"] == 1000)
@@ -151,7 +151,7 @@ def test_retry_uses_first_success_not_best_quality(tmp_path, base_dataset):
     outputs = run(data)
     resolved = outputs["resolved_attempts"]
     row = resolved[
-        (resolved["graph_id"] == "G0101")
+        (resolved["graph_id"] == "G0131")
         & (resolved["config_id"] == "C05")
         & (resolved["noise_condition"] == "N0")
         & (resolved["qaoa_seed"] == 1000)
@@ -166,7 +166,7 @@ def test_failed_first_attempt_uses_retry(tmp_path, base_dataset):
     data = copy_inputs(base_dataset, tmp_path)
     frame = read_attempts(data)
     cell = (
-        (frame["graph_id"] == "G0101")
+        (frame["graph_id"] == "G0131")
         & (frame["config_id"] == "C05")
         & (frame["noise_condition"] == "N0")
         & (frame["qaoa_seed"] == 1000)
@@ -187,7 +187,7 @@ def test_failed_first_attempt_uses_retry(tmp_path, base_dataset):
     assert outputs["analysis_manifest"]["n_complete_graphs"] == 30
     resolved = outputs["resolved_attempts"]
     row = resolved[
-        (resolved["graph_id"] == "G0101")
+        (resolved["graph_id"] == "G0131")
         & (resolved["config_id"] == "C05")
         & (resolved["noise_condition"] == "N0")
         & (resolved["qaoa_seed"] == 1000)
@@ -200,7 +200,7 @@ def test_retry_exhaustion_marks_cell_missing(tmp_path, base_dataset):
     data = copy_inputs(base_dataset, tmp_path)
     frame = read_attempts(data)
     cell = (
-        (frame["graph_id"] == "G0101")
+        (frame["graph_id"] == "G0131")
         & (frame["config_id"] == "C05")
         & (frame["noise_condition"] == "N0")
         & (frame["qaoa_seed"] == 1000)
@@ -218,7 +218,7 @@ def test_retry_exhaustion_marks_cell_missing(tmp_path, base_dataset):
     assert outputs["analysis_manifest"]["n_complete_graphs"] == 29
     stages = set(
         outputs["exclusions"].loc[
-            outputs["exclusions"]["graph_id"] == "G0101", "stage"
+            outputs["exclusions"]["graph_id"] == "G0131", "stage"
         ]
     )
     assert "attempt_resolution" in stages
@@ -232,7 +232,7 @@ def test_missing_model_selection_excludes_graph(tmp_path, base_dataset):
         "M4_selections.csv",
         lambda frame: frame[
             ~(
-                (frame["graph_id"] == "G0101")
+                (frame["graph_id"] == "G0131")
                 & (frame["noise_condition"] == "N0")
                 & (frame["budget"] == "B256")
             )
@@ -242,10 +242,10 @@ def test_missing_model_selection_excludes_graph(tmp_path, base_dataset):
     assert outputs["analysis_manifest"]["n_complete_graphs"] == 29
     missing = outputs["exclusions"]
     rows = missing[
-        (missing["graph_id"] == "G0101") & (missing["stage"] == "decision_validation")
+        (missing["graph_id"] == "G0131") & (missing["stage"] == "decision_validation")
     ]
     assert len(rows) == 1
-    assert rows.iloc[0]["missing_key"] == "M4_extra_trees|G0101|N0|B256"
+    assert rows.iloc[0]["missing_key"] == "M4_extra_trees|G0131|N0|B256"
 
 
 def test_incomplete_graph_is_not_complete(tmp_path, base_dataset):
@@ -285,7 +285,7 @@ def test_wrong_dataset_version_is_rejected(tmp_path, base_dataset):
 def test_wrong_graph_hash_is_rejected(tmp_path, base_dataset):
     data = copy_inputs(base_dataset, tmp_path)
     frame = read_attempts(data)
-    frame.loc[frame["graph_id"] == "G0101", "graph_hash"] = "0" * 64
+    frame.loc[frame["graph_id"] == "G0131", "graph_hash"] = "0" * 64
     write_attempts(data, frame)
     with pytest.raises(ProspectiveValidationError, match="graph_hash"):
         run(data)
@@ -315,7 +315,7 @@ def test_duplicate_seed_cell_before_aggregation_is_rejected():
     frame = pd.DataFrame(
         [
             {
-                "graph_id": "G0101",
+                "graph_id": "G0131",
                 "config_id": "C01",
                 "noise_condition": "N0",
                 "qaoa_seed": 1000,
@@ -324,7 +324,7 @@ def test_duplicate_seed_cell_before_aggregation_is_rejected():
                 "retried": False,
             },
             {
-                "graph_id": "G0101",
+                "graph_id": "G0131",
                 "config_id": "C01",
                 "noise_condition": "N0",
                 "qaoa_seed": 1000,
@@ -335,20 +335,20 @@ def test_duplicate_seed_cell_before_aggregation_is_rejected():
         ]
     )
     with pytest.raises(ProspectiveValidationError, match="Duplicate seed-level"):
-        aggregate_quality(frame, graph_ids=["G0101"])
+        aggregate_quality(frame, graph_ids=["G0131"])
 
 
 def test_cost_ledger_parent_mismatch_is_rejected(tmp_path, base_dataset):
     data = copy_inputs(base_dataset, tmp_path)
     ledger = pd.read_csv(data / "cost_ledger.csv")
     target = (
-        (ledger["graph_id"] == "G0101")
+        (ledger["graph_id"] == "G0131")
         & (ledger["config_id"] == "C01")
         & (ledger["noise_condition"] == "N1")
         & (ledger["qaoa_seed"] == 1000)
     )
     wrong_parent = (
-        (ledger["graph_id"] == "G0101")
+        (ledger["graph_id"] == "G0131")
         & (ledger["config_id"] == "C02")
         & (ledger["noise_condition"] == "N0")
         & (ledger["qaoa_seed"] == 1000)
@@ -371,13 +371,13 @@ def test_cost_ledger_missing_parent_is_rejected(tmp_path, base_dataset):
 def test_common_complete_case_set_for_all_four_comparisons(tmp_path, base_dataset):
     data = copy_inputs(base_dataset, tmp_path)
     frame = read_attempts(data)
-    write_attempts(data, frame[~frame["graph_id"].isin(["G0101", "G0102"])])
+    write_attempts(data, frame[~frame["graph_id"].isin(["G0131", "G0102"])])
     outputs = run(data)
     assert outputs["analysis_manifest"]["n_complete_graphs"] == 28
     assert set(outputs["primary"]["n_graphs"]) == {28}
     assert outputs["graph_level_matrix"].index.tolist() == outputs["complete_graphs"]
     excluded = set(outputs["exclusions"]["graph_id"])
-    assert excluded == {"G0101", "G0102"}
+    assert excluded == {"G0131", "G0102"}
 
 
 def test_below_threshold_is_descriptive_only(tmp_path, base_dataset):

@@ -1,0 +1,509 @@
+{
+  "artifacts": {
+    "documents": [
+      {
+        "note": "Decision register with v2 addendum",
+        "path": "docs/revision/phase3c/DECISION_REGISTER.md",
+        "sha256": "dbdceb247e00bee74c26fcbdd6e36b551455c9903e6d87654400047dfb11891e"
+      },
+      {
+        "note": "Corrected execution preparation report",
+        "path": "docs/revision/phase3c/EXECUTION_PREPARATION_REPORT.md",
+        "sha256": "ecab90954d92ff187bb40222c4c48e7505ebffdf90776433adb3e093c4b8e75f"
+      },
+      {
+        "note": "Updated freeze evidence register",
+        "path": "docs/revision/phase3c/FREEZE_EVIDENCE_REGISTER.md",
+        "sha256": "8e7009d5aac633163a01d8ad0af2589ea34b1894f0c08caf60f542888a631080"
+      },
+      {
+        "note": "Updated closure report",
+        "path": "docs/revision/phase3c/PHASE3C_FINAL_TECHNICAL_CLOSURE_REPORT.md",
+        "sha256": "a54805af350c05c9d20359ec261fd6bfa7f3e6e430b04e608b618b383d840628"
+      },
+      {
+        "note": "Updated runner report",
+        "path": "docs/revision/phase3c/PROSPECTIVE_EXECUTION_RUNNER_REPORT.md",
+        "sha256": "99fc29e855d50b6ae2e1339fa6bea902a2ccc5f26568e8b7d4759f42c9aeda25"
+      },
+      {
+        "note": "v2 implementation report",
+        "path": "docs/revision/phase3c/INCIDENT_CLOSURE_V2_IMPLEMENTATION_REPORT.md",
+        "sha256": "6a1142b1878b69c91e2e52619a5fb0e8450c8d9783663ab5423d0dff5b5e35b5"
+      },
+      {
+        "note": "v2 freeze audit",
+        "path": "docs/revision/phase3c/INCIDENT_CLOSURE_V2_FREEZE_AUDIT.md",
+        "sha256": "53f77916c20bcf074976d5b1973693fdee67542b29c44570764bcd6c6e91abaa"
+      },
+      {
+        "note": "Independent review package guide",
+        "path": "docs/revision/phase3c/INCIDENT_CLOSURE_V2_INDEPENDENT_REVIEW_PACKAGE.md",
+        "sha256": "931c3bd04732ae2e13220a5af542ad540f1201c32727276f2ac94e223ae0d2cd"
+      },
+      {
+        "note": "v2 freeze manifest",
+        "path": "docs/revision/phase3c/holdout_record/FREEZE_MANIFEST_V2.md",
+        "sha256": "a8c0c1e22344910231146b7f7b85463a5958bec3fa8edf50b672f8568eebc47b"
+      },
+      {
+        "note": "v2 verification results",
+        "path": "docs/revision/phase3c/verification/verification_results_v2.json",
+        "sha256": "ad23da79f3d037a78095bbbe2fed1eb140f5ef1d8b3f56e2228a03e8a5e23f19"
+      }
+    ],
+    "preserved_v1_and_evidence": [
+      {
+        "note": "Preserved v1 graph manifest",
+        "path": "docs/revision/phase3c/graphs/prospective_graph_manifest.csv",
+        "sha256": "95e29cddaff28f52b509f869244190aff300015609843851fa0625a3028aac79"
+      },
+      {
+        "note": "Preserved v1 manifest hash file",
+        "path": "docs/revision/phase3c/graphs/prospective_graph_manifest.sha256",
+        "sha256": "fa6304d7249be212baf9bcb8ffeda42b553063d06e39ca5c8cf5fd2bd503e8db"
+      },
+      {
+        "note": "Preserved v1 seed manifest",
+        "path": "docs/revision/phase3c/seeds/seed_manifest.csv",
+        "sha256": "18117171a3e74f31a3a319010bcfea894b3a2ee42e8e28daa4d4999c4f93c68b"
+      },
+      {
+        "note": "Preserved v1 artifact manifest",
+        "path": "docs/revision/phase3c/ARTIFACT_MANIFEST.json",
+        "sha256": "253e554663318cef4a7203ecc471373216d7c04978eec2aa51965e28453c4aed"
+      },
+      {
+        "note": "Preserved v1 checksum manifest",
+        "path": "docs/revision/phase3c/CHECKSUMS.sha256",
+        "sha256": "00f25891c0ab0098702f0ccad47d9f3882c7a054d951a5349fc7f7393451979e"
+      },
+      {
+        "note": "Preserved v1 freeze manifest",
+        "path": "docs/revision/phase3c/holdout_record/FREEZE_MANIFEST.md",
+        "sha256": "37ef1ff75a59ab872add94005e88e450c72b9635905e2a1a73836b91bc316c6c"
+      },
+      {
+        "note": "Preserved old transcript",
+        "path": "docs/revision/phase3c/FULL_PYTEST_TRANSCRIPT.txt",
+        "sha256": "9549ff81ca3401f25022137fa4f869a392ef4dfa2aebbe04cf9b41866834ab6a"
+      },
+      {
+        "note": "Preserved forensic audit",
+        "path": "docs/revision/phase3c/HOLDOUT_INCIDENT_FORENSIC_AUDIT.md",
+        "sha256": "4fc31ba10d2b70828aca160b771fb1cfe91352181819c1a80642ae3dc7b38fe7"
+      },
+      {
+        "note": "Preserved approved plan",
+        "path": "docs/revision/phase3c/INCIDENT_CLOSURE_V2_IMPLEMENTATION_PLAN.md",
+        "sha256": "076035f2ce54cd60ca36cdfb1552b23026c635a8175523ecf14fcea4eb07bb94"
+      },
+      {
+        "note": "Historical final-HEAD 148-pass transcript",
+        "path": "docs/revision/phase3c/transcripts/HISTORICAL_FINAL_HEAD_a349f15_FULL_PYTEST_TRANSCRIPT.txt",
+        "sha256": "2f9c736bf15fcb65af6df161efd421764ff80c645cc70068febe2f8373a9ccb9"
+      },
+      {
+        "note": "Historical training data (read-only input)",
+        "path": "data/ml/splits/ml_performance_common.csv",
+        "sha256": "615c1e0a77d1df6e4b48637bb4852927166f21eae7a6dacd6ec15db1ff48639b"
+      },
+      {
+        "note": "Historical 100-graph manifest (read-only input)",
+        "path": "data/graphs/master_graph_manifest.csv",
+        "sha256": "f26e5a7987753f1f9509b9be62df6c82b8533c8de8498af9b58051644f60061b"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/freeze_metadata.json",
+        "sha256": "ca416833f7549f82572852f46c03b41ea6b355edca422498e6dc6efd39a3991b"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/historical_enhanced_features.csv",
+        "sha256": "d2e0b139f00bdf63e132a76f1ed9d3e6e825663a735d317655a4148c61082ee1"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/models/M1_fixed.pkl",
+        "sha256": "e0372b69674344875b876bd347001021e713b6fd668bea0fabb9a30dd2a9a23f"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/models/M1_fixed_choices.csv",
+        "sha256": "ebefea3a293675a90b56ffa9178e3783f1a5cdef9fe21cb3634340d9ea4a4cf8"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/models/M2_rule.pkl",
+        "sha256": "668e88b5c04395cff50a59e5f8e3f5dbea6c61409851bb6c2e40bd05e7365a3c"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/models/M2_rule_choices.csv",
+        "sha256": "3a8f7e3028d49a4940e671c2b440cdcf40bc6e82605c4b06fa0a6f5337867ba4"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/models/M2_rule_prospective_choices.csv",
+        "sha256": "27bafe7e68831347f62beaab408a582e255f4519cabaf0b26dad6f0a56ec08c1"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/models/M3_nearest_neighbor.pkl",
+        "sha256": "ab405cdf54a0dac9564cfd6439a97739111577bdf0545f4ff4e54e6c3f308173"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/models/M4_extra_trees.pkl",
+        "sha256": "8f21eb3fc6b05d45d4bfc9fd1d128336bb0c72af2316cc27ef5b4d0c19f29432"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/models/M5_pairwise_logistic.pkl",
+        "sha256": "4620930ad1f5d1fdd3f5900135db68de2b4564b83ccbd14f1c875ede1e089218"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/predictions/M1_selections.csv",
+        "sha256": "0b93527d76b6d870c9f34aba3f6dab14552efc750353b7436c848644c9cd2050"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/predictions/M2_selections.csv",
+        "sha256": "27bafe7e68831347f62beaab408a582e255f4519cabaf0b26dad6f0a56ec08c1"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/predictions/M3_predictions.csv",
+        "sha256": "72c23a68f2d9c89410f89ce9b92fa78f6b09dbaf6025c600f0b2e9a51aab07cc"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/predictions/M3_selections.csv",
+        "sha256": "ef3cb66d8f7560faa9de06f4e1e45967a1a7467aaebbdd1d9a64f135445b298b"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/predictions/M4_predictions.csv",
+        "sha256": "486c4f2192fd263d3086b5ae3e29ba0e53032a459c4450c6ae04dc386633ef61"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/predictions/M4_selections.csv",
+        "sha256": "f8f009d0ab54564c4b28b2a6a693de8313c98b8299d1a2bda535f9df79fe3741"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/predictions/M5_predictions.csv",
+        "sha256": "0b942015259a5688be228f832ef8cffc03b1ff77cfd88a227dba612d6a04da33"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/predictions/M5_selections.csv",
+        "sha256": "0e061c3c1d3486621374339e956b690a60d68aa866f876bc29472557e3f967d6"
+      },
+      {
+        "note": "Preserved v1 freeze artifact",
+        "path": "data/ml/freeze/prospective_enhanced_features.csv",
+        "sha256": "6f7792c102ee01fe9b0d35ffaa62eb41787284652603f546b16f99e5eb1b63c4"
+      }
+    ],
+    "source_files_unchanged": [
+      {
+        "note": "Edge-list feature extraction (unchanged)",
+        "path": "src/features.py",
+        "sha256": "68e6edddd0e9ceb09769aeee4a25c454c1089f4f28152c5178b954f8d91deabb"
+      },
+      {
+        "note": "Feature sets, models and statistical helpers (unchanged)",
+        "path": "src/ml_selector.py",
+        "sha256": "c3a20b8d128d18f38e349dd3e213772d74bb0f09aa3703ccf18b112d51767eca"
+      },
+      {
+        "note": "M1-M5 historical implementations (unchanged)",
+        "path": "src/revision_ml.py",
+        "sha256": "b2cd5eec29783be95f419e6ea2c98ca73b9b0d8d174cfe748d6195fbc77ea801"
+      },
+      {
+        "note": "Pairwise logistic ranker (unchanged)",
+        "path": "src/revision_ranker.py",
+        "sha256": "5453223482d3d234e205ac7c7abba5d64e4745c96a658682e282cf368a325fda"
+      },
+      {
+        "note": "Canonical configurations (unchanged)",
+        "path": "src/configurations.py",
+        "sha256": "b73fdadb9f9b5a641b5135e3377973a5454e555cdbf8c1548b439012bd9585a9"
+      },
+      {
+        "note": "Provenance and canonical digest (unchanged)",
+        "path": "src/provenance.py",
+        "sha256": "aa124a40e51d294a386e8b836f92d32034766825118201a1f857c21086478813"
+      },
+      {
+        "note": "Evaluation interface (unchanged)",
+        "path": "src/evaluation.py",
+        "sha256": "5dfa568ea871c8056a7eca8f973424e562be0d2ee6c41dec356239b678fbcefc"
+      },
+      {
+        "note": "Prospective pipeline (unchanged)",
+        "path": "src/prospective.py",
+        "sha256": "fcfa139fabde0ff23aa9ab1a48f5cbc68cf1974a19d6b93828bdf28d1ffbbd10"
+      },
+      {
+        "note": "Prospective writer (unchanged)",
+        "path": "src/prospective_writer.py",
+        "sha256": "884ef040a3ef54a260ec7f6ee7ae1dd755dfe1e6e3ac42e4fc7455a50699cd9e"
+      },
+      {
+        "note": "Prospective runner (unchanged)",
+        "path": "src/prospective_runner.py",
+        "sha256": "616aee4fd6a2bfbf30b17ec989af2568ea424241cfe6a7a56a1df4ea5993e485"
+      },
+      {
+        "note": "QAOA implementation (not executed)",
+        "path": "src/qaoa.py",
+        "sha256": "a9a1be095c468385b0c9767a9108a127e65a0ed131be89c1be7ae14c39bb415c"
+      },
+      {
+        "note": "Frozen model and prediction generator (unchanged)",
+        "path": "scripts/freeze_models.py",
+        "sha256": "804d0f6701dbacf35866b2660a2e781dfb9530a31adb0bace4aa61778369566a"
+      }
+    ],
+    "tests": [
+      {
+        "note": "Synthetic non-prospective fixtures",
+        "path": "tests/synthetic_helpers.py",
+        "sha256": "68ddd4de6cd00d94a929c82bfb5315cd9d41a5d8f2852ab5d9da012b856105c4"
+      },
+      {
+        "note": "Safe real-evaluation interface test",
+        "path": "tests/test_real_evaluation_interface.py",
+        "sha256": "05f0c2ae640d6bf887e2254820f127c512f061dc813ae4211b5a7ffe68ca4848"
+      },
+      {
+        "note": "v2 closure verification tests",
+        "path": "tests/test_incident_closure_v2.py",
+        "sha256": "6474b479ced73badbc29bfc483a92cb5b1331f0bf8d6f3a354b4a8274e79a1fe"
+      },
+      {
+        "note": "Migrated writer tests",
+        "path": "tests/test_prospective_writer.py",
+        "sha256": "f1792673b5ba21e57c36a80b5023d4fd7e9ba40ad0afab074033675e9477e5fe"
+      },
+      {
+        "note": "Migrated runner tests",
+        "path": "tests/test_prospective_runner.py",
+        "sha256": "13e96ad71e1bc074b8215eb2e91d2e054cd4e8bb2c6aaed7e68792a7340e8468"
+      },
+      {
+        "note": "Migrated retry tests",
+        "path": "tests/test_cell_specific_retry_resume.py",
+        "sha256": "0fd69677835e4d77a8a4cd5edeb5717021baeff68cb58926456bfc2aea967c90"
+      },
+      {
+        "note": "Migrated synthetic e2e tests",
+        "path": "tests/test_phase3c_e2e_synthetic.py",
+        "sha256": "4afa0f701bed186c3c1386a5520ecf77fa0cc0636079d1c29a89818c8f379fdc"
+      },
+      {
+        "note": "v2-aware adapter integration tests",
+        "path": "tests/test_phase3c_adapter_integration.py",
+        "sha256": "9b48aa14cc136167f7c7499c0377271b92de72fb0b2bbfc92c4124b1c9e763c7"
+      },
+      {
+        "note": "v2-aware pipeline tests",
+        "path": "tests/test_phase3c_pipeline.py",
+        "sha256": "5d6d385afd4a0f88e3674bbd8f6ee6d27c669752e0ff1150f79d8ed01fb45bfc"
+      }
+    ],
+    "v2_predictions": [
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/freeze_metadata.json",
+        "sha256": "5f1f79419afaad834f18305d999d6bbb43594628be55442c4db27ceace6c2f14"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/models/M2_rule_prospective_choices.csv",
+        "sha256": "7eacc45497933c5c5b32865d80535ca575ce450f02c1e13b517029a0e9d073e5"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/prediction_verification_report.json",
+        "sha256": "ef2e0e6cc92dd7ca9514ed86a6ca4269bec9e011a2b8cbcb9c6d62342b0a9d62"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/predictions/M1_selections.csv",
+        "sha256": "42af623ec7deb5690017791a2e42c43ec26a1d50590618542ea1e14838ff5cc6"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/predictions/M2_selections.csv",
+        "sha256": "7eacc45497933c5c5b32865d80535ca575ce450f02c1e13b517029a0e9d073e5"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/predictions/M3_predictions.csv",
+        "sha256": "f34a6211f7c5bef5842550de711dfff6ecf8577e4b77d1799275587eb9a315e5"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/predictions/M3_selections.csv",
+        "sha256": "3d524fdd76248e4f5b0f4b8268038323618f3282babd316cdfe45ef59c3f6fbe"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/predictions/M4_predictions.csv",
+        "sha256": "bfb8c945d961f78528b47fdbf49fd2ce2bae19403371d94abe488b8decaafbad"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/predictions/M4_selections.csv",
+        "sha256": "f9f74ffa412c5f15d6f32c2168a50935fd54cd1144fdde1502e441875d7fe6d3"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/predictions/M5_predictions.csv",
+        "sha256": "254c9d2b1b0d9ecd1164175a25d21ed57258b9ac20fcdef693f26750c4e1be1d"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/predictions/M5_selections.csv",
+        "sha256": "5ca0bfef6cec5cd2494cbfe478591b2e26288ca4627787db953ea162efd59023"
+      },
+      {
+        "note": "v2 prediction/freeze artifact",
+        "path": "data/ml/freeze_v2/prospective_enhanced_features.csv",
+        "sha256": "ea4bc3a381d5cb748f844e09b5fb7690b2ef4e4f83588696b4369c7d20942ebf"
+      }
+    ],
+    "v2_protocol_data": [
+      {
+        "note": "v2 graph manifest",
+        "path": "docs/revision/phase3c/graphs/prospective_graph_manifest_v2.csv",
+        "sha256": "516c4e2bd836d8df40621d28c02b42ee056448f904e3577ba25aab972d5a9ca9"
+      },
+      {
+        "note": "v2 manifest hash file",
+        "path": "docs/revision/phase3c/graphs/prospective_graph_manifest_v2.sha256",
+        "sha256": "08c7e208bd43e78e107d4a256126a617b8983abbf29b622b7c12c01c6117b703"
+      },
+      {
+        "note": "G0131 seed attempts",
+        "path": "docs/revision/phase3c/graphs/prospective_graph_manifest_v2_rejections.csv",
+        "sha256": "7662b1099d3a6443ac7fb0c08e2a77256cbd031ad925924f561868bf12196afc"
+      },
+      {
+        "note": "v2 seed manifest",
+        "path": "docs/revision/phase3c/seeds/seed_manifest_v2.csv",
+        "sha256": "b29ae1b610b30c32a3d80c6090e6b46283e280abb2bf96b16d34695cc8d24726"
+      },
+      {
+        "note": "v2 seed manifest hash file",
+        "path": "docs/revision/phase3c/seeds/seed_manifest_v2.sha256",
+        "sha256": "2fd6291cbd743951f90178599086c62c7e7bb1c2ec0de7139b583e9d14177c56"
+      },
+      {
+        "note": "v2 graph schema",
+        "path": "docs/revision/phase3c/schemas/graph_manifest_v2.schema.json",
+        "sha256": "b3d3a0d94124420cde3bbe2bc87de2de3ee5757bb0d868f6674d44a708b12c47"
+      },
+      {
+        "note": "v2 seed schema",
+        "path": "docs/revision/phase3c/schemas/seed_manifest_v2.schema.json",
+        "sha256": "bf7b177bdbf725af329f7d4ad8d8affd3ca7b7d97039467fefe55ec54a154c23"
+      },
+      {
+        "note": "Approved protocol",
+        "path": "docs/revision/phase3c/INCIDENT_CLOSURE_PROTOCOL_V2.md",
+        "sha256": "eeb5d8dd4072969e9e2481bfcdc647b8454680e282105e14037a1dfee79cbbd4"
+      },
+      {
+        "note": "Joint decision approval record",
+        "path": "docs/revision/phase3c/JOINT_APPROVAL_RECORD_V2.md",
+        "sha256": "bb1efa103fbd45aef9de55e099a9b79f98fb6efc4f6ade1020a82dc92e585ec2"
+      },
+      {
+        "note": "Incident disclosure",
+        "path": "docs/revision/phase3c/INCIDENT_CLOSURE_DISCLOSURE.md",
+        "sha256": "331b50ddf10c98aa3b4c6b8648a994effb54ffc63391bc920c498e2a7eafaf33"
+      },
+      {
+        "note": "Evidence preservation record",
+        "path": "docs/revision/phase3c/incident_closure/evidence_preservation_record.json",
+        "sha256": "712e1eadb9c2eb423c17452d199c75ab489572688f14d2bd2ccb7c2edaa98240"
+      },
+      {
+        "note": "G0101 exclusion statement",
+        "path": "docs/revision/phase3c/incident_closure/G0101_EXCLUSION_RECORD.md",
+        "sha256": "4d51fe2ab24dc445c9cbf6bc195f387cd8188a0f1c567208cd456694b2828f0d"
+      },
+      {
+        "note": "G0101 exclusion record",
+        "path": "docs/revision/phase3c/incident_closure/G0101_EXCLUSION_RECORD.json",
+        "sha256": "c2fb276ad152e758d28f43846d75f4693fab8676f0c76848d0c4a27d6cba6d97"
+      }
+    ],
+    "v2_scripts": [
+      {
+        "note": "v2 graph manifest generator",
+        "path": "docs/revision/phase3c/tools/generate_graph_manifest_v2.py",
+        "sha256": "684ff5f0a98600722dc93a442c089d79bbad4ee98427cf7526ed04c70a805609"
+      },
+      {
+        "note": "v2 manifest verifier",
+        "path": "docs/revision/phase3c/tools/verify_manifest_v2.py",
+        "sha256": "60f3361d3e00e527e67228704155dd01ca2e4faa18a55a356e2ec3347906dcf4"
+      },
+      {
+        "note": "Evidence preservation record builder",
+        "path": "docs/revision/phase3c/tools/build_evidence_preservation_record.py",
+        "sha256": "487005a7389522f4c9586b49e60dd18d7c413d1986f11bc0ca6278d6d6138fd9"
+      },
+      {
+        "note": "v2 freeze record builder",
+        "path": "docs/revision/phase3c/tools/build_closure_v2_records.py",
+        "sha256": "a28f9f009a5cdb19f73c8b563faf2daccdf9b6bdb8a9388378bb57b56675f293"
+      },
+      {
+        "note": "v2 checksum verifier",
+        "path": "docs/revision/phase3c/tools/verify_checksums_v2.py",
+        "sha256": "2a3fab268f119d6b35b4ad2a61d71489feabf9165f54e6cf851603de4546c7fb"
+      },
+      {
+        "note": "v2 prediction generator",
+        "path": "scripts/generate_manifest_v2_predictions.py",
+        "sha256": "429c7264ce69affae1a40a6fd807cdc6f4d7a539d0d5d9176298f8433e530f4e"
+      },
+      {
+        "note": "v2 prediction verifier",
+        "path": "scripts/verify_manifest_v2_predictions.py",
+        "sha256": "899b0d9094e8f6835c1b8360b341180701f73f3a72eda8616db9de2c3615aabb"
+      },
+      {
+        "note": "v2 package builder",
+        "path": "scripts/build_closure_v2_package.py",
+        "sha256": "49d42587e4d923aa91e31e175f18dca90e193e44098090c8655cdec4c84769b4"
+      }
+    ]
+  },
+  "canonical_digest": "LF-normalised SHA-256",
+  "dataset_version": "nqcomp-2027-v1",
+  "date": "2026-12-15",
+  "digest_algorithm": "SHA-256 of bytes after CRLF and standalone CR are normalised to LF",
+  "excluded_graph_id": "G0101",
+  "final_commit_note": "Final v2 commit hash is recorded in external phase3c_incident_closure_v2_release_metadata.json after commit.",
+  "holdout_closed": true,
+  "model_generation_commit": "d47d78f0649b1c09228c2c014654c0ce34dc22a4",
+  "model_reuse_note": "M1-M5 artifacts are reused unchanged; no retraining or tuning.",
+  "no_qaoa_execution": true,
+  "pipeline_version": "phase3c-incident-closure-v2",
+  "population_version": "phase3c-prospective-30-v2",
+  "prospective_execution_authorization": "NO-GO",
+  "replacement_graph_id": "G0131",
+  "schema_version": "1.0",
+  "status": "PRE_OUTCOME_V2_FREEZE_PREPARED_PENDING_INDEPENDENT_VERIFICATION_AND_SIGNED_RECORD"
+}

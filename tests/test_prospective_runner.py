@@ -1,8 +1,17 @@
+import atexit
 import os
+import shutil
+import tempfile
 from pathlib import Path
 
 import pandas as pd
 import pytest
+
+from tests.synthetic_helpers import write_synthetic_manifests
+
+_SYNTH_TMP = Path(tempfile.mkdtemp(prefix="nqcomp_test_runner_"))
+atexit.register(shutil.rmtree, _SYNTH_TMP, True)
+GM_PATH, SM_PATH, SYN_GM = write_synthetic_manifests(_SYNTH_TMP, count=2)
 
 from src.prospective_runner import (
     AuthorizationError,
@@ -16,6 +25,19 @@ from src.prospective_runner import (
     verify_backup,
     backup_file,
 )
+
+
+@pytest.fixture(autouse=True)
+def _allow_synthetic_graph_ids(monkeypatch):
+    import src.prospective_writer as W
+
+    original = W.validate_graphs
+    allowed = list(SYN_GM["graph_id"].astype(str))
+
+    def _validate(frame, graph_ids=None):
+        return original(frame, graph_ids=allowed if graph_ids is None else graph_ids)
+
+    monkeypatch.setattr(W, "validate_graphs", _validate)
 
 
 def test_authorization_rejected_without_env(tmp_path):
@@ -37,8 +59,8 @@ def test_authorization_rejected_without_file(tmp_path):
 
 def test_dry_run_produces_planned_records(tmp_path):
     root = Path(__file__).resolve().parents[1]
-    gm = root / "docs/revision/phase3c/graphs/prospective_graph_manifest.csv"
-    sm = root / "docs/revision/phase3c/seeds/seed_manifest.csv"
+    gm = GM_PATH
+    sm = SM_PATH
     out = tmp_path / "out"
     res = run_prospective(
         graph_manifest_path=gm,
@@ -59,8 +81,8 @@ def test_dry_run_produces_planned_records(tmp_path):
 
 def test_dry_run_does_not_create_outcomes(tmp_path):
     root = Path(__file__).resolve().parents[1]
-    gm = root / "docs/revision/phase3c/graphs/prospective_graph_manifest.csv"
-    sm = root / "docs/revision/phase3c/seeds/seed_manifest.csv"
+    gm = GM_PATH
+    sm = SM_PATH
     out = tmp_path / "out"
     run_prospective(graph_manifest_path=gm, seed_manifest_path=sm, output_dir=out, dry_run=True, repo_root=root)
     assert not (out / "attempts.csv").exists()
@@ -73,7 +95,7 @@ def test_protected_path_rejected(tmp_path):
     out = root / "data" / "results" / "x"
     with pytest.raises(Exception):
         run_prospective(
-            graph_manifest_path=root / "docs/revision/phase3c/graphs/prospective_graph_manifest.csv",
+            graph_manifest_path=GM_PATH,
             output_dir=out,
             dry_run=True,
             repo_root=root,
@@ -95,26 +117,25 @@ def test_backup_roundtrip(tmp_path):
 def test_completed_cells_and_expected():
     df = pd.DataFrame(
         {
-            "graph_id": ["G0101"],
+            "graph_id": ["SYN0001"],
             "config_id": ["C01"],
             "noise_condition": ["N0"],
             "qaoa_seed": [1000],
         }
     )
     cells = completed_cells(df)
-    assert ("G0101", "C01", "N0", 1000) in cells
-    exp = expected_cells(["G0101"])
+    assert ("SYN0001", "C01", "N0", 1000) in cells
+    exp = expected_cells(["SYN0001"])
     assert len(exp) == 12 * 3 * 3
 
 
 def test_raw_to_attempts_synthetic(tmp_path):
-    root = Path(__file__).resolve().parents[1]
-    gm = pd.read_csv(root / "docs/revision/phase3c/graphs/prospective_graph_manifest.csv")
+    gm = SYN_GM.head(1).copy()
     ghm = dict(zip(gm["graph_id"].astype(str), gm["graph_hash"].astype(str)))
     raw = pd.DataFrame(
         {
             "dataset_version": ["nqcomp-2027-v1"],
-            "graph_id": ["G0101"],
+            "graph_id": ["SYN0001"],
             "config_id": ["C01"],
             "noise_condition": ["N0"],
             "run_seed": [1000],
@@ -130,9 +151,8 @@ def test_raw_to_attempts_synthetic(tmp_path):
 
 
 def test_manifest_contains_required_fields(tmp_path):
-    root = Path(__file__).resolve().parents[1]
-    gm = root / "docs/revision/phase3c/graphs/prospective_graph_manifest.csv"
-    sm = root / "docs/revision/phase3c/seeds/seed_manifest.csv"
+    gm = GM_PATH
+    sm = SM_PATH
     m = build_manifest(output_dir=tmp_path, graph_manifest_path=gm, seed_manifest_path=sm, authorization=None, dry_run=True)
     for key in [
         "manifest_schema_version",
@@ -157,8 +177,8 @@ def test_manifest_contains_required_fields(tmp_path):
 
 def test_execute_without_authorization_rejected(tmp_path):
     root = Path(__file__).resolve().parents[1]
-    gm = root / "docs/revision/phase3c/graphs/prospective_graph_manifest.csv"
-    sm = root / "docs/revision/phase3c/seeds/seed_manifest.csv"
+    gm = GM_PATH
+    sm = SM_PATH
     out = tmp_path / "out"
     os.environ.pop("NQCOMP_PROSPECTIVE_EXECUTION_AUTHORIZED", None)
     with pytest.raises(Exception):
@@ -175,10 +195,10 @@ def test_execute_without_authorization_rejected(tmp_path):
 def test_authorized_run_with_fake_engine(tmp_path, monkeypatch):
     import os
     root = Path(__file__).resolve().parents[1]
-    gm_full = pd.read_csv(root / "docs/revision/phase3c/graphs/prospective_graph_manifest.csv").head(1)
+    gm_full = pd.read_csv(GM_PATH).head(1)
     gm_path = tmp_path / "gm.csv"
     gm_full.to_csv(gm_path, index=False, lineterminator="\n")
-    sm_path = root / "docs/revision/phase3c/seeds/seed_manifest.csv"
+    sm_path = SM_PATH
 
     def fake_eval_graph(**kwargs):
         return pd.DataFrame(
@@ -232,6 +252,6 @@ def test_authorized_run_with_fake_engine(tmp_path, monkeypatch):
         from src.prospective import validate_attempts
         attempts = pd.read_csv(out / "attempts.csv")
         ghm = dict(zip(gm_full["graph_id"].astype(str), gm_full["graph_hash"].astype(str)))
-        validate_attempts(attempts, graph_ids=["G0101"], graph_hashes=ghm)
+        validate_attempts(attempts, graph_ids=["SYN0001"], graph_hashes=ghm)
     finally:
         os.environ.pop("NQCOMP_PROSPECTIVE_EXECUTION_AUTHORIZED", None)

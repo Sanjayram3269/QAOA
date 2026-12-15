@@ -1,0 +1,564 @@
+{
+  "checks": [
+    {
+      "check": "v2_manifest_row_count",
+      "detail": "30",
+      "passed": true
+    },
+    {
+      "check": "v2_manifest_graph_set",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v2_manifest_no_g0101",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v1_model_present_M1_fixed.pkl",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v1_model_hash_M1_fixed.pkl",
+      "detail": "e0372b69674344875b876bd347001021e713b6fd668bea0fabb9a30dd2a9a23f != e0372b69674344875b876bd347001021e713b6fd668bea0fabb9a30dd2a9a23f",
+      "passed": true
+    },
+    {
+      "check": "v1_model_present_M1_fixed_choices.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v1_model_hash_M1_fixed_choices.csv",
+      "detail": "ebefea3a293675a90b56ffa9178e3783f1a5cdef9fe21cb3634340d9ea4a4cf8 != ebefea3a293675a90b56ffa9178e3783f1a5cdef9fe21cb3634340d9ea4a4cf8",
+      "passed": true
+    },
+    {
+      "check": "v1_model_present_M2_rule.pkl",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v1_model_hash_M2_rule.pkl",
+      "detail": "668e88b5c04395cff50a59e5f8e3f5dbea6c61409851bb6c2e40bd05e7365a3c != 668e88b5c04395cff50a59e5f8e3f5dbea6c61409851bb6c2e40bd05e7365a3c",
+      "passed": true
+    },
+    {
+      "check": "v1_model_present_M2_rule_choices.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v1_model_hash_M2_rule_choices.csv",
+      "detail": "3a8f7e3028d49a4940e671c2b440cdcf40bc6e82605c4b06fa0a6f5337867ba4 != 3a8f7e3028d49a4940e671c2b440cdcf40bc6e82605c4b06fa0a6f5337867ba4",
+      "passed": true
+    },
+    {
+      "check": "v1_model_present_M3_nearest_neighbor.pkl",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v1_model_hash_M3_nearest_neighbor.pkl",
+      "detail": "ab405cdf54a0dac9564cfd6439a97739111577bdf0545f4ff4e54e6c3f308173 != ab405cdf54a0dac9564cfd6439a97739111577bdf0545f4ff4e54e6c3f308173",
+      "passed": true
+    },
+    {
+      "check": "v1_model_present_M4_extra_trees.pkl",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v1_model_hash_M4_extra_trees.pkl",
+      "detail": "8f21eb3fc6b05d45d4bfc9fd1d128336bb0c72af2316cc27ef5b4d0c19f29432 != 8f21eb3fc6b05d45d4bfc9fd1d128336bb0c72af2316cc27ef5b4d0c19f29432",
+      "passed": true
+    },
+    {
+      "check": "v1_model_present_M5_pairwise_logistic.pkl",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v1_model_hash_M5_pairwise_logistic.pkl",
+      "detail": "4620930ad1f5d1fdd3f5900135db68de2b4564b83ccbd14f1c875ede1e089218 != 4620930ad1f5d1fdd3f5900135db68de2b4564b83ccbd14f1c875ede1e089218",
+      "passed": true
+    },
+    {
+      "check": "selection_exists_M1_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_columns_M1_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_rows_M1_selections.csv",
+      "detail": "180",
+      "passed": true
+    },
+    {
+      "check": "selection_graph_set_M1_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_g0101_M1_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_unique_keys_M1_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_forbidden_columns_M1_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_retained_equal_v1_M1_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_exists_M2_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_columns_M2_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_rows_M2_selections.csv",
+      "detail": "180",
+      "passed": true
+    },
+    {
+      "check": "selection_graph_set_M2_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_g0101_M2_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_unique_keys_M2_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_forbidden_columns_M2_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_retained_equal_v1_M2_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_exists_M3_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_columns_M3_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_rows_M3_selections.csv",
+      "detail": "180",
+      "passed": true
+    },
+    {
+      "check": "selection_graph_set_M3_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_g0101_M3_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_unique_keys_M3_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_forbidden_columns_M3_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_retained_equal_v1_M3_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_exists_M4_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_columns_M4_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_rows_M4_selections.csv",
+      "detail": "180",
+      "passed": true
+    },
+    {
+      "check": "selection_graph_set_M4_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_g0101_M4_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_unique_keys_M4_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_forbidden_columns_M4_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_retained_equal_v1_M4_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_exists_M5_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_columns_M5_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_rows_M5_selections.csv",
+      "detail": "180",
+      "passed": true
+    },
+    {
+      "check": "selection_graph_set_M5_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_g0101_M5_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_unique_keys_M5_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_no_forbidden_columns_M5_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_retained_equal_v1_M5_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_exists_M3_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_columns_M3_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_rows_M3_predictions.csv",
+      "detail": "1080",
+      "passed": true
+    },
+    {
+      "check": "prediction_graph_set_M3_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_no_g0101_M3_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_no_nan_M3_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_no_forbidden_columns_M3_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_36_candidates_per_graph_M3_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_retained_equal_v1_M3_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_exists_M4_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_columns_M4_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_rows_M4_predictions.csv",
+      "detail": "1080",
+      "passed": true
+    },
+    {
+      "check": "prediction_graph_set_M4_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_no_g0101_M4_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_no_nan_M4_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_no_forbidden_columns_M4_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_36_candidates_per_graph_M4_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_retained_equal_v1_M4_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_exists_M5_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_columns_M5_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_rows_M5_predictions.csv",
+      "detail": "1080",
+      "passed": true
+    },
+    {
+      "check": "prediction_graph_set_M5_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_no_g0101_M5_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_no_nan_M5_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_no_forbidden_columns_M5_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_36_candidates_per_graph_M5_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "prediction_retained_equal_v1_M5_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_argmax_consistent_M3_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_argmax_consistent_M4_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "selection_argmax_consistent_M5_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v2_edge_list_manifest_hash_matches",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v2_enhanced_features_graph_set",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "v2_enhanced_features_recompute_from_edge_list",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "m4_g0131_predictions_recompute",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "m5_g0131_predictions_recompute",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_excluded_graph",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_replacement_graph",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_v2_manifest_sha256",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_v2_seed_manifest_sha256",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_M2_rule_prospective_choices.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_M1_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_M2_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_M3_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_M3_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_M4_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_M4_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_M5_predictions.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_M5_selections.csv",
+      "detail": "",
+      "passed": true
+    },
+    {
+      "check": "metadata_output_hash_prospective_enhanced_features.csv",
+      "detail": "",
+      "passed": true
+    }
+  ],
+  "checks_passed": 106,
+  "checks_total": 106,
+  "date": "2026-12-15",
+  "excluded_graph_id": "G0101",
+  "failures": [],
+  "passed": true,
+  "population_version": "phase3c-prospective-30-v2",
+  "record_type": "phase3c_incident_closure_v2_prediction_verification",
+  "replacement_graph_id": "G0131",
+  "verified_files": {
+    "data/ml/freeze/models/M1_fixed.pkl": "e0372b69674344875b876bd347001021e713b6fd668bea0fabb9a30dd2a9a23f",
+    "data/ml/freeze/models/M1_fixed_choices.csv": "ebefea3a293675a90b56ffa9178e3783f1a5cdef9fe21cb3634340d9ea4a4cf8",
+    "data/ml/freeze/models/M2_rule.pkl": "668e88b5c04395cff50a59e5f8e3f5dbea6c61409851bb6c2e40bd05e7365a3c",
+    "data/ml/freeze/models/M2_rule_choices.csv": "3a8f7e3028d49a4940e671c2b440cdcf40bc6e82605c4b06fa0a6f5337867ba4",
+    "data/ml/freeze/models/M3_nearest_neighbor.pkl": "ab405cdf54a0dac9564cfd6439a97739111577bdf0545f4ff4e54e6c3f308173",
+    "data/ml/freeze/models/M4_extra_trees.pkl": "8f21eb3fc6b05d45d4bfc9fd1d128336bb0c72af2316cc27ef5b4d0c19f29432",
+    "data/ml/freeze/models/M5_pairwise_logistic.pkl": "4620930ad1f5d1fdd3f5900135db68de2b4564b83ccbd14f1c875ede1e089218",
+    "data/ml/freeze_v2/models/M2_rule_prospective_choices.csv": "7eacc45497933c5c5b32865d80535ca575ce450f02c1e13b517029a0e9d073e5",
+    "data/ml/freeze_v2/predictions/M1_selections.csv": "42af623ec7deb5690017791a2e42c43ec26a1d50590618542ea1e14838ff5cc6",
+    "data/ml/freeze_v2/predictions/M2_selections.csv": "7eacc45497933c5c5b32865d80535ca575ce450f02c1e13b517029a0e9d073e5",
+    "data/ml/freeze_v2/predictions/M3_predictions.csv": "f34a6211f7c5bef5842550de711dfff6ecf8577e4b77d1799275587eb9a315e5",
+    "data/ml/freeze_v2/predictions/M3_selections.csv": "3d524fdd76248e4f5b0f4b8268038323618f3282babd316cdfe45ef59c3f6fbe",
+    "data/ml/freeze_v2/predictions/M4_predictions.csv": "bfb8c945d961f78528b47fdbf49fd2ce2bae19403371d94abe488b8decaafbad",
+    "data/ml/freeze_v2/predictions/M4_selections.csv": "f9f74ffa412c5f15d6f32c2168a50935fd54cd1144fdde1502e441875d7fe6d3",
+    "data/ml/freeze_v2/predictions/M5_predictions.csv": "254c9d2b1b0d9ecd1164175a25d21ed57258b9ac20fcdef693f26750c4e1be1d",
+    "data/ml/freeze_v2/predictions/M5_selections.csv": "5ca0bfef6cec5cd2494cbfe478591b2e26288ca4627787db953ea162efd59023",
+    "data/ml/freeze_v2/prospective_enhanced_features.csv": "ea4bc3a381d5cb748f844e09b5fb7690b2ef4e4f83588696b4369c7d20942ebf",
+    "docs/revision/phase3c/graphs/prospective_graph_manifest_v2.csv": "516c4e2bd836d8df40621d28c02b42ee056448f904e3577ba25aab972d5a9ca9",
+    "docs/revision/phase3c/seeds/seed_manifest_v2.csv": "b29ae1b610b30c32a3d80c6090e6b46283e280abb2bf96b16d34695cc8d24726"
+  }
+}

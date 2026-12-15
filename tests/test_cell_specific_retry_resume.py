@@ -1,12 +1,31 @@
+import atexit
 import os
+import shutil
+import tempfile
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
+from tests.synthetic_helpers import write_synthetic_manifests
+
 ROOT = Path(__file__).resolve().parents[1]
-GM_PATH = ROOT / "docs/revision/phase3c/graphs/prospective_graph_manifest.csv"
-SM_PATH = ROOT / "docs/revision/phase3c/seeds/seed_manifest.csv"
+_SYNTH_TMP = Path(tempfile.mkdtemp(prefix="nqcomp_test_retry_"))
+atexit.register(shutil.rmtree, _SYNTH_TMP, True)
+GM_PATH, SM_PATH, SYN_GM = write_synthetic_manifests(_SYNTH_TMP, count=2)
+
+
+@pytest.fixture(autouse=True)
+def _allow_synthetic_graph_ids(monkeypatch):
+    import src.prospective_writer as W
+
+    original = W.validate_graphs
+    allowed = list(SYN_GM["graph_id"].astype(str))
+
+    def _validate(frame, graph_ids=None):
+        return original(frame, graph_ids=allowed if graph_ids is None else graph_ids)
+
+    monkeypatch.setattr(W, "validate_graphs", _validate)
 
 
 def _setup(tmp_path):

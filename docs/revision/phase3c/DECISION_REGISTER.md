@@ -74,3 +74,39 @@ scientific definition; they make the package internally consistent.
 
 Status summary for this addendum: 4 PROPOSED, 0 APPROVED. The earlier counts in
 this register do not include these four items.
+
+## Phase 3C Incident Closure v2 addendum (2026-12-15)
+
+Approval record: `docs/revision/phase3c/JOINT_APPROVAL_RECORD_V2.md`.
+Plan: `docs/revision/phase3c/INCIDENT_CLOSURE_V2_IMPLEMENTATION_PLAN.md`.
+Neha and the user (custodian) approved the incident-closure v2 plan and all
+20 decisions IC2-01 to IC2-20 as written on 2026-12-15. The exact decision
+wording is preserved in the approval record. Implementation approval is not
+execution authorization: prospective execution remains NO-GO and the holdout
+remains closed.
+
+| ID | Decision | Status | Evidence |
+|---|---|---|---|
+| IC2-01 | Approve the incident-closure v2 protocol direction and decision record. | APPROVED | `JOINT_APPROVAL_RECORD_V2.md` |
+| IC2-02 | Confirm permanent exclusion of G0101 from confirmatory analysis. | APPROVED | `incident_closure/G0101_EXCLUSION_RECORD.json` |
+| IC2-03 | Approve the v2 population labels and file paths. | APPROVED | `INCIDENT_CLOSURE_PROTOCOL_V2.md` |
+| IC2-04 | Approve G0131 placement and ID. | APPROVED | `graphs/prospective_graph_manifest_v2.csv` |
+| IC2-05 | Approve the G0131 seed rule and recording format. | APPROVED | `graphs/prospective_graph_manifest_v2_rejections.csv` |
+| IC2-06 | Approve duplicate comparison scope. | APPROVED | `tools/verify_manifest_v2.py` output |
+| IC2-07 | Approve v2 schema and population version values. | APPROVED | `schemas/graph_manifest_v2.schema.json`; `schemas/seed_manifest_v2.schema.json` |
+| IC2-08 | Approve v2 seed manifest treatment of G0131 and retained graphs. | APPROVED | `seeds/seed_manifest_v2.csv` |
+| IC2-09 | Approve v2 freeze isolation. | APPROVED | `data/ml/freeze_v2/` beside unchanged `data/ml/freeze/` |
+| IC2-10 | Approve model reuse and prediction replacement method. | APPROVED | `scripts/generate_manifest_v2_predictions.py` |
+| IC2-11 | Approve the exact M1–M5 recomputation path for G0131. | APPROVED | `data/ml/freeze_v2/freeze_metadata.json` |
+| IC2-12 | Approve prediction coverage and equality checks. | APPROVED | `data/ml/freeze_v2/prediction_verification_report.json` |
+| IC2-13 | Approve full replacement of the unsafe test file fixture. | APPROVED | `tests/test_real_evaluation_interface.py` |
+| IC2-14 | Approve the simulator mocking boundary. | APPROVED | `tests/test_real_evaluation_interface.py` |
+| IC2-15 | Approve manifest-dependent test migration. | APPROVED | `tests/synthetic_helpers.py`; updated tests |
+| IC2-16 | Approve the new final-HEAD test transcript policy. | APPROVED | `transcripts/INCIDENT_CLOSURE_V2_FULL_PYTEST_TRANSCRIPT.txt`; `transcripts/HISTORICAL_FINAL_HEAD_a349f15_FULL_PYTEST_TRANSCRIPT.txt` |
+| IC2-17 | Approve report corrections and commit-reference cleanup. | APPROVED | correction sections in the four reports |
+| IC2-18 | Approve independent witness and signed freeze record. | APPROVED | requirement approved; witness and signature remain pending human action |
+| IC2-19 | Reconfirm NO-GO and separate execution authorization gate. | APPROVED | this register; protocol section 7 |
+| IC2-20 | Approve whether any new dataset version label is needed for v2 analysis outputs. | APPROVED | `dataset_version` kept as `nqcomp-2027-v1` |
+
+Status summary for this v2 addendum: 20 APPROVED. The earlier register rows are
+kept unchanged as historical decisions.

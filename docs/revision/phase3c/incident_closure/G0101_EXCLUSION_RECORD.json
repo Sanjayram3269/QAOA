@@ -1,0 +1,31 @@
+{
+  "record_type": "phase3c_incident_closure_v2_graph_exclusion",
+  "date": "2026-12-15",
+  "protocol_version": "phase3c-incident-closure-v2",
+  "decision_id": "IC2-02",
+  "decision_status": "APPROVED",
+  "excluded_graph_id": "G0101",
+  "permanent_exclusion": true,
+  "relabelled_as_replacement": false,
+  "excluded_graph_identity": {
+    "split": "familiar",
+    "family": "erdos_renyi",
+    "num_nodes": 10,
+    "probability": 0.35,
+    "graph_seed": 30000,
+    "graph_hash": "9272b9e70d021c9276c409901ac43e3e626d6ae8063bf78e3f0b3c4467dad560"
+  },
+  "replacement_graph_id": "G0131",
+  "replacement_population_version": "phase3c-prospective-30-v2",
+  "v2_manifest_must_not_contain": [
+    "G0101"
+  ],
+  "evidence_references": [
+    "docs/revision/phase3c/HOLDOUT_INCIDENT_FORENSIC_AUDIT.md",
+    "docs/revision/phase3c/incident_closure/evidence_preservation_record.json",
+    "docs/revision/phase3c/graphs/prospective_graph_manifest_v2_rejections.csv"
+  ],
+  "quality_values_recorded": false,
+  "no_qaoa_execution_authorized": true,
+  "holdout_closed": true
+}

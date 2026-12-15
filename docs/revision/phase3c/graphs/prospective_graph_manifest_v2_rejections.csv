@@ -1,0 +1,2 @@
+graph_id,attempt_index,graph_seed,family,num_nodes,probability,is_connected,graph_hash,duplicate_of_graph_id,decision,rejection_reason
+G0131,1,31000,erdos_renyi,10,0.35,True,3522cce60b6818dd905a9d4e892dcf681c51961ae7c6fd7d1896cf4994af90aa,,accepted,
