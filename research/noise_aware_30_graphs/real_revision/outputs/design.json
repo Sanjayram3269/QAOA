@@ -1,0 +1,70 @@
+{
+  "circuit_cap": {
+    "256_shots": 80,
+    "512_shots": 40
+  },
+  "configuration_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "graph_ids": [
+    "G0001",
+    "G0002",
+    "G0003",
+    "G0004",
+    "G0005",
+    "G0011",
+    "G0012",
+    "G0013",
+    "G0014",
+    "G0015",
+    "G0021",
+    "G0022",
+    "G0023",
+    "G0024",
+    "G0025",
+    "G0051",
+    "G0052",
+    "G0053",
+    "G0054",
+    "G0055",
+    "G0061",
+    "G0062",
+    "G0063",
+    "G0064",
+    "G0065",
+    "G0071",
+    "G0072",
+    "G0073",
+    "G0074",
+    "G0075"
+  ],
+  "noise_conditions": [
+    "N0",
+    "N1",
+    "N2"
+  ],
+  "noise_source_sha256": "9823f7f32944f48239be9b8d3a2e7d4f0251532edd7c057d9cff21a79788a700",
+  "note": "N0/N1/N2 each optimized independently; final sample included in circuit and shot counts; no outcome-based retries",
+  "protocol": "noise-aware-revision-v1",
+  "purpose": "measured complementary analysis on 30 historical-family graphs; not an independent unseen holdout",
+  "qaoa_seeds": [
+    1000,
+    1001,
+    1002
+  ],
+  "qaoa_source_sha256": "a70f7575b98ffa2ee944427aa6b91fd4acd2e707e4fcc37685800ea568b414ac",
+  "selection_unit": "graph",
+  "source_manifest_sha256": "f26e5a7987753f1f9509b9be62df6c82b8533c8de8498af9b58051644f60061b",
+  "total_shot_cap_per_run": 20480
+}
